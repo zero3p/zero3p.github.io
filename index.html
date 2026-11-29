@@ -1199,7 +1199,7 @@ function dvStaffLinks(o){
 function dvPersist(o,id,hp){
  if(!DV.protect)return fetch(SB_URL+'/rest/v1/items'+(id?'?id=eq.'+id:''),{method:id?'PATCH':'POST',headers:hp,body:JSON.stringify({data:o})});
  var s=dvSplit(o),h=Object.assign({},hp);delete h.Prefer;
- return fetch(SB_URL+'/rest/v1/rpc/save_game',{method:'POST',headers:h,body:JSON.stringify({p_id:id||null,p_data:s.p,p_links:s.m})}).then(function(r){
+ return fetch(SB_URL+'/rest/v1/rpc/save_game',{method:'POST',headers:h,body:JSON.stringify({p_id:id||null,p_data:s.p,p_links:Object.keys(s.m).length?s.m:null})}).then(function(r){
   if(!r.ok)return r;
   return r.json().then(function(n){return {ok:true,json:function(){return Promise.resolve(id?[]:[{id:n}])}}})})}
 var _ei=editItem;
@@ -1323,7 +1323,7 @@ function sbSave(o,id){
   }
   return p.then(function(){var hp=sbH(tok);if(!id)hp.Prefer='return=representation';return dvPersist(o,id,hp)})
    .then(function(r){if(!r.ok)return r.text().then(function(t){throw {kind:'db',status:r.status,detail:sbErrText(t)}});return id?[]:r.json().catch(function(){return []})})
-   .then(function(rows){resetForm();sbLoad();toast('تم الحفظ في قاعدة البيانات ✅');if(!id&&!o.archived&&rows&&rows[0]&&rows[0].id)tgNotify(rows[0].id,o)});
+   .then(function(rows){resetForm();sbLoad();toast('تم الحفظ في قاعدة البيانات ✅');lcAfterSave(id);if(!id&&!o.archived&&rows&&rows[0]&&rows[0].id)tgNotify(rows[0].id,o)});
 
  }).catch(function(e){
   if(e==='perm')return;
@@ -2152,7 +2152,7 @@ function lcDraw(){
    +'<div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(r.game)+'</b><span style="color:'+col+';white-space:nowrap">'+LC_ST[r.status]+'</span></div>'
    +'<div style="color:var(--mu);font-size:12px">'+esc(lab)+(r.http?' · HTTP '+esc(r.http):'')+' · '+esc(zmTime(r.at))+'</div>'
    +'<div dir="ltr" style="font-size:12px;word-break:break-all;color:var(--mu)">'+u+'</div>'
-   +'<div>'+esc(LC_REASON[r.reason]||r.reason)+'</div></div>'
+   +'<div>'+esc(LC_REASON[r.reason]||r.reason)+'</div>'+(r.status!=='ok'&&isStaff()?'<div style="display:flex;justify-content:flex-end;margin-top:4px"><button class="btn g" type="button" style="padding:4px 12px;min-width:0" onclick="lcEdit(\''+esc(String(r.item_id))+'\')">✏️ تعديل اللعبة</button></div>':'')+'</div>'
  }).join('')+(show.length>200?'<div style="font-size:12px;color:var(--mu)">يُعرض أول 200 نتيجة فقط.</div>':'')
 }
 function lcLoad(silent){
@@ -2162,6 +2162,21 @@ function lcLoad(silent){
  }).catch(function(e){
   if(silent)return;var t=fnErr(e,'check-links');if(t)lcMsg(t+' وتأكد من تشغيل ملف SQL.','err')
  })
+}
+function lcIdx(id){for(var i=0;i<ITEMS.length;i++){if(ITEMS[i]&&ITEMS[i]._id!=null&&String(ITEMS[i]._id)===String(id))return i}return -1}
+function lcEdit(id){
+ if(!isStaff())return toast(NOPERM);
+ if(!/^\d{1,15}$/.test(String(id)))return;
+ var k=lcIdx(id);
+ if(k<0)return toast('اللعبة غير موجودة أو تم حذفها، حدّث الصفحة');
+ LC.editId=String(id);
+ editItem(k);
+ toast('تم فتح اللعبة للتعديل. بعد الحفظ يُعاد فحصها تلقائياً')
+}
+function lcAfterSave(id){
+ if(id==null||LC.editId==null||String(id)!==String(LC.editId))return;
+ LC.editId=null;
+ setTimeout(function(){var k=lcIdx(id);if(k>-1)lcOne(k)},700)
 }
 function lcOne(k){
  var o=ITEMS[k];
