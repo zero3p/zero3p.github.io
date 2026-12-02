@@ -580,10 +580,47 @@ body{background:radial-gradient(1200px 500px at 80% -5%,rgba(124,58,237,.18),tra
 #zn-fav svg,#mn-fav svg{color:#c026d3}
 @media(max-width:999px){#mobileNav{display:flex!important}body{padding-bottom:96px!important}.top{position:relative!important}}
 @media(min-width:1000px){#mobileNav{display:none!important}}
+/* header v3: stable layout on phone, tablet, laptop, desktop */
+.top{max-width:100%;box-sizing:border-box}
+.top>*{min-width:0}
+@media(min-width:1000px){
+.top{flex-wrap:wrap!important;gap:8px 10px!important;padding:10px clamp(12px,2.2vw,40px)!important;min-height:0!important}
+.top>.logo{order:1!important;flex:0 0 auto!important}
+.top>.sbox{order:2!important;flex:1 1 220px!important;min-width:170px!important;max-width:none!important}
+.top>.gear,.top>#accb,.top>#thm,.top>#lang{order:3!important}
+.zn{order:4!important;flex:1 1 100%!important;justify-content:center!important;gap:clamp(8px,2.2vw,32px)!important;padding-top:2px;border-top:1px solid rgba(139,92,246,.18)}
+.zn a,.zn button{padding:8px 12px;font-size:14px}
+.zn svg{width:22px;height:22px}
+}
+@media(min-width:1280px){
+.top{flex-wrap:nowrap!important;gap:10px!important}
+.zn{order:2!important;flex:1 1 auto!important;gap:2px!important;border-top:0;padding-top:0}
+.zn a,.zn button{padding:8px 9px;font-size:13.5px;gap:6px}
+.top>.sbox{order:3!important;flex:0 1 230px!important;min-width:160px!important}
+.top>.gear,.top>#accb,.top>#thm,.top>#lang{order:4!important;min-width:40px!important;min-height:40px!important;padding:4px 8px!important}
+}
+@media(min-width:1500px){
+.zn{gap:8px!important}
+.zn a,.zn button{padding:8px 12px;font-size:14.5px}
+.top>.sbox{flex:0 1 270px!important}
+}
+@media(max-width:999px){
+.top{gap:8px!important;padding:8px 12px!important}
+.top>.logo{flex:1 1 0!important;min-width:0!important;font-size:clamp(15px,4.6vw,22px)!important}
+.top>.logo .ze-word{min-width:0;white-space:nowrap}
+.top>.sbox{flex:1 1 100%!important;min-width:0!important}
+.top .search,.top>.sbox>.search{min-height:44px!important}
+}
+@media(max-width:400px){
+.top{gap:6px!important;padding:8px 10px!important}
+.top>.gear,.top>#accb,.top>#thm,.top>#lang{min-height:36px!important;min-width:36px!important;padding:2px 6px!important;font-size:11px!important;border-radius:12px!important}
+.top>.logo .ze-mark{width:30px!important;height:30px!important;font-size:18px!important}
+.top>.logo{gap:6px!important}
+}
 </style>
 </head> 
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d946ef"/><stop offset=".35" stop-color="#ec4899"/><stop offset=".7" stop-color="#f97316"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><symbol id="zi-home" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.500 2.500 11H5v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9h2.500z"/></symbol><symbol id="zi-grid" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></g></symbol><symbol id="zi-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21.500 10.500 20.100C5.400 15.500 2 12.400 2 8.600 2 5.500 4.400 3 7.500 3c1.700 0 3.400.8 4.500 2.100C13.100 3.800 14.800 3 16.500 3 19.600 3 22 5.500 22 8.600c0 3.800-3.400 6.900-8.500 11.500z"/></symbol><symbol id="zi-flame" viewBox="0 0 24 24"><path fill="currentColor" d="M13.500 1.500c.5 3.600-1.300 5.300-3 7.200C9.100 10.300 8 11.700 8 13.800c0 1 .3 1.800.9 2.500.1-1.500.9-2.600 2-3.300-.3 1.800.7 3 1.600 3.600 1.100-.6 1.600-1.500 1.500-2.800 1.500 1 2.500 2.500 2.500 4.400A6 6 0 0 1 6 18c0-3 1.500-5 3-6.800C11 8.800 13.200 6.500 13.500 1.500z"/></symbol><symbol id="zi-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M3 4.500h18A1.500 1.500 0 0 1 22.500 6v.4L12 13 1.500 6.400V6A1.500 1.500 0 0 1 3 4.500zM22.500 9v9A1.500 1.500 0 0 1 21 19.500H3A1.500 1.500 0 0 1 1.500 18V9L12 15.500z"/></symbol><symbol id="zi-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M16 16l5 5"/></g></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d946ef"/><stop offset=".35" stop-color="#ec4899"/><stop offset=".7" stop-color="#f97316"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><symbol id="zi-home" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.500 2.500 11H5v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9h2.500z"/></symbol><symbol id="zi-grid" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></g></symbol><symbol id="zi-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21.500 10.500 20.100C5.400 15.500 2 12.400 2 8.600 2 5.500 4.400 3 7.500 3c1.700 0 3.400.8 4.500 2.100C13.100 3.800 14.800 3 16.500 3 19.600 3 22 5.500 22 8.600c0 3.800-3.400 6.900-8.500 11.500z"/></symbol><symbol id="zi-flame" viewBox="0 0 24 24"><path fill="currentColor" d="M19.48 12.35c-1.57-4.08-7.16-4.3-5.81-10.23.1-.44-.37-.78-.75-.55C9.29 3.71 6.68 8 8.87 13.62c.18.46-.36.89-.75.59-1.81-1.37-2-3.34-1.84-4.75.06-.52-.62-.77-.91-.34C4.69 10.16 4 11.84 4 14.37c.38 5.6 5.11 7.32 6.81 7.54 2.43.31 5.06-.14 6.95-1.87 2.08-1.93 2.84-5.01 1.72-7.69zm-9.28 5.03c1.44-.35 2.18-1.39 2.38-2.31.33-1.43-.96-2.83-.09-5.09.33 1.87 3.27 3.04 3.27 5.08.08 2.53-2.66 4.7-5.56 2.32z"/></symbol><symbol id="zi-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M3 4.500h18A1.500 1.500 0 0 1 22.500 6v.4L12 13 1.500 6.400V6A1.500 1.500 0 0 1 3 4.500zM22.500 9v9A1.500 1.500 0 0 1 21 19.500H3A1.500 1.500 0 0 1 1.500 18V9L12 15.500z"/></symbol><symbol id="zi-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M16 16l5 5"/></g></symbol></defs></svg>
 <div id="splash"><span class="lgo bolt" style="width:150px;height:150px"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#000"/><text x="50" y="62" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-weight="900" font-size="46" fill="url(#gz)" stroke="#f5d0fe" stroke-width="1">ZE</text></svg><img src="/logo.png" alt="ZE" onerror="this.style.display='none'"></span><div class="wm"><span class="wmb">ZERO</span></div><div class="wm2">زيرو</div></div>
 <div class="top">
 <div class="logo" id="logo"><span class="ze-mark" aria-hidden="true">Z</span><span class="ze-word"><b>ZE <i>–</i> ZERO</b><small>كل ألعابك في مكان واحد</small></span></div><button class="gear" id="gear" onclick="openAdm()">⚙️</button><button class="lang" id="accb" onclick="openAcc()" aria-label="account">👤</button><button class="lang" id="thm" aria-label="theme"></button><button class="lang" id="lang"></button>
@@ -1598,6 +1635,11 @@ function thmOpt(){
  if(!isAdmin())return toast(NOPERM);
  var t=thmEnsure();t.m=$('thmMode').value=='static'?'static':'neon';t.g=$('thmGlow').checked;t.f=$('thmFollow').checked;thmChanged()
 }
+function thmErr(e){
+ if(e.status==401||e.status==403)return 'ممنوع بسبب سياسة RLS على جدول site_settings (403): شغّل ملف site_settings.sql ثم أعد المحاولة';
+ if(e.status==404||/42P01|does not exist|schema cache/i.test(e.detail||''))return 'جدول الإعدادات غير موجود: شغّل ملف site_settings.sql أولاً';
+ return 'تعذر الحفظ ('+e.status+')'
+}
 function thmSave(){
  if(!isAdmin())return toast(NOPERM);
  var t=thmClean(THM.cur);if(!t)return thmMsg('اختر ألواناً أولاً',1);
@@ -1609,7 +1651,7 @@ function thmSave(){
   if(!r.ok)return r.text().then(function(x){throw {status:r.status,detail:x}});
   THM.dirty=false;THM.saved=JSON.stringify(t);thmMsg('تم حفظ المظهر ✅ سيظهر لكل الزوار والأجهزة.');toast('تم الحفظ ✅')
  }).catch(function(e){
-  if(e&&e.status)thmMsg((e.status==404||/42P01|does not exist|schema cache/i.test(e.detail||''))?'جدول الإعدادات غير موجود: شغّل ملف site_settings.sql أولاً':'تعذر الحفظ ('+e.status+')',1);
+  if(e&&e.status)thmMsg(thmErr(e),1);
   else if(e!=='perm')thmMsg('تعذر الحفظ',1)
  })
 }
@@ -1624,7 +1666,7 @@ function thmReset(){
   if(!r.ok)return r.text().then(function(x){throw {status:r.status,detail:x}});
   THM.cur=null;THM.dirty=false;THM.saved='';thmApply(null);thmFill();thmMsg('تمت استعادة التصميم الافتراضي ✅');toast('تمت الاستعادة ✅')
  }).catch(function(e){
-  if(e&&e.status)thmMsg('تعذر الحفظ ('+e.status+')',1);else if(e!=='perm')thmMsg('تعذر الحفظ',1)
+  if(e&&e.status)thmMsg(thmErr(e),1);else if(e!=='perm')thmMsg('تعذر الحفظ',1)
  })
 }
 function thmExtract(px){
