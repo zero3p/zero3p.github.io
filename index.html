@@ -2354,7 +2354,7 @@ window.gmedHero=function(o,el,hold){
 window.gmedDet=function(o){
  var box=document.getElementById('gmed');if(!box)return;
  box.innerHTML='';box.dataset.n=o.n;
- gmGet(o,function(m){
+ (window.ZCIN_GET||gmGet)(o,function(m){
   var zu=[];try{zu=(m&&window.ZCIN_USED)?window.ZCIN_USED(m,o):[]}catch(e){}var vs=m?m.videos.filter(function(v){return zu.indexOf(v.id)<0}):[];if(!m||box.dataset.n!==o.n||(!m.shots.length&&!vs.length))return;
   var L=lang=='ar';
   box.innerHTML='';
@@ -3108,30 +3108,85 @@ function Card(v){
  c.onclick=play;c.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();play()}};
  Z.players.push(p);return c}
 
-var BAD=/review|reaction|react\b|\bmod\b|mods\b|fan[- ]?(made|film)|leak|rumou?r|tutorial|how to|guide|let'?s play|walkthrough|part \d|tier list|ranking|top \d+|\bvs\b|unboxing|stream|crack|download|\u0645\u0631\u0627\u062C\u0639\u0629|\u0634\u0631\u062D|\u062A\u062D\u0645\u064A\u0644/i,TR=/trailer|announce|reveal|\u062A\u0631\u064A\u0644\u0631|\u0625\u0639\u0644\u0627\u0646/i,GP=/gameplay|game play|combat|boss|campaign|\u0642\u064A\u0645\u0628\u0644\u0627\u064A|\u0623\u0633\u0644\u0648\u0628 \u0627\u0644\u0644\u0639\u0628/i;
-function yrOk(o){return !!o&&!!o.n&&/^(19|20)\d{2}$/.test(String(o.yr==null?'':o.yr).trim())}
-function titleOk(v,o){var t=String(v.title||'');if(!t||BAD.test(t))return false;var ys=t.match(/\b(?:19|20)\d{2}\b/g);if(ys){var y=+o.yr;if(ys.every(function(s){return Math.abs(+s-y)>1}))return false}return true}
-function pick(m,o){
- if(!m||!m.videos||!m.videos.length||!yrOk(o))return null;
- var vs=m.videos.filter(function(v){return titleOk(v,o)}),prev=null,k;
- for(k=0;k<vs.length&&!prev;k++)if(TR.test(vs[k].title)&&!GP.test(vs[k].title))prev=vs[k];
- for(k=0;k<vs.length&&!prev;k++)if(TR.test(vs[k].title))prev=vs[k];
- var hl=vs.filter(function(v){return v!==prev&&GP.test(v.title)});
- return(prev||hl.length)?{prev:prev,hl:hl}:null}
-window.ZCIN_USED=function(m,o){var k=pick(m,o);if(!k)return[];var a=k.hl.map(function(v){return v.id});if(k.prev)a.push(k.prev.id);return a};
+var STOP={the:1,of:1,a:1,an:1,and:1,for:1,to:1,in:1,on:1,at:1,with:1,vs:1};
+var BAD=/review|reaction|react\b|\bmods?\b|modded|tutorial|\bguide\b|how to|\btips?\b|tier list|ranking|top \d+|\bvs\b|versus|unboxing|crack|download|livestream|\bstream(ing)?\b|fan[- ]?(made|film|game)|leak|rumou?r|let'?s play|lets play|commentary|explained|analysis|breakdown|comparison|\bbest\b|\bworst\b|easter egg|secrets?\b|speed ?run|glitch|cheats?|trainer|install|\bapk\b|giveaway|\bnews\b|\u0645\u0631\u0627\u062C\u0639\u0629|\u0634\u0631\u062D|\u062A\u062D\u0645\u064A\u0644|\u062A\u062C\u0631\u0628\u0629/i;
+var BRAND={marvel:1,marvels:1,disney:1,tom:1,clancys:1,sid:1,meiers:1,sony:1,bethesda:1,ubisoft:1,rockstar:1,capcom:1,konami:1,nintendo:1,microsoft:1,ea:1,sports:1,tm:1,original:1};
+var EDIT=/remake|remaster(ed)?|reboot|reimagined|definitive|reloaded/i;
+var GENW='trailer teaser gameplay game play walkthrough official launch story combat cinematic announcement announce reveal footage ingame in demo preview overview first look full match part pt episode ep clip video vol volume chapter level mission stage round day season boss campaign multiplayer coop co op battle race action new live version edition 4k 8k hd uhd 60fps 1080p 720p ps4 ps5 ps3 ps2 psp pc xbox one series x s switch playstation e3 gamescom summer showcase state of play tv spot opening intro release date world premiere extended short full the game games'.split(' ');
+var GEN={};GENW.forEach(function(w){GEN[w]=1});
+var ROM={ii:2,iii:3,iv:4,vi:6,vii:7,viii:8,ix:9};
+function norm(s){var x=String(s||'').toLowerCase();try{x=x.normalize('NFKD').replace(/[\u0300-\u036f]/g,'')}catch(e){}return x.replace(/[\u2019'`\u00B4]/g,'').replace(/&/g,' and ').replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').trim()}
+function cleanName(n){var s=String(n||'');s=s.replace(/[\u2122\u00AE\u00A9]/g,' ').replace(/_/g,' ').replace(/\(.*?\)|\[.*?\]/g,' ').replace(/\bv?\d+(\.\d+){1,}\b/gi,' ').replace(/\+\s*(\d+\s*)?(dlcs?|updates?)\b.*$/i,' ').replace(/\b(update|patch|dlcs?|repack|backport|fix|pkg|usa|eur|jpn|multi\d*)\b.*$/i,' ').replace(/\b(deluxe|ultimate|gold|digital|standard|premium|day one|special|collector'?s|launch)\s+edition\b/gi,' ').replace(/\b(ps[1-5]|psp|ps ?vita|pkg|ps one)\b/gi,' ').replace(/\bgame of the year( edition)?\b|\bgoty\b/gi,' ').replace(/\s+-\s*$/,' ').replace(/\s+/g,' ').trim();return s||String(n||'').trim()}
+function shortName(n){var s=cleanName(n),m=/^(.{3,}?)\s*(?::|\u2013|\u2014|\s-\s)\s*.+$/.exec(s);return m?m[1].trim():s}
+function numTok(x){return /^\d{1,4}$/.test(x)?x:(ROM[x]?String(ROM[x]):null)}
+function ginfo(o){var tk=norm(cleanName(o.n)).split(' ').filter(Boolean),sig=[],nums=[];tk.forEach(function(x){var nn=numTok(x);if(nn!==null)nums.push(nn);else if(!STOP[x])sig.push(x)});return{sig:sig,nums:nums,edit:EDIT.test(o.n||''),yr:parseInt(o.yr,10)||0}}
+function rel(v,g,strict){
+ var t=String(v.title||'');if(!t||BAD.test(t))return null;
+ var tt=norm(t).replace(/\b(trailer|teaser|gameplay|walkthrough|part|pt|episode|ep|clip|video|vol|volume|chapter|level|mission|stage|round|day|season|match|no)\s*\d+\b/g,' '),tk=tt.split(' ').filter(Boolean);
+ if(EDIT.test(t)&&!g.edit)return null;
+ var yrs=tk.filter(function(x){return /^(19|20)\d\d$/.test(x)&&g.nums.indexOf(x)<0});
+ if(g.yr&&yrs.length&&yrs.every(function(y){return Math.abs(+y-g.yr)>1}))return null;
+ var tn=[];tk.forEach(function(x){if(/^(19|20)\d\d$/.test(x)&&g.nums.indexOf(x)<0)return;var nn=numTok(x);if(nn!==null)tn.push(nn)});
+ var hit=0;g.sig.forEach(function(w){if(tk.indexOf(w)>-1)hit++});
+ var need=Math.max(1,Math.ceil(g.sig.length*.6)),left=tk.filter(function(x){return g.sig.indexOf(x)<0&&!STOP[x]&&!GEN[x]&&numTok(x)===null&&x.length>1});
+ if(hit>=need&&hit>0){
+  if(left.some(function(x){return !BRAND[x]}))return null;
+  if(tn.length){if(!g.nums.length||!tn.some(function(n){return g.nums.indexOf(n)>-1}))return null}
+  else if(g.nums.length)return null;
+  return{named:true}}
+ if(hit>0)return null;
+ if(strict)return null;
+ if(left.length>1||tn.length)return null;
+ return{named:false}}
+function pscore(t){t=String(t||'');if(/official[^|]*trailer/i.test(t))return 5;if(/(launch|story|cinematic|release date|announcement)[^|]*trailer/i.test(t))return 4;if(/gameplay[^|]*trailer/i.test(t))return 3;if(/trailer|teaser|reveal|announce|cinematic|opening|intro|tv spot|world premiere|\u062A\u0631\u064A\u0644\u0631|\u0625\u0639\u0644\u0627\u0646/i.test(t))return 2;return 0}
+function hscore(t){return /gameplay|game play|walkthrough|in[- ]?game|footage|combat|full match|\bmatch\b|boss|campaign|mission|multiplayer|co[- ]?op|\bdemo\b|first look|preview|overview|battle|\brace\b|\u0642\u064A\u0645\u0628\u0644\u0627\u064A|\u0623\u0633\u0644\u0648\u0628 \u0627\u0644\u0644\u0639\u0628/i.test(String(t||''))?1:0}
+function classify(c,o){
+ if(!o||!o.n)return null;var g=ginfo(o);if(!g.sig.length&&!g.nums.length)return null;
+ var seen={},ok=[];
+ (c||[]).forEach(function(v){if(!v||seen[v.id])return;seen[v.id]=1;var r=rel(v,g,!!v.strict);if(r)ok.push({v:v,named:r.named,p:pscore(v.title),h:hscore(v.title)})});
+ var prev=null;ok.forEach(function(x){if(x.p>0){var s=x.p*10-(x.h?1:0);if(!prev||s>prev.s)prev={x:x,s:s}}});
+ var pv=prev?prev.x.v:null;
+ var hl=ok.filter(function(x){return x.v!==pv&&(x.h||(x.named&&!x.p))}).map(function(x){return x.v}).slice(0,4);
+ return(pv||hl.length)?{prev:pv,hl:hl}:null}
+var CIN={mem:{},used:{}};
+function parseVids(j,strict){var a=[];if(!j||j.status!=='ok'||!Array.isArray(j.videos))return a;j.videos.forEach(function(v){if(v&&typeof v.id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(v.id)&&a.length<12)a.push({id:v.id,title:String(v.title||'').slice(0,120),strict:strict})});return a}
+function rawFetch(name,year){try{return fetch(SB_URL+'/functions/v1/game-media',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({name:name,year:year||''})}).then(function(r){return r.ok?r.json():null},function(){return null}).catch(function(){return null})}catch(e){return Promise.resolve(null)}}
+var GG={};
+window.ZCIN_GET=function(o,cb){var k=o.n,e=GG[k];if(e&&Date.now()-e.t<20000){if(e.q)e.q.push(cb);else cb(e.m);return}e=GG[k]={t:Date.now(),q:[cb],m:null};gmGet(o,function(m){var q=e.q;e.q=null;e.m=m;q.forEach(function(f){try{f(m)}catch(x){}})})};
+var NEGK='zcin_neg:',NEGT=30*60*1000;
+function negGet(k){try{var v=localStorage.getItem(NEGK+k);if(!v)return false;if(Date.now()-(+v)<NEGT)return true;localStorage.removeItem(NEGK+k)}catch(e){}return false}
+function negSet(k){try{localStorage.setItem(NEGK+k,String(Date.now()))}catch(e){}}
+function build(o){
+ if(CIN.mem[o.n])return CIN.mem[o.n];
+ var yr=o.yr?String(o.yr):'',nk=o.n+'|'+yr;
+ if(negGet(nk))return Promise.resolve(null);
+ var cn=cleanName(o.n),same=cn===String(o.n).trim().replace(/\s+/g,' ');
+ var p=new Promise(function(res){
+  function fin(c){var r=classify(c,o);if(r){var u=[];if(r.prev)u.push(r.prev.id);r.hl.forEach(function(v){u.push(v.id)});CIN.used[o.n]=u;CIN.mem[o.n]=Promise.resolve(r)}else negSet(nk);res(r)}
+  if(typeof gmGet!=='function'){res(null);return}
+  window.ZCIN_GET(o,function(m){
+   var c=(m&&m.videos||[]).map(function(v){return{id:v.id,title:v.title||'',strict:false}}),r=classify(c,o);
+   if((r&&r.prev)||same){fin(c);return}
+   rawFetch(cn,yr).then(function(j){parseVids(j,false).forEach(function(v){c.push(v)});fin(c)},function(){fin(c)});
+  });
+ });
+ CIN.mem[o.n]=p;p.then(function(r){if(!r&&CIN.mem[o.n]===p)delete CIN.mem[o.n]});
+ return p}
+window.ZCIN_USED=function(m,o){try{if(o&&CIN.used[o.n])return CIN.used[o.n];var r=classify((m&&m.videos||[]).map(function(v){return{id:v.id,title:v.title||'',strict:false}}),o);if(!r)return[];var u=[];if(r.prev)u.push(r.prev.id);r.hl.forEach(function(v){u.push(v.id)});return u}catch(e){return[]}};
+function dedupe(ids){try{var th=D.querySelectorAll('#gmed .gm-it.v img');for(var i=0;i<th.length;i++){var s=th[i].getAttribute('src')||'';if(ids.some(function(id){return s.indexOf('/vi/'+id+'/')>-1}))th[i].parentNode.parentNode&&th[i].parentNode.parentNode.removeChild(th[i].parentNode)}}catch(e){}}
 function mount(host){
  host.setAttribute('data-z','1');var n=host.getAttribute('data-n'),o=null;
  try{for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].n===n){o=ITEMS[i];break}}catch(e){}
- if(!o||typeof gmGet!=='function')return;
- gmGet(o,function(m){
-  if(!host.isConnected||host.getAttribute('data-n')!==n)return;
-  var pk=pick(m,o);if(!pk)return;
+ if(!o||typeof SB_URL==='undefined'||!SB_URL)return;
+ build(o).then(function(pk){
+  if(!pk||!host.isConnected||host.getAttribute('data-n')!==n)return;
   var A=AR(),root=el('section','zc');
   root.setAttribute('aria-label','ZE ZERO GAME CINEMA');
   var h=el('div','zc-h'),b=el('span','zc-b');b.textContent='ZE ZERO GAME CINEMA';h.appendChild(b);root.appendChild(h);
   if(pk.prev){var s1=el('div','zc-sec'),t1=el('div','zc-t');t1.textContent=A?'\u0645\u0639\u0627\u064A\u0646\u0629 \u0627\u0644\u0644\u0639\u0628\u0629 \u00B7 Game Preview':'Game Preview';s1.appendChild(t1);s1.appendChild(Prev(host,pk.prev));root.appendChild(s1)}
   if(pk.hl.length){var s2=el('div','zc-sec'),t2=el('div','zc-t');t2.textContent=A?'\u0623\u0628\u0631\u0632 \u0644\u0642\u0637\u0627\u062A \u0627\u0644\u0644\u0639\u0628 \u00B7 Gameplay Highlights':'Gameplay Highlights';s2.appendChild(t2);var g=el('div','zc-grid');pk.hl.forEach(function(v){g.appendChild(Card(v))});s2.appendChild(g);root.appendChild(s2)}
   host.appendChild(root);
+  var ids=CIN.used[o.n]||[];dedupe(ids);setTimeout(function(){dedupe(ids)},600);setTimeout(function(){dedupe(ids)},2000);
  });
 }
 var sched=false;function scan(){sched=false;var l=D.querySelectorAll('.zcin:not([data-z])');for(var i=0;i<l.length;i++){try{mount(l[i])}catch(e){console.error('cinema',e)}}
