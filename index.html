@@ -734,6 +734,101 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
 #zsb{max-width:100vw}
 @media(max-height:480px){.zs-head{padding:10px 14px}.zs-in{gap:10px;padding-top:10px}.zs-prem{min-height:54px}.zs-i,.zs-pm{min-height:44px}.zs-ex{height:44px}}
 </style>
+<style id="zd-css">
+/* ===== ZE ZERO DISCOVERY (additive module — scoped to .zd / .zd-modal only) ===== */
+.zd{--zd-bg:#110b2e;--zd-bg2:#0b0722;--zd-bd:rgba(139,92,246,.4);--zd-ac:#7c3aed;--zd-ac2:#c084fc;--zd-tx:#f4f0ff;--zd-mu:#b9acdf;--zd-hot:#fb923c;max-width:1500px;margin:8px auto 4px;padding:12px clamp(12px,2.6vw,34px) 0;color:var(--zd-tx);font-family:inherit}
+html:has(#zeThm) .zd,html:has(#zeThm) .zd-modal{--zd-bg:var(--card);--zd-bg2:var(--bar);--zd-bd:var(--bd);--zd-ac:var(--ac);--zd-ac2:var(--ac);--zd-tx:var(--tx);--zd-mu:var(--mu)}
+.zd[hidden]{display:none!important}
+.zd *,.zd-modal *{box-sizing:border-box}
+.zd-wrap{position:relative;overflow:hidden;border:1px solid var(--zd-bd);border-radius:24px;padding:clamp(14px,2.2vw,26px);background:radial-gradient(120% 150% at 100% 0,rgba(168,85,247,.24),transparent 55%),radial-gradient(90% 120% at 0 100%,rgba(251,146,60,.08),transparent 60%),linear-gradient(145deg,var(--zd-bg),var(--zd-bg2));box-shadow:0 0 0 1px rgba(192,132,252,.1),0 18px 44px rgba(20,8,60,.5)}
+.zd-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.zd-ttl{display:flex;align-items:center;gap:13px;min-width:0}
+.zd-ico{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#7c3aed,#c026d3);box-shadow:0 0 22px rgba(168,85,247,.55)}
+.zd-ico svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.zd-ttl h3{margin:0;font-size:clamp(20px,2.6vw,30px);font-weight:900;letter-spacing:1px;line-height:1.1;direction:ltr;unicode-bidi:isolate;color:var(--zd-tx)}
+.zd-ttl h3 em{font-style:normal;background:linear-gradient(100deg,#e9d5ff,#c084fc 55%,#fb923c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.zd-ttl p{margin:5px 0 0;font-size:clamp(12px,1.3vw,14.5px);color:var(--zd-mu);line-height:1.5}
+.zd-surp{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:10px 24px;border-radius:15px;font-weight:900;font-size:16px;cursor:pointer;border:1px solid rgba(216,180,254,.6);box-shadow:0 0 22px rgba(124,58,237,.55);transition:transform .15s,box-shadow .15s}
+.zd-surp:hover{transform:translateY(-2px);box-shadow:0 0 32px rgba(168,85,247,.8)}
+.zd-surp:active{transform:scale(.97)}
+.zd-dice{font-size:20px;display:inline-block;transition:transform .5s}
+.zd-surp:hover .zd-dice{transform:rotate(180deg)}
+.zd-main{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:18px}
+.zd-main>*,.zd-flt,.zd-gotd,.zd-res{min-width:0}
+@media(min-width:960px){.zd-main{grid-template-columns:minmax(360px,440px) minmax(0,1fr);align-items:stretch}}
+/* game of the day */
+.zd-gotd{position:relative;display:grid;grid-template-columns:clamp(104px,31%,170px) minmax(0,1fr);gap:14px;padding:12px;border-radius:20px;border:1px solid rgba(251,146,60,.5);background:linear-gradient(145deg,rgba(251,146,60,.13),rgba(124,58,237,.16));box-shadow:0 0 26px rgba(251,146,60,.12)}
+.zd-gcover,.zd-mcover{position:relative;aspect-ratio:3/4;border-radius:14px;border:1px solid rgba(192,132,252,.5);box-shadow:0 8px 22px rgba(0,0,0,.5);background-size:cover;background-position:center;background-repeat:no-repeat;overflow:hidden}
+.zd-gcover{cursor:pointer;align-self:start;transition:transform .2s}
+.zd-gcover:hover{transform:scale(1.03)}
+.zd-gcover strong,.zd-mcover strong{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;font-weight:800;font-size:15px;line-height:1.25;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.7)}
+.zd-gbody{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.zd-badge{display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:12px;color:#2a1200;background:linear-gradient(100deg,#fbbf24,#fb923c);border-radius:999px;padding:4px 12px;box-shadow:0 0 14px rgba(251,146,60,.5)}
+.zd-gname{margin:0;font-size:clamp(17px,2vw,22px);font-weight:900;line-height:1.3;color:#fff;overflow-wrap:anywhere}
+.zd-gname a{color:inherit;text-decoration:none}
+.zd-desc{margin:0;font-size:13px;line-height:1.7;color:var(--zd-mu);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.zd-meta{display:flex;flex-wrap:wrap;gap:6px}
+.zd-pill{display:inline-flex;align-items:center;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;line-height:1.5;color:#efe9ff;background:rgba(88,60,200,.3);border:1px solid rgba(139,92,246,.5);white-space:nowrap}
+.zd-pill.k{color:#fde68a;border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.12)}
+.zd-gfoot{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:auto}
+.zd-gfoot .btn{min-height:40px;padding:8px 18px;font-weight:800;cursor:pointer}
+.zd-next{font-size:11.5px;color:var(--zd-mu)}
+/* filters */
+.zd-flt{display:flex;flex-direction:column;gap:13px;padding:14px 16px;border-radius:20px;border:1px solid var(--zd-bd);background:rgba(10,6,32,.45)}
+.zd-gl{font-size:12px;font-weight:800;color:var(--zd-mu);margin-bottom:7px;letter-spacing:.2px}
+.zd-row{display:flex;flex-wrap:wrap;gap:8px}
+.zd-chip{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:6px 13px;border-radius:999px;font:inherit;font-size:13px;font-weight:700;line-height:1.2;cursor:pointer;color:#e4dcff;background:rgba(88,60,200,.16);border:1px solid rgba(139,92,246,.42);transition:transform .15s,background .15s,border-color .15s,box-shadow .15s}
+.zd-chip:hover:not(:disabled){transform:translateY(-1px);border-color:#c084fc;background:rgba(124,58,237,.3)}
+.zd-chip i{font-style:normal;font-size:11px;font-weight:800;opacity:.75;background:rgba(0,0,0,.28);border-radius:999px;padding:1px 7px}
+.zd-chip.on{color:#fff;background:linear-gradient(135deg,#7c3aed,#a855f7);border-color:#d8b4fe;box-shadow:0 0 18px rgba(168,85,247,.55)}
+.zd-chip.on i{opacity:1;background:rgba(0,0,0,.25)}
+.zd-chip:disabled{opacity:.36;cursor:not-allowed}
+.zd-chip .platform-icon{width:20px;height:20px;filter:none}
+.zd-chip .platform-icon svg,.zd-chip .platform-icon img{width:18px;height:18px;object-fit:contain}
+.zd-chip.more{border-style:dashed;background:transparent}
+/* results */
+.zd-res{margin-top:18px}
+.zd-hint{padding:13px 16px;border:1px dashed var(--zd-bd);border-radius:16px;text-align:center;font-size:13.5px;color:var(--zd-mu)}
+.zd-rh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.zd-rh b{font-size:15px;font-weight:800}
+.zd-clear{font:inherit;font-size:13px;font-weight:700;cursor:pointer;color:#fff;background:rgba(239,68,68,.16);border:1px solid rgba(248,113,113,.5);border-radius:999px;padding:6px 15px}
+.zd-clear:hover{background:rgba(239,68,68,.3)}
+.zd-none{padding:30px 10px;text-align:center;color:var(--zd-mu);font-size:14px}
+.zd-more{display:flex;justify-content:center;margin-top:18px}
+.zd-more .btn{min-width:180px;font-weight:800;cursor:pointer}
+/* surprise modal */
+.zd-modal{--zd-bg:#110b2e;--zd-bg2:#0b0722;--zd-bd:rgba(139,92,246,.5);--zd-tx:#f4f0ff;--zd-mu:#b9acdf;position:fixed;inset:0;z-index:84;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,2,20,.84);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);animation:zdFade .2s ease}
+.zd-mbox{position:relative;width:min(400px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 18px 18px;border-radius:24px;border:1px solid var(--zd-bd);color:var(--zd-tx);text-align:center;background:radial-gradient(120% 90% at 50% 0,rgba(168,85,247,.3),transparent 60%),linear-gradient(160deg,var(--zd-bg),var(--zd-bg2));box-shadow:0 0 60px rgba(124,58,237,.45),0 30px 70px rgba(0,0,0,.6)}
+.zd-x{position:absolute;top:10px;inset-inline-end:10px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(192,132,252,.5);background:rgba(0,0,0,.35);color:#fff;font-size:16px;cursor:pointer;line-height:1;padding:0}
+.zd-mh{font-weight:900;font-size:15px;letter-spacing:.4px;color:#e9d5ff}
+.zd-mcover{width:min(200px,56%);cursor:default}
+.zd-mname{margin:0;font-size:clamp(18px,4.6vw,23px);font-weight:900;line-height:1.3;overflow-wrap:anywhere;min-height:1.3em}
+.zd-mmeta{justify-content:center;min-height:30px}
+.zd-scope{font-size:12px;color:var(--zd-mu)}
+.zd-mact{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+.zd-mact .btn{flex:1 1 150px;min-height:46px;font-weight:800;cursor:pointer}
+.zd-mbox.spin .zd-mcover{filter:blur(1.2px) saturate(1.2);animation:zdShake .18s infinite}
+.zd-mbox.spin .zd-mmeta,.zd-mbox.spin .zd-mact,.zd-mbox.spin .zd-scope{visibility:hidden}
+.zd-mbox.rev .zd-mcover{animation:zdPop .55s ease both;box-shadow:0 0 34px rgba(168,85,247,.8),0 10px 26px rgba(0,0,0,.6)}
+.zd a:focus-visible,.zd button:focus-visible,.zd-modal button:focus-visible{outline:2px solid #fbbf24;outline-offset:2px}
+@keyframes zdFade{from{opacity:0}to{opacity:1}}
+@keyframes zdPop{0%{transform:scale(.8) rotate(-3deg);opacity:.5}60%{transform:scale(1.07)}100%{transform:none;opacity:1}}
+@keyframes zdShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@media(max-width:640px){
+ .zd{padding-top:8px}
+ .zd-wrap{border-radius:20px;padding:14px 12px}
+ .zd-head{gap:12px}
+ .zd-ico{width:42px;height:42px;border-radius:13px}.zd-ico svg{width:24px;height:24px}
+ .zd-surp{width:100%}
+ .zd-gotd{grid-template-columns:104px minmax(0,1fr);gap:11px;padding:10px}
+ .zd-desc{-webkit-line-clamp:2;font-size:12.5px}
+ .zd-flt{padding:12px 10px}
+ .zd-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .zd-row::-webkit-scrollbar{display:none}
+ .zd-chip{flex:none}
+}
+@media(prefers-reduced-motion:reduce){.zd *,.zd-modal,.zd-modal *{animation:none!important;transition:none!important}}
+</style>
 </head> 
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d946ef"/><stop offset=".35" stop-color="#ec4899"/><stop offset=".7" stop-color="#f97316"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><symbol id="zi-home" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.500 2.500 11H5v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9h2.500z"/></symbol><symbol id="zi-grid" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></g></symbol><symbol id="zi-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21.500 10.500 20.100C5.400 15.500 2 12.400 2 8.600 2 5.500 4.400 3 7.500 3c1.700 0 3.400.8 4.500 2.100C13.100 3.800 14.800 3 16.500 3 19.600 3 22 5.500 22 8.600c0 3.800-3.400 6.900-8.500 11.500z"/></symbol><symbol id="zi-flame" viewBox="0 0 24 24"><path fill="currentColor" d="M19.48 12.35c-1.57-4.08-7.16-4.3-5.81-10.23.1-.44-.37-.78-.75-.55C9.29 3.71 6.68 8 8.87 13.62c.18.46-.36.89-.75.59-1.81-1.37-2-3.34-1.84-4.75.06-.52-.62-.77-.91-.34C4.69 10.16 4 11.84 4 14.37c.38 5.6 5.11 7.32 6.81 7.54 2.43.31 5.06-.14 6.95-1.87 2.08-1.93 2.84-5.01 1.72-7.69zm-9.28 5.03c1.44-.35 2.18-1.39 2.38-2.31.33-1.43-.96-2.83-.09-5.09.33 1.87 3.27 3.04 3.27 5.08.08 2.53-2.66 4.7-5.56 2.32z"/></symbol><symbol id="zi-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M3 4.500h18A1.500 1.500 0 0 1 22.500 6v.4L12 13 1.500 6.400V6A1.500 1.500 0 0 1 3 4.500zM22.500 9v9A1.500 1.500 0 0 1 21 19.500H3A1.500 1.500 0 0 1 1.500 18V9L12 15.500z"/></symbol><symbol id="zi-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M16 16l5 5"/></g></symbol></defs></svg>
@@ -749,6 +844,7 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
 </section>
 <div class="tabs" id="tabs"></div>
 <div class="adslot" id="ad-top"><!-- كود الإعلان هنا / ad code here --></div>
+<section class="zd" id="zdisc" aria-label="ZE ZERO DISCOVERY" hidden></section>
 <div class="w" id="main">
 <div class="head">
 <h2 id="ttl"></h2>
@@ -2848,6 +2944,265 @@ function lcRecheck(){
  setInterval(function(){try{var a=$('adm');if(a&&a.classList.contains('on')&&isAdmin())zmLoad(true)}catch(e){}},60000);
 })();
 applyAdm();if(SB_URL&&sess())loadRole().then(function(){applyAdm();if(location.hash=='#admin')openAdm();if(isAdm()){drawList();loadCategories()}if(isAdmin())zmLoad(true);if(isStaff())lcLoad(true)});if(SB_URL){plgLoad();dvLoad()}else if(location.hash=='#admin')openAdm();
+/* ===== ZE ZERO DISCOVERY — additive module =====
+   Reads the site's live data (ITEMS / TABS / CAT_ROWS / STATS / favs) and reuses zeCard() + gpGo().
+   Invents nothing: platforms, genres, play mode and sizes all come from each game's own saved fields.
+   The only existing function touched is render(), wrapped so Discovery can refresh after data loads. */
+try{
+var ZD=(function(){
+ var NONGAME={app:1,theme:1,emu:1},PAGE=12,TZ=3*36e5,DAY=864e5;
+ var S={plat:'',genre:'',mode:'',size:'',shown:PAGE,gAll:false};
+ var box=null,meta=[],sig='',lastItems=null,drawn=false,dayDrawn='',modal=null,spinT=0,opener=null,lastPick=null;
+ var X={
+  ar:{sub:'اكتشف لعبتك القادمة من مكتبة ZE ZERO — {n} لعبة بانتظارك',surp:'فاجئني',gotd:'لعبة اليوم',view:'عرض اللعبة',next:'تتغير بعد {t}',
+   plat:'المنصة',genre:'النوع / التصنيف',mode:'نمط اللعب',size:'حجم اللعبة',all:'الكل',single:'فردي',multi:'جماعي',both:'فردي وجماعي',
+   s1:'أقل من 5 GB',s2:'5 – 20 GB',s3:'20 – 50 GB',s4:'أكثر من 50 GB',clear:'مسح الفلاتر',found:'{n} لعبة مطابقة',none:'لا توجد ألعاب مطابقة لهذه الاختيارات حالياً. جرّب تغيير الفلاتر.',
+   more:'عرض المزيد',hint:'اختر منصة أو نوعاً أو نمط لعب أو حجماً لبدء الاكتشاف، أو اضغط «فاجئني».',again:'🎲 مرة ثانية',open:'افتح اللعبة',
+   scopeF:'اختيار عشوائي ضمن فلاترك الحالية',scopeA:'اختيار عشوائي من كل مكتبة الموقع',fromAll:'من كل الألعاب',close:'إغلاق',moreG:'المزيد',lessG:'أقل',h:'س',m:'د'},
+  en:{sub:'Discover your next game from the ZE ZERO library — {n} games waiting',surp:'Surprise me',gotd:'Game of the day',view:'View game',next:'Changes in {t}',
+   plat:'Platform',genre:'Genre',mode:'Play mode',size:'Game size',all:'All',single:'Single-player',multi:'Multiplayer',both:'Single & multi',
+   s1:'Under 5 GB',s2:'5 – 20 GB',s3:'20 – 50 GB',s4:'Over 50 GB',clear:'Clear filters',found:'{n} matching games',none:'No games match these choices right now. Try changing the filters.',
+   more:'Show more',hint:'Pick a platform, genre, play mode or size to start discovering — or hit “Surprise me”.',again:'🎲 Again',open:'Open game',
+   scopeF:'Random pick within your current filters',scopeA:'Random pick from the whole library',fromAll:'From all games',close:'Close',moreG:'More',lessG:'Less',h:'h',m:'m'}
+ };
+ function T(){return X[lang=='en'?'en':'ar']}
+ function el(i){return document.getElementById(i)}
+ function e(s){return esc(s)}
+ /* ---- genre normalisation: merge Arabic / English spellings of the same genre that already exist in the data ---- */
+ var GI={};
+ function addG(k,ar,en,al){var o={k:k,ar:ar,en:en};al.forEach(function(a){a=String(a).toLowerCase();if(!GI[a])GI[a]=o})}
+ addG('action','أكشن','Action',['action','أكشن','اكشن','حركة']);
+ addG('adventure','مغامرات','Adventure',['adventure','مغامرات','مغامرة']);
+ addG('horror','رعب','Horror',['horror','رعب']);
+ addG('sport','رياضة','Sports',['sport','sports','رياضة','رياضي','رياضات']);
+ addG('racing','سباق','Racing',['racing','سباق','سباقات']);
+ addG('fighting','قتال','Fighting',['fighting','قتال']);
+ addG('openworld','عالم مفتوح','Open World',['open world','openworld','عالم مفتوح']);
+ addG('rpg','لعب أدوار','RPG',['rpg','role-playing (rpg)','role-playing','role playing','لعب أدوار','لعب ادوار']);
+ addG('puzzle','ألغاز','Puzzle',['puzzle','ألغاز','الغاز']);
+ addG('simulation','محاكاة','Simulation',['simulation','simulator','محاكاة']);
+ addG('shooter','تصويب','Shooter',['shooter','تصويب','إطلاق نار','اطلاق نار','fps']);
+ addG('strategy','استراتيجية','Strategy',['strategy','استراتيجية']);
+ try{if(typeof GF_GENRE_AR==='object'&&GF_GENRE_AR)Object.keys(GF_GENRE_AR).forEach(function(en){var ar=GF_GENRE_AR[en];addG(en.toLowerCase(),ar,en,[en,ar])})}catch(x){}
+ function gInfo(raw){var s=String(raw==null?'':raw).trim();if(!s)return null;return GI[s.toLowerCase()]||{k:s.toLowerCase(),ar:s,en:s}}
+ function gLabel(o){return lang=='en'?o.en:o.ar}
+ /* ---- size parsing (from each game's own "s" field, e.g. "2 GB") ---- */
+ function toGB(s){
+  s=String(s==null?'':s).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/٫/g,'.');
+  var m=/(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:[.,]\d+)?)\s*([a-zA-Zء-ي]+)?/.exec(s);if(!m)return null;
+  var n=m[1];n=/^\d{1,3}(,\d{3})+/.test(n)?n.replace(/,/g,''):n.replace(',','.');n=parseFloat(n);if(!isFinite(n))return null;
+  var u=(m[2]||'').toLowerCase();
+  if(/^(tb|t$|tib|تيرا)/.test(u))return n*1024;
+  if(/^(gb|g$|gib|جيجا|غيغا|جي)/.test(u))return n;
+  if(/^(mb|m$|mib|ميجا|ميغا)/.test(u))return n/1024;
+  if(/^(kb|k$|kib|كيلو)/.test(u))return n/1048576;
+  return null}
+ function bucket(g){return g==null?'':g<5?'s1':g<20?'s2':g<50?'s3':'s4'}
+ /* ---- platforms ---- */
+ function platLabel(id){
+  var t=null;for(var j=0;j<TABS.length;j++)if(TABS[j].id==id){t=TABS[j];break}
+  if(t)return t[lang]||t.ar||t.en||id;
+  var rows=typeof CAT_ROWS!=='undefined'&&CAT_ROWS?CAT_ROWS:[];
+  for(var k=0;k<rows.length;k++)if(rows[k].slug==id)return (lang=='en'?rows[k].name_en:rows[k].name_ar)||rows[k].name_ar||rows[k].name_en||id;
+  return String(id).toUpperCase()}
+ function platOrder(id){for(var j=0;j<TABS.length;j++)if(TABS[j].id==id)return j;return 999}
+ function platIcon(id){try{var h=(typeof plgTabImg=='function'&&plgTabImg(id))||(typeof platformIcon=='function'&&platformIcon(id))||'';return h?'<span class="platform-icon">'+h+'</span>':''}catch(x){return ''}}
+ /* ---- data model ---- */
+ function build(){
+  meta=[];var A=Array.isArray(ITEMS)?ITEMS:[];
+  A.forEach(function(i){
+   if(!i||i.archived||!i.n||NONGAME[i.c])return;
+   var gs=[],seen={};(Array.isArray(i.genres)?i.genres:[]).forEach(function(x){var o=gInfo(x);if(o&&!seen[o.k]){seen[o.k]=1;gs.push(o)}});
+   var pl=(Array.isArray(i.plats)&&i.plats.length?i.plats:[i.c]).filter(Boolean);
+   meta.push({i:i,p:pl,g:gs,m:(i.mode=='single'||i.mode=='multi'||i.mode=='both')?i.mode:'',b:bucket(toGB(i.s))})})}
+ function ok(x,skip){
+  if(skip!='plat'&&S.plat&&x.p.indexOf(S.plat)<0)return false;
+  if(skip!='genre'&&S.genre&&!x.g.some(function(o){return o.k==S.genre}))return false;
+  if(skip!='mode'&&S.mode&&!(x.m==S.mode||x.m=='both'))return false;
+  if(skip!='size'&&S.size&&x.b!=S.size)return false;
+  return true}
+ function active(){return !!(S.plat||S.genre||S.mode||S.size)}
+ function facet(group){
+  var c={_t:0};
+  meta.forEach(function(x){if(!ok(x,group))return;c._t++;
+   if(group=='plat')x.p.forEach(function(p){c[p]=(c[p]||0)+1});
+   else if(group=='genre')x.g.forEach(function(o){c[o.k]=(c[o.k]||0)+1});
+   else if(group=='mode'){if(x.m=='single'||x.m=='both')c.single=(c.single||0)+1;if(x.m=='multi'||x.m=='both')c.multi=(c.multi||0)+1}
+   else if(x.b)c[x.b]=(c[x.b]||0)+1});
+  return c}
+ /* ---- game of the day: same game for every visitor, changes at midnight (Baghdad time) ---- */
+ function dayKey(off){return new Date(Date.now()+TZ+(off||0)*DAY).toISOString().slice(0,10)}
+ function hash(s){var h=2166136261;for(var j=0;j<s.length;j++){h^=s.charCodeAt(j);h=Math.imul(h,16777619)}h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;return h>>>0}
+ function pickDay(key,pool,skip){var best=null,bs=4294967297;pool.forEach(function(i){if(skip&&i===skip)return;var s=hash(key+'|'+(i._id||i.n));if(s<bs){bs=s;best=i}});return best}
+ function gotd(){
+  var pool=meta.map(function(x){return x.i}),wi=pool.filter(function(i){return !!i.img});if(wi.length)pool=wi;
+  if(!pool.length)return null;
+  var y=pool.length>1?pickDay(dayKey(-1),pool):null;
+  return pickDay(dayKey(0),pool,y)}
+ function nextIn(){var ms=DAY-((Date.now()+TZ)%DAY),h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),L=T();return h+' '+L.h+' '+m+' '+L.m}
+ /* ---- helpers for rendering a game ---- */
+ function idx(i){var k=ITEMS.indexOf(i);if(k>-1)return k;for(var j=0;j<ITEMS.length;j++)if(ITEMS[j]&&ITEMS[j].n===i.n)return j;return -1}
+ function gName(i){return (lang=='en'?i.n:i.a)||i.n||i.a||''}
+ function pills(i){
+  var L=T(),a=[];
+  (Array.isArray(i.plats)&&i.plats.length?i.plats:[i.c]).filter(Boolean).slice(0,3).forEach(function(p){a.push('<span class="zd-pill">'+e(platLabel(p))+'</span>')});
+  (Array.isArray(i.genres)?i.genres:[]).slice(0,3).forEach(function(x){var o=gInfo(x);if(o)a.push('<span class="zd-pill">'+e(gLabel(o))+'</span>')});
+  if(i.mode=='single'||i.mode=='multi'||i.mode=='both')a.push('<span class="zd-pill">'+L[i.mode]+'</span>');
+  if(i.s)a.push('<span class="zd-pill" dir="ltr">'+e(i.s)+'</span>');
+  try{var st=STATS[i.n];if(st&&st.n>0)a.push('<span class="zd-pill k">★ '+(+st.avg).toFixed(1)+'</span>')}catch(x){}
+  return a.join('')}
+ function paintCover(c,i){
+  var col=(typeof COL!=='undefined'&&COL[i.c])||['#17314b','#0b1728'];
+  if(i.img){c.style.backgroundImage='url("'+String(i.img).replace(/["\\\r\n]/g,'')+'")';c.innerHTML=''}
+  else{c.style.backgroundImage='linear-gradient(135deg,'+col[0]+','+col[1]+')';c.innerHTML='<strong>'+e(gName(i))+'</strong>'}}
+ /* ---- HTML builders ---- */
+ function chip(g,v,label,n,on,icon){
+  var dis=!on&&n===0;
+  return '<button type="button" class="zd-chip'+(on?' on':'')+'" data-zd="'+g+'" data-v="'+e(v)+'" aria-pressed="'+(on?'true':'false')+'"'+(dis?' disabled':'')+'>'+(icon||'')+'<span>'+e(label)+'</span>'+(n!=null?'<i>'+n+'</i>':'')+'</button>'}
+ function htmlF(){
+  var L=T(),h='';
+  /* platforms */
+  var pf=facet('plat'),pall={};meta.forEach(function(x){x.p.forEach(function(p){pall[p]=1})});
+  var pids=Object.keys(pall).sort(function(a,b){return platOrder(a)-platOrder(b)});
+  h+='<div><div class="zd-gl">'+L.plat+'</div><div class="zd-row" role="group" aria-label="'+L.plat+'">'+chip('plat','',L.all,pf._t,!S.plat)+pids.map(function(p){return chip('plat',p,platLabel(p),pf[p]||0,S.plat==p,platIcon(p))}).join('')+'</div></div>';
+  /* genres (only genres that exist in the data) */
+  var gf=facet('genre'),gall={},ginfo={};meta.forEach(function(x){x.g.forEach(function(o){gall[o.k]=(gall[o.k]||0)+1;ginfo[o.k]=o})});
+  var gk=Object.keys(gall).sort(function(a,b){return gall[b]-gall[a]||gLabel(ginfo[a]).localeCompare(gLabel(ginfo[b]))});
+  if(gk.length){
+   var cap=14,vis=S.gAll?gk:gk.slice(0,cap);if(S.genre&&vis.indexOf(S.genre)<0)vis=vis.concat([S.genre]);
+   h+='<div><div class="zd-gl">'+L.genre+'</div><div class="zd-row" role="group" aria-label="'+L.genre+'">'+chip('genre','',L.all,gf._t,!S.genre)+vis.map(function(k){return chip('genre',k,gLabel(ginfo[k]),gf[k]||0,S.genre==k)}).join('')
+    +(gk.length>cap?'<button type="button" class="zd-chip more" data-zd="gmore">'+(S.gAll?L.lessG:L.moreG+' +'+(gk.length-cap))+'</button>':'')+'</div></div>'}
+  /* play mode */
+  var mf=facet('mode');
+  h+='<div><div class="zd-gl">'+L.mode+'</div><div class="zd-row" role="group" aria-label="'+L.mode+'">'+chip('mode','',L.all,mf._t,!S.mode)+chip('mode','single',L.single,mf.single||0,S.mode=='single')+chip('mode','multi',L.multi,mf.multi||0,S.mode=='multi')+'</div></div>';
+  /* size */
+  var sf=facet('size');
+  h+='<div><div class="zd-gl">'+L.size+'</div><div class="zd-row" role="group" aria-label="'+L.size+'">'+chip('size','',L.all,sf._t,!S.size)+['s1','s2','s3','s4'].map(function(b){return chip('size',b,L[b],sf[b]||0,S.size==b)}).join('')+'</div></div>';
+  return h}
+ function htmlR(){
+  var L=T();
+  if(!active())return '<div class="zd-hint">'+L.hint+'</div>';
+  var list=meta.filter(function(x){return ok(x)}).map(function(x){return x.i});
+  var h='<div class="zd-rh"><b>'+L.found.replace('{n}',list.length)+'</b><button type="button" class="zd-clear" data-zd="reset">✕ '+L.clear+'</button></div>';
+  if(!list.length)return h+'<div class="zd-none">'+L.none+'</div>';
+  var sh=list.slice(0,S.shown);
+  h+='<div class="grid zd-grid">'+sh.map(function(i){return zeCard(i,idx(i),null)}).join('')+'</div>';
+  if(list.length>sh.length)h+='<div class="zd-more"><button type="button" class="btn g" data-zd="more">'+L.more+' ('+(list.length-sh.length)+')</button></div>';
+  return h}
+ function htmlG(g){
+  var L=T();if(!g)return '';
+  return '<div class="zd-gotd"><div class="zd-gcover" id="zdGc" data-zd="gopen" role="button" tabindex="0" aria-label="'+e(gName(g))+'"></div><div class="zd-gbody"><span class="zd-badge">🔥 '+L.gotd+'</span><h4 class="zd-gname"><a href="'+e(gpUrl(idx(g)))+'" data-zd="gopen">'+e(gName(g))+'</a></h4>'
+   +(g.d?'<p class="zd-desc" dir="auto">'+e(g.d)+'</p>':'')+'<div class="zd-meta">'+pills(g)+'</div><div class="zd-gfoot"><button type="button" class="btn" data-zd="gopen">'+L.view+'</button><span class="zd-next" id="zdNext">'+L.next.replace('{t}',nextIn())+'</span></div></div></div>'}
+ /* ---- drawing ---- */
+ function keepScroll(fn){
+  var rows=box.querySelectorAll('.zd-row'),sc=[];for(var j=0;j<rows.length;j++)sc.push(rows[j].scrollLeft);
+  fn();
+  rows=box.querySelectorAll('.zd-row');for(var k=0;k<rows.length&&k<sc.length;k++)rows[k].scrollLeft=sc[k]}
+ function sanitize(){
+  var pall={},gall={};meta.forEach(function(x){x.p.forEach(function(p){pall[p]=1});x.g.forEach(function(o){gall[o.k]=1})});
+  if(S.plat&&!pall[S.plat])S.plat='';if(S.genre&&!gall[S.genre])S.genre=''}
+ function paintG(){var g=lastGotd,c=el('zdGc');if(g&&c)paintCover(c,g)}
+ var lastGotd=null;
+ function draw(){
+  var L=T();sanitize();lastGotd=gotd();dayDrawn=dayKey(0);
+  box.innerHTML='<div class="zd-wrap"><div class="zd-head"><div class="zd-ttl"><span class="zd-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2.1 5.1-5.1 2.1 2.1-5.1z"/></svg></span><div><h3>ZE ZERO <em>DISCOVERY</em></h3><p>'+L.sub.replace('{n}',meta.length)+'</p></div></div>'
+   +'<button type="button" class="btn zd-surp" data-zd="surprise"><span class="zd-dice" aria-hidden="true">🎲</span><span>'+L.surp+'</span></button></div>'
+   +'<div class="zd-main"><div id="zdG">'+htmlG(lastGotd)+'</div><div class="zd-flt" id="zdF">'+htmlF()+'</div></div><div class="zd-res" id="zdR">'+htmlR()+'</div></div>';
+  paintG();drawn=true}
+ function refresh(focusBtn){
+  var a=focusBtn&&focusBtn.getAttribute('data-zd'),v=focusBtn&&focusBtn.getAttribute('data-v');
+  keepScroll(function(){sanitize();el('zdF').innerHTML=htmlF();el('zdR').innerHTML=htmlR()});
+  if(a){var bs=box.querySelectorAll('#zdF [data-zd]');for(var j=0;j<bs.length;j++)if(bs[j].getAttribute('data-zd')==a&&(bs[j].getAttribute('data-v')||'')==(v||'')){try{bs[j].focus({preventScroll:true})}catch(x){}break}}}
+ function sync(){
+  if(!box)box=el('zdisc');if(!box)return;
+  var pg=false;try{pg=!!curPg()}catch(x){}
+  if(pg){box.hidden=true;return}
+  var fv='',sn=0,cr=0;
+  try{fv=Object.keys(favs).join('|')}catch(x){}
+  try{sn=Object.keys(STATS).length}catch(x){}
+  try{cr=(typeof CAT_ROWS!=='undefined'&&CAT_ROWS)?CAT_ROWS.length:0}catch(x){}
+  var s=lang+'|'+(Array.isArray(ITEMS)?ITEMS.length:0)+'|'+TABS.length+'|'+cr+'|'+fv+'|'+sn+'|'+dayKey(0);
+  if(!drawn||ITEMS!==lastItems||s!==sig){
+   lastItems=ITEMS;sig=s;build();
+   if(!meta.length){box.hidden=true;box.innerHTML='';drawn=false;return}
+   draw()}
+  box.hidden=false}
+ /* ---- surprise me ---- */
+ function rnd(n){try{var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}catch(x){return Math.floor(Math.random()*n)}}
+ function lock(on){if(on)document.body.style.overflow='hidden';else{var d=el('det');if(!d||!d.classList.contains('on'))document.body.style.overflow=''}}
+ function closeModal(silent){
+  clearTimeout(spinT);
+  if(modal){modal.remove();modal=null;lock(false);if(!silent&&opener&&document.contains(opener)){try{opener.focus()}catch(x){}}}}
+ function openGame(i){var k=idx(i);if(k<0)return;closeModal(true);lock(false);gpGo(k)}
+ function surprise(fromAll,btn){
+  if(btn)opener=btn;
+  var useF=!fromAll&&active(),pool=meta.filter(function(x){return useF?ok(x):true}).map(function(x){return x.i});
+  if(!pool.length){pool=meta.map(function(x){return x.i});useF=false}
+  if(!pool.length)return;
+  var pick,t=0;do{pick=pool[rnd(pool.length)];t++}while(pool.length>1&&pick===lastPick&&t<8);
+  lastPick=pick;
+  var L=T();closeModal(true);
+  var m=document.createElement('div');m.className='zd-modal';m.id='zdm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label',L.surp);
+  m.innerHTML='<div class="zd-mbox spin"><button type="button" class="zd-x" data-zd="mclose" aria-label="'+L.close+'">✕</button><div class="zd-mh">🎲 '+L.surp+'</div><div class="zd-mcover" id="zdMc"></div><h4 class="zd-mname" id="zdMn"></h4><div class="zd-meta zd-mmeta" id="zdMm"></div>'
+   +'<div class="zd-scope">'+(useF?L.scopeF:L.scopeA)+'</div><div class="zd-mact"><button type="button" class="btn" data-zd="mopen">'+L.open+'</button><button type="button" class="btn g" data-zd="magain">'+L.again+'</button></div>'
+   +(useF?'<button type="button" class="zd-clear" data-zd="mall" style="background:transparent">'+L.fromAll+'</button>':'')+'</div>';
+  m._useF=useF;document.body.appendChild(m);modal=m;lock(true);
+  var cv=m.querySelector('#zdMc'),nm=m.querySelector('#zdMn'),mb=m.querySelector('.zd-mbox');
+  function show(i){paintCover(cv,i);nm.textContent=gName(i)}
+  function done(){
+   if(modal!==m)return;
+   show(pick);m.querySelector('#zdMm').innerHTML=pills(pick);mb.classList.remove('spin');mb.classList.add('rev');
+   m._pick=pick;var ob=m.querySelector('[data-zd=mopen]');if(ob)try{ob.focus({preventScroll:true})}catch(x){}}
+  var reduce=false;try{reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches}catch(x){}
+  if(reduce||pool.length<2){done();return}
+  var d=[70,70,70,80,90,105,125,155,195,245,310],n=0,prev=null;
+  (function step(){
+   if(modal!==m)return;
+   if(n>=d.length){done();return}
+   var c,g=0;do{c=pool[rnd(pool.length)];g++}while((c===prev||c===pick)&&pool.length>2&&g<8);
+   prev=c;show(c);spinT=setTimeout(step,d[n]);n++})()}
+ /* ---- events ---- */
+ function onClick(ev){
+  var b=ev.target.closest?ev.target.closest('[data-zd]'):null;if(!b)return;
+  var a=b.getAttribute('data-zd'),v=b.getAttribute('data-v')||'';
+  if(a=='plat'||a=='genre'||a=='mode'||a=='size'){S[a]=(S[a]==v?'':v);S.shown=PAGE;refresh(b);ev.preventDefault();return}
+  if(a=='gmore'){S.gAll=!S.gAll;refresh(b);return}
+  if(a=='reset'){S.plat=S.genre=S.mode=S.size='';S.shown=PAGE;refresh(null);return}
+  if(a=='more'){S.shown+=PAGE;keepScroll(function(){el('zdR').innerHTML=htmlR()});return}
+  if(a=='surprise'){surprise(false,b);return}
+  if(a=='gopen'){if(lastGotd){ev.preventDefault();var k=idx(lastGotd);if(k>-1)gpGo(k)}return}
+ }
+ function onModal(ev){
+  var b=ev.target.closest?ev.target.closest('[data-zd]'):null;
+  if(ev.target===modal){closeModal();return}
+  if(!b)return;
+  var a=b.getAttribute('data-zd');
+  if(a=='mclose')closeModal();
+  else if(a=='mopen'&&modal&&modal._pick)openGame(modal._pick);
+  else if(a=='magain')surprise(!(modal&&modal._useF),opener);
+  else if(a=='mall')surprise(true,opener)}
+ function init(){
+  box=el('zdisc');if(!box)return;
+  box.addEventListener('click',onClick);
+  box.addEventListener('keydown',function(ev){if((ev.key=='Enter'||ev.key==' ')&&ev.target&&ev.target.id=='zdGc'){ev.preventDefault();onClick({target:ev.target,preventDefault:function(){}})}});
+  document.addEventListener('click',function(ev){if(modal&&modal.contains(ev.target))onModal(ev)});
+  document.addEventListener('keydown',function(ev){
+   if(!modal)return;
+   if(ev.key=='Escape'){closeModal();return}
+   if(ev.key=='Tab'){var f=modal.querySelectorAll('button:not([disabled])');if(!f.length)return;var a=f[0],z=f[f.length-1];
+    if(ev.shiftKey&&document.activeElement===a){ev.preventDefault();z.focus()}else if(!ev.shiftKey&&document.activeElement===z){ev.preventDefault();a.focus()}}});
+  setInterval(function(){
+   if(document.hidden||!box||box.hidden)return;
+   if(dayKey(0)!==dayDrawn){sync();return}
+   var n=el('zdNext');if(n)n.textContent=T().next.replace('{t}',nextIn())},30000)}
+ return {init:init,sync:sync}
+})();
+(function(){
+ var _r=render;
+ render=function(){var r=_r.apply(this,arguments);try{ZD.sync()}catch(x){}return r};
+ ZD.init();
+})();
+}catch(zdErr){try{console.warn('ZE ZERO DISCOVERY disabled:',zdErr)}catch(x){}}
 render();if(!SB_URL)openFromHash();
 </script>
 <script id="zsb-js">
