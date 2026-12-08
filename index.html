@@ -734,50 +734,40 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
 #zsb{max-width:100vw}
 @media(max-height:480px){.zs-head{padding:10px 14px}.zs-in{gap:10px;padding-top:10px}.zs-prem{min-height:54px}.zs-i,.zs-pm{min-height:44px}.zs-ex{height:44px}}
 </style>
-<style id="zx-css">
-/* ===== ZE ZERO IMMERSIVE EXPERIENCE — صفحة اللعبة (3D + ألوان من الغلاف) ===== */
-@property --zx-a{syntax:'<color>';inherits:true;initial-value:#8b3df0}
-@property --zx-a2{syntax:'<color>';inherits:true;initial-value:#ec4899}
-@property --zx-b1{syntax:'<color>';inherits:true;initial-value:#6916c7}
-@property --zx-b2{syntax:'<color>';inherits:true;initial-value:#a21caf}
-html.zx-game{--zx-td:#c9a8ff;--zx-tl:#5b16b8;transition:--zx-a .7s ease,--zx-a2 .7s ease,--zx-b1 .7s ease,--zx-b2 .7s ease}
-html.zx-game[data-theme=light]{--zx-t:var(--zx-tl)}
-html.zx-game:not([data-theme=light]){--zx-t:var(--zx-td)}
-#zx-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .6s ease;
- background:radial-gradient(900px 520px at 50% -6%,color-mix(in srgb,var(--zx-a) 38%,transparent),transparent 72%),
- radial-gradient(720px 520px at 6% 100%,color-mix(in srgb,var(--zx-a2) 20%,transparent),transparent 68%),
- radial-gradient(620px 460px at 102% 58%,color-mix(in srgb,var(--zx-a) 16%,transparent),transparent 70%)}
-html.zx-game #zx-bg{opacity:1}
-html.zx-game[data-theme=light] #zx-bg{opacity:.55}
-/* الغلاف ثلاثي الأبعاد */
-html.zx-game .gp-top{position:relative;isolation:isolate}
-html.zx-game .gp-top:before{content:"";position:absolute;z-index:-1;top:-26px;inset-inline-start:-46px;width:290px;height:340px;max-width:80%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--zx-a) 48%,transparent),transparent);filter:blur(14px);pointer-events:none}
-html.zx-game .gp-cv{position:relative;overflow:hidden;touch-action:pan-y;transform:perspective(900px) rotateX(0deg) rotateY(0deg);transform-origin:50% 50%;backface-visibility:hidden;
- box-shadow:0 26px 60px -22px color-mix(in srgb,var(--zx-a) 70%,transparent),0 10px 22px -10px rgba(0,0,0,.5)}
-html.zx-game .gp-cv.zx-3d{background-image:none!important}
-html.zx-game .gp-cv.zx-act{will-change:transform}
-.zx-img{position:absolute;inset:-7%;background-size:cover;background-position:center;background-repeat:no-repeat;pointer-events:none;transform:translate3d(0,0,0) scale(1.02);will-change:transform}
-.zx-glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,35%) var(--gy,25%),rgba(255,255,255,.26),rgba(255,255,255,0) 58%);opacity:var(--go,0);transition:opacity .3s ease}
-.zx-edge{position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 -40px 60px -40px rgba(0,0,0,.45)}
-.gp-cv>strong{position:relative}
-/* ألوان العناصر حسب الغلاف (تُفعَّل فقط عند نجاح الاستخراج) */
-html.zx-game.zx-pal #page h3{border-inline-start:3px solid var(--zx-a);padding-inline-start:9px}
-html.zx-game.zx-pal .gp-in h2:after{content:"";display:block;width:58px;height:3px;border-radius:3px;margin-top:7px;background:linear-gradient(90deg,var(--zx-b1),var(--zx-a2))}
-html.zx-game.zx-pal .gp-n b{color:var(--zx-t)}
-html.zx-game.zx-pal #page a:not(.btn):not(.back){color:var(--zx-t)}
-html.zx-game.zx-pal #page a.back:hover{color:var(--zx-t)}
-html.zx-game.zx-pal .gp-v{border-color:color-mix(in srgb,var(--zx-a) 30%,var(--bd));background:linear-gradient(180deg,color-mix(in srgb,var(--zx-a) 8%,transparent),transparent 75%),var(--bar)}
-html.zx-game.zx-pal .gp-r{border-bottom-color:color-mix(in srgb,var(--zx-a) 20%,var(--bd))}
-html:root body #page .gp-v .btn:not(.g):not(.d),html:root body #page .btn:not(.g):not(.d){transition:filter .2s ease,transform .2s ease,box-shadow .2s ease}
-html.zx-game.zx-pal:root body #page .btn:not(.g):not(.d){background:linear-gradient(135deg,var(--zx-b1),var(--zx-b2))!important;color:#fff!important;border-color:transparent!important;box-shadow:0 8px 22px -8px color-mix(in srgb,var(--zx-a) 80%,transparent)!important}
-html.zx-game.zx-pal:root body #page .btn:not(.g):not(.d):hover{filter:brightness(1.08)}
-html.zx-game.zx-pal:root body #page .btn.g{border-color:color-mix(in srgb,var(--zx-a) 50%,var(--bd))!important}
-html.zx-game.zx-pal:root body #page .btn.g:hover{background:color-mix(in srgb,var(--zx-a) 14%,var(--card))!important}
-html.zx-game.zx-pal #page input[readonly]:focus{outline:2px solid var(--zx-a);outline-offset:1px}
-@media(max-width:560px){html.zx-game .gp-top:before{inset-inline-start:50%;margin-inline-start:-110px;width:220px;height:280px}}
-@media(prefers-reduced-motion:reduce){html.zx-game{transition:none}#zx-bg{transition:none}.zx-img{transition:none}html.zx-game .gp-cv{transform:none!important}.zx-img{transform:none!important}.zx-glare{display:none}}
+<style id="zcin-css">
+/* ===== ZE ZERO GAME CINEMA + official category logos (additive) ===== */
+.platform-icon svg.pi-o{width:30px;height:30px;fill:initial;stroke:none;opacity:1!important;border-radius:8px}
+.tabs .tab .platform-icon svg.pi-o{width:30px;height:30px;fill:initial;stroke:none;opacity:1}
+@media(max-width:699px){.tabs .tab .platform-icon svg.pi-o{width:28px;height:28px}}
+.zcin{margin:12px 0 4px}.zcin:empty{display:none}
+.zc{position:relative;border-radius:20px;padding:14px;background:linear-gradient(160deg,#150b2b 0,#0a0716 70%);border:1px solid rgba(167,139,250,.22);box-shadow:0 0 0 1px rgba(109,0,233,.12),0 18px 48px -22px rgba(109,0,233,.6);display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.zc:before{content:"";position:absolute;inset:-40% -20% auto auto;width:70%;height:80%;background:radial-gradient(closest-side,rgba(124,58,237,.28),transparent);pointer-events:none}
+.zc-h{display:flex;align-items:center;gap:8px;position:relative}
+.zc-b{font-weight:900;font-size:11px;letter-spacing:.22em;background:linear-gradient(90deg,#c4b5fd,#8b5cf6 60%,#6d00e9);-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr}
+.zc-h:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(167,139,250,.35),transparent)}
+.zc-sec{display:flex;flex-direction:column;gap:8px;position:relative}
+.zc-t{font-weight:800;font-size:14px;color:#f3efff}
+.zc-st,.zc-card{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 10px 30px -14px #000,0 0 0 1px rgba(255,255,255,.06)}
+.zc-st>img,.zc-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.zc-st iframe,.zc-card iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.zc-st iframe{opacity:0;transition:opacity .6s;pointer-events:none}
+.zc-st.pl iframe{opacity:1}
+.zc-veil{position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,3,12,.78),transparent 45%);pointer-events:none;transition:opacity .4s}
+.zc-st.pl .zc-veil{opacity:.55}
+.zc-big{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(20,10,40,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;box-shadow:0 0 28px rgba(124,58,237,.6)}
+.zc-st.pl .zc-big{display:none}
+.zc-bar{position:absolute;inset-inline:10px;bottom:10px;display:flex;gap:8px;align-items:center}
+.zc-cb{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(10,6,22,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.zc-cb:hover,.zc-big:hover{background:rgba(109,0,233,.7)}
+.zc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.zc-card{cursor:pointer}
+.zc-card .zc-cap{position:absolute;inset-inline:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(0deg,rgba(5,3,12,.85),transparent);color:#fff;font-size:13px;font-weight:700;pointer-events:none}
+.zc-card .zc-big{width:52px;height:52px;font-size:20px;pointer-events:none}
+.zc-card.on .zc-big,.zc-card.on .zc-cap{display:none}
+.zc-card .zc-fs{position:absolute;top:8px;inset-inline-end:8px;display:none;z-index:2;width:34px;height:34px;font-size:14px}
+.zc-card.on .zc-fs{display:flex}
+@media(max-width:560px){.zc{padding:10px;border-radius:16px}.zc-grid{grid-template-columns:1fr}}
 </style>
-
 </head> 
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d946ef"/><stop offset=".35" stop-color="#ec4899"/><stop offset=".7" stop-color="#f97316"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><symbol id="zi-home" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.500 2.500 11H5v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9h2.500z"/></symbol><symbol id="zi-grid" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></g></symbol><symbol id="zi-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21.500 10.500 20.100C5.400 15.500 2 12.400 2 8.600 2 5.500 4.400 3 7.500 3c1.700 0 3.400.8 4.500 2.100C13.100 3.800 14.800 3 16.500 3 19.600 3 22 5.500 22 8.600c0 3.800-3.400 6.900-8.500 11.500z"/></symbol><symbol id="zi-flame" viewBox="0 0 24 24"><path fill="currentColor" d="M19.48 12.35c-1.57-4.08-7.16-4.3-5.81-10.23.1-.44-.37-.78-.75-.55C9.29 3.71 6.68 8 8.87 13.62c.18.46-.36.89-.75.59-1.81-1.37-2-3.34-1.84-4.75.06-.52-.62-.77-.91-.34C4.69 10.16 4 11.84 4 14.37c.38 5.6 5.11 7.32 6.81 7.54 2.43.31 5.06-.14 6.95-1.87 2.08-1.93 2.84-5.01 1.72-7.69zm-9.28 5.03c1.44-.35 2.18-1.39 2.38-2.31.33-1.43-.96-2.83-.09-5.09.33 1.87 3.27 3.04 3.27 5.08.08 2.53-2.66 4.7-5.56 2.32z"/></symbol><symbol id="zi-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M3 4.500h18A1.500 1.500 0 0 1 22.500 6v.4L12 13 1.500 6.400V6A1.500 1.500 0 0 1 3 4.500zM22.500 9v9A1.500 1.500 0 0 1 21 19.500H3A1.500 1.500 0 0 1 1.500 18V9L12 15.500z"/></symbol><symbol id="zi-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M16 16l5 5"/></g></symbol></defs></svg>
@@ -1027,7 +1017,7 @@ var G=['ps5','ps4','ps3','ps2','ps1','psp','pc','x360'];
 var TC={all:'#ef4444',fav:'#ec4899',new:'#22c55e',top:'#fbbf24',recent:'#38bdf8',ps5:'#3b82f6',ps4:'#06b6d4',ps3:'#94a3b8',ps2:'#818cf8',ps1:'#d4d4d8',psp:'#14b8a6',pc:'#f59e0b',x360:'#4ade80',xbox:'#22c55e',emu:'#d946ef',app:'#fb7185',theme:'#fb923c'};
 var TABS=[
 {id:'all',ar:'الكل',en:'All'},{id:'fav',ar:'المفضلة',en:'Favorites'},{id:'new',ar:'جديد',en:'New'},{id:'top',ar:'الأعلى تقييماً',en:'Top rated'},{id:'recent',ar:'شوهدت مؤخراً',en:'Recently viewed'},
-{id:'ps5',ar:'PS5',en:'PS5'},{id:'ps4',ar:'PS4',en:'PS4'},{id:'ps3',ar:'PS3',en:'PS3'},{id:'ps2',ar:'PS2',en:'PS2'},{id:'ps1',ar:'PS1',en:'PS1'},{id:'psp',ar:'PSP',en:'PSP'},{id:'pc',ar:'PC',en:'PC'},{id:'x360',ar:'Xbox 360',en:'Xbox 360'},
+{id:'ps5',ar:'PS5',en:'PS5'},{id:'ps4',ar:'PS4',en:'PS4'},{id:'ps3',ar:'PS3',en:'PS3'},{id:'ps2',ar:'PS2',en:'PS2'},{id:'ps1',ar:'PS1',en:'PS1'},{id:'psp',ar:'PSP',en:'PSP'},{id:'pc',ar:'PC',en:'PC'},{id:'xbox',ar:'Xbox',en:'Xbox'},{id:'x360',ar:'Xbox 360',en:'Xbox 360'},
 {id:'emu',ar:'محاكيات',en:'Emulators'},{id:'app',ar:'برامج',en:'Programs'},{id:'theme',ar:'ثيمات',en:'Themes'}
 ];
 var BASE_TABS=TABS.slice(0,5),CAT_ROWS=[];
@@ -1047,38 +1037,10 @@ function closeTg(){$('tg').classList.remove('on');try{localStorage.setItem('ztg'
 setTimeout(function(){var t=0;try{t=+localStorage.getItem('ztg')||0}catch(e){}if(Date.now()-t>3*864e5)$('tg').classList.add('on')},3500);
 /* ===== شعارات المنصات (مثل الصورة) ===== */
 var __pm=0;
-/* ===== ZE ZERO flat platform logos (inline SVG, currentColor) ===== */
-function zeFlatLogo(id){
- var o='<svg class="pi-f" viewBox="0 0 48 48" aria-hidden="true" focusable="false">',e='</svg>',m,n;
- var PS='<path d="M17 6v33l7 3V12c0-2 1-2 2-1.600 3 .9 4 3.500 4 8.600 0 4-1 6-3 7v5.500c6-1.700 10-6 10-13.500 0-8-3-12-9-14-3-1-8-2-12-3z"/><path d="M26 33.500l10.500-3.800c3-1.100 3.500-2.800 1.400-3.600-2-.8-5.400-.5-8.200.5L26 28.200v-3.600l.8-.3s3.500-1.600 7.800-1.700c4.300-.1 9.500.6 11.200 3.300 1.700 2.700-.2 5.500-5 7.300L26 38.100zM5 36.800c-3.500-1.100-4.100-3.400-1.800-5 2-1.500 5.400-2.600 5.400-2.600l14.200-5v4.100l-10.100 3.600c-2.700 1-3.100 2.300-.9 3.100 1.700.6 4.800.5 7.300-.4l3.700-1.300v3.700l-.6.200c-5.400 1.800-12.100 1.500-17.200-.4z"/>';
- var D={
-  1:'M2.500 4.500L6 1.500V15',
-  2:'M1.500 4.500C1.500 2.200 3.200 1.200 5.300 1.200 7.500 1.200 9 2.600 9 4.600 9 8.600 1.500 11.200 1.500 14.800H9.500',
-  3:'M1.500 3C2.500 1.800 3.800 1.200 5.300 1.200 7.600 1.200 8.800 2.500 8.800 4.200 8.800 6.200 7.300 7.300 5 7.300M5 7.300C7.500 7.300 9.200 8.600 9.200 10.800 9.200 13.200 7.500 14.800 5.200 14.800 3.400 14.800 2.100 14 1.200 12.600',
-  4:'M7.500 15V1.500L1 10.800H10',
-  5:'M8.800 1.500H2.500L2 7.200C2.800 6.700 3.800 6.400 5 6.400 7.500 6.400 9.200 8 9.200 10.600 9.200 13.200 7.400 14.800 5 14.800 3.300 14.800 2 14.200 1.200 13'};
- if(/^ps[1-5]$/.test(id)){n=id.charAt(2);
-  return o+'<g transform="translate(.5 14) scale(.58)">'+PS+'</g><path transform="translate(30 12.500) scale(1.450)" d="'+D[n]+'" fill="none" stroke="currentColor" stroke-width="2.700" stroke-linecap="round" stroke-linejoin="round"/>'+e}
- if(id==='playstation'||id==='ps')return o+PS+e;
- if(id==='psp')
-  return o+'<path fill-rule="evenodd" d="M9 11h30a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6V17a6 6 0 0 1 6-6zM15 15.500a1.500 1.500 0 0 0-1.500 1.500v14a1.500 1.500 0 0 0 1.500 1.500h18a1.500 1.500 0 0 0 1.500-1.500V17a1.500 1.500 0 0 0-1.500-1.500zM7.700 21.200h1.800v2.300h2.300v1.800H9.500v2.300H7.700v-2.300H5.400v-1.800h2.300zM39.800 20.700a1.300 1.300 0 1 1 0 .01zM39.800 27.900a1.300 1.300 0 1 1 0 .01zM36.400 24.300a1.300 1.300 0 1 1 0 .01zM43.200 24.300a1.300 1.300 0 1 1 0 .01z"/>'+e;
- if(id==='pc'||id==='windows')
-  return o+'<path fill-rule="evenodd" d="M7 6h34a3 3 0 0 1 3 3v22a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3zm1.500 4.500v19h31v-19z"/><path d="M20 34h8l1.500 5.500h-11z"/><rect x="13" y="39.500" width="22" height="3.200" rx="1.600"/>'+e;
- if(id==='xbox'||id==='xone'||id==='xboxone'||id==='xseries'){m='xb'+(__pm++);
-  return o+'<defs><mask id="'+m+'"><rect width="48" height="48" fill="#fff"/><path d="M14.500 13.500c3.500 3 6 6.200 9.500 10.500 3.500-4.300 6-7.500 9.500-10.500M14.500 34.500c3.500-3 6-6.200 9.500-10.500 3.500 4.300 6 7.500 9.500 10.500" stroke="#000" stroke-width="4.400" fill="none" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><circle cx="24" cy="24" r="21" mask="url(#'+m+')"/>'+e}
- if(id==='x360'||id==='xbox360'){m='xb'+(__pm++);
-  return o+'<defs><mask id="'+m+'"><rect width="48" height="48" fill="#fff"/><path d="M17 17c2.600 2.300 4.600 4.800 7 8 2.400-3.200 4.400-5.700 7-8M17 31c2.600-2.300 4.600-4.800 7-8 2.400 3.200 4.400 5.700 7 8" stroke="#000" stroke-width="3.200" fill="none" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><circle cx="24" cy="24" r="14.500" mask="url(#'+m+')"/><path d="M24 3a21 21 0 1 0 21 21" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round"/><path d="M45.500 14.500l-.2 7.200-6.800-2.400z"/>'+e}
- if(id==='emu'||id==='emulators'||id==='emulator')
-  return o+'<path fill-rule="evenodd" d="M12 10h24a2 2 0 0 1 2 2v24a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2zm5 7.500v13l11-6.500z"/><path d="M16 3.500h2.800V8H16zM22.600 3.500h2.800V8h-2.800zM29.200 3.500H32V8h-2.800zM16 40h2.800v4.500H16zM22.600 40h2.800v4.500h-2.800zM29.200 40H32v4.500h-2.800zM3.500 16H8v2.800H3.500zM3.500 22.600H8v2.800H3.500zM3.500 29.200H8V32H3.500zM40 16h4.500v2.800H40zM40 22.600h4.500v2.800H40zM40 29.200h4.500V32H40z"/>'+e;
- if(id==='app'||id==='apps'||id==='programs')
-  return o+'<rect x="5" y="5" width="16" height="16" rx="4.500"/><rect x="5" y="27" width="16" height="16" rx="4.500"/><rect x="27" y="27" width="16" height="16" rx="4.500"/><rect x="27.600" y="4.600" width="15.800" height="15.800" rx="4.500" transform="rotate(45 35.500 12.500) translate(-.2 -.2)"/>'+e;
- if(id==='theme'||id==='themes')
-  return o+'<path fill-rule="evenodd" d="M24 4C12.400 4 4 12.400 4 24s8.400 20 20 20c3.300 0 4.700-2.200 4.700-4.300 0-2-1.200-3.100-1.200-5.100 0-2.400 1.900-3.800 4.300-3.800H36c4.400 0 8-3.200 8-7.700C44 12 35.400 4 24 4zM12.500 21a3 3 0 1 0 .01 0zM18 12.500a3 3 0 1 0 .01 0zM29.500 11.500a3 3 0 1 0 .01 0zM37 17.500a3 3 0 1 0 .01 0z"/>'+e;
- return '';
-}
+var ZE_LOGOS={ps5:'<svg class="pi-f pi-o" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#fff" stroke="none"/><path transform="translate(1.6 1.6) scale(1.2)" fill="#003791" stroke="#003791" stroke-width=".22" stroke-linejoin="round" d="M10.4499 14.56905a1.38287 1.38287 0 001.38287-1.38287v-2.37841a.83315.83315 0 01.83416-.83315h2.68403a.03732.03732 0 00.03631-.03732V9.4612a.03631.03631 0 00-.0363-.0363H12.1172a1.38287 1.38287 0 00-1.38388 1.38286v2.38043a.83416.83416 0 01-.83315.83415H7.25347a.03631.03631 0 00-.03631.03632v.47608a.03631.03631 0 00.03631.03631zm6.04488-3.21156V9.4612a.03631.03631 0 01.0363-.0363h7.30772a.03732.03732 0 01.03732.0363v.47609a.03833.03833 0 01-.03732.03732h-6.20929a.03631.03631 0 00-.0363.03631v1.2356a.3954.3954 0 00.3964.39741h4.62267a1.46457 1.46457 0 010 2.9251h-6.0812a.03631.03631 0 01-.0363-.0363v-.47407a.03631.03631 0 01.0363-.03632h5.53047a.91586.91586 0 10-.00706-1.8307h-4.72656a.83315.83315 0 01-.83315-.83416m-10.84608.28645a.83466.83466 0 000-1.66932H.03654a.03732.03732 0 01-.03632-.03732V9.4612a.03631.03631 0 01.03632-.0363h6.1528a1.38388 1.38388 0 010 2.76673H1.9328a.83315.83315 0 00-.83315.83416v1.51299a.03631.03631 0 01-.03631.0363H.03654a.03631.03631 0 01-.03632-.04034v-1.51298a1.38287 1.38287 0 011.38388-1.37783Z"/></svg>',ps4:'<svg class="pi-f pi-o" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#fff" stroke="none"/><path transform="translate(1.6 1.6) scale(1.2)" fill="#003791" stroke="#003791" stroke-width=".22" stroke-linejoin="round" d="M12.302 13.18v-2.387c0-.486.227-.834.712-.834h2.99c.017 0 .035-.018.035-.036v-.475c0-.004 0-.008-.003-.012h-3.66c-.792.1-1.18.653-1.18 1.357v2.386c0 .482-.233.831-.71.831H7.332c-.018 0-.036.012-.036.036v.475c0 .02.01.035.023.04h3.584c.933-.025 1.393-.62 1.393-1.385zM.024 14.564h1.05a.042.042 0 00.025-.04v-1.52c0-.487.275-.823.676-.823h4.323c.974 0 1.445-.6 1.445-1.384 0-.705-.386-1.257-1.18-1.357H.006c0 .003-.006.005-.006.01v.475c0 .024.013.036.037.036h5.697c.484 0 .712.35.712.833 0 .484-.227.836-.712.836H1.226c-.7 0-1.226.592-1.226 1.373v1.519c0 .02.01.036.028.04zm15.998-.55h5.738c.017 0 .03.012.03.024v.483c0 .024.017.036.035.036h1.035c.018 0 .036-.01.036-.036v-.475c0-.018.02-.036.04-.036h1.028c.024 0 .036-.018.036-.036v-.484c0-.018-.01-.036-.035-.036h-1.03c-.02 0-.037-.017-.037-.035V9.96c0-.283-.104-.463-.28-.523h-.3a1.153 1.153 0 00-.303.132l-6.18 3.815c-.24.15-.323.318-.263.445.048.104.185.182.454.182zm.895-.637l4.79-2.961c.03-.024.09-.018.09.048v2.961c0 .018-.016.036-.034.036h-4.817c-.04 0-.06-.012-.065-.024-.006-.024.005-.042.036-.06z"/></svg>',ps3:'<svg class="pi-f pi-o" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#fff" stroke="none"/><path transform="translate(1.6 1.6) scale(1.2)" fill="#003791" stroke="#003791" stroke-width=".22" stroke-linejoin="round" d="M15.362 9.433h-3.148c-.97 0-1.446.6-1.446 1.38v2.365c0 .483-.228.83-.71.83H7.304a.035.035 0 00-.035.035v.47c0 .02.01.032.03.032h3.11c.97 0 1.45-.597 1.45-1.377v-2.363c0-.484.224-.832.71-.832h2.781c.02 0 .04-.014.04-.033v-.475c0-.02-.02-.035-.04-.035zm-9.266 0H.038c-.022 0-.038.017-.038.035v.477c0 .02.016.036.038.036h5.694c.48 0 .71.347.71.83s-.228.83-.71.83H1.228c-.7 0-1.227.586-1.227 1.365v1.513c0 .02.02.037.04.037h1.03c.02 0 .04-.016.04-.037v-1.513c0-.48.28-.82.68-.82H6.1c.97 0 1.444-.594 1.444-1.374 0-.778-.473-1.38-1.442-1.38zm17.453 2.498a.04.04 0 010-.056c.3-.25.45-.627.45-1.062 0-.778-.474-1.38-1.446-1.38h-6.057c-.02 0-.036.018-.036.038v.475c0 .02.02.04.04.04h5.7c.48 0 .715.35.715.83s-.23.83-.712.83h-5.7c-.02 0-.036.02-.036.04v.48c0 .02.016.033.037.033h5.7c.63.007.71.62.71.93v.06c0 .485-.23.833-.71.833h-5.7c-.02 0-.036.015-.036.034v.477c0 .02.015.037.036.037h6.05c.973 0 1.446-.645 1.446-1.38v-.057c0-.47-.15-.916-.45-1.19z"/></svg>',ps2:'<svg class="pi-f pi-o" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#fff" stroke="none"/><path transform="translate(1.6 1.6) scale(1.2)" fill="#003791" stroke="#003791" stroke-width=".22" stroke-linejoin="round" d="M7.46 13.779v.292h4.142v-3.85h3.796V9.93h-4.115v3.85zm16.248-3.558v1.62h-7.195v2.23H24v-.292h-7.168v-1.646H24V9.929h-7.487v.292zm-16.513 0v1.62H0v2.23h.292v-1.938H7.46V9.929H0v.292Z"/></svg>',psp:'<svg class="pi-f pi-o" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#fff" stroke="none"/><path transform="translate(1.6 1.6) scale(1.2)" fill="#003791" stroke="#003791" stroke-width=".22" stroke-linejoin="round" d="M0 9.93v.296h7.182v1.626H.001v2.217h.295v-1.921h7.182V9.93zm11.29 0v3.844H7.478v.296h4.124v-3.844h3.813V9.93zm5.233 0v.296h7.182v1.626h-7.182v2.217h.296v-1.921H24V9.93z"/></svg>',ps1:'<svg class="pi-f pi-o" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#fff" stroke="none"/><path transform="translate(4 4)" fill="#0070D1" stroke="none" d="M8.984 2.596v17.547l3.915 1.261V6.688c0-.69.304-1.151.794-.991.636.18.76.814.76 1.505v5.875c2.441 1.193 4.362-.002 4.362-3.152 0-3.237-1.126-4.675-4.438-5.827-1.307-.448-3.728-1.186-5.39-1.502zm4.656 16.241l6.296-2.275c.715-.258.826-.625.246-.818-.586-.192-1.637-.139-2.357.123l-4.205 1.5V14.98l.24-.085s1.201-.42 2.913-.615c1.696-.18 3.785.03 5.437.661 1.848.601 2.04 1.472 1.576 2.072-.465.6-1.622 1.036-1.622 1.036l-8.544 3.107V18.86zM1.807 18.6c-1.9-.545-2.214-1.668-1.352-2.32.801-.586 2.16-1.052 2.16-1.052l5.615-2.013v2.313L4.205 17c-.705.271-.825.632-.239.826.586.195 1.637.15 2.343-.12L8.247 17v2.074c-.12.03-.256.044-.39.073-1.939.331-3.996.196-6.038-.479z"/></svg>',xbox:'<svg class="pi-f pi-o" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#fff" stroke="none"/><path transform="translate(4 4)" fill="#107C10" stroke="none" d="M4.102 21.033C6.211 22.881 8.977 24 12 24c3.026 0 5.789-1.119 7.902-2.967 1.877-1.912-4.316-8.709-7.902-11.417-3.582 2.708-9.779 9.505-7.898 11.417zm11.16-14.406c2.5 2.961 7.484 10.313 6.076 12.912C23.002 17.48 24 14.861 24 12.004c0-3.34-1.365-6.362-3.57-8.536 0 0-.027-.022-.082-.042-.063-.022-.152-.045-.281-.045-.592 0-1.985.434-4.805 3.246zM3.654 3.426c-.057.02-.082.041-.086.042C1.365 5.642 0 8.664 0 12.004c0 2.854.998 5.473 2.661 7.533-1.401-2.605 3.579-9.951 6.08-12.91-2.82-2.813-4.216-3.245-4.806-3.245-.131 0-.223.021-.281.046v-.002zM12 3.551S9.055 1.828 6.755 1.746c-.903-.033-1.454.295-1.521.339C7.379.646 9.659 0 11.984 0H12c2.334 0 4.605.646 6.766 2.085-.068-.046-.615-.372-1.52-.339C14.946 1.828 12 3.545 12 3.545v.006z"/></svg>',x360:'<svg class="pi-f pi-o" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#fff" stroke="none"/><path transform="translate(4 4)" fill="#107C10" stroke="none" d="M4.102 21.033C6.211 22.881 8.977 24 12 24c3.026 0 5.789-1.119 7.902-2.967 1.877-1.912-4.316-8.709-7.902-11.417-3.582 2.708-9.779 9.505-7.898 11.417zm11.16-14.406c2.5 2.961 7.484 10.313 6.076 12.912C23.002 17.48 24 14.861 24 12.004c0-3.34-1.365-6.362-3.57-8.536 0 0-.027-.022-.082-.042-.063-.022-.152-.045-.281-.045-.592 0-1.985.434-4.805 3.246zM3.654 3.426c-.057.02-.082.041-.086.042C1.365 5.642 0 8.664 0 12.004c0 2.854.998 5.473 2.661 7.533-1.401-2.605 3.579-9.951 6.08-12.91-2.82-2.813-4.216-3.245-4.806-3.245-.131 0-.223.021-.281.046v-.002zM12 3.551S9.055 1.828 6.755 1.746c-.903-.033-1.454.295-1.521.339C7.379.646 9.659 0 11.984 0H12c2.334 0 4.605.646 6.766 2.085-.068-.046-.615-.372-1.52-.339C14.946 1.828 12 3.545 12 3.545v.006z"/></svg>',pc:'<svg class="pi-f pi-o" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#0078D4" stroke="none"/><g transform="translate(6 6) scale(.8333)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></g></svg>',emu:'<svg class="pi-f pi-o" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#7C3AED" stroke="none"/><g transform="translate(6 6) scale(.8333)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11" /><line x1="8" x2="8" y1="9" y2="13" /><line x1="15" x2="15.01" y1="12" y2="12" /><line x1="18" x2="18.01" y1="10" y2="10" /><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5" /></g></svg>',app:'<svg class="pi-f pi-o" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#E11D48" stroke="none"/><g transform="translate(6 6) scale(.8333)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="14" y="3" rx="1" /><rect width="7" height="7" x="14" y="14" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" /></g></svg>',theme:'<svg class="pi-f pi-o" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="#F59E0B" stroke="none"/><g transform="translate(6 6) scale(.8333)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></g></svg>'};ZE_LOGOS.xone=ZE_LOGOS.xbox360=ZE_LOGOS.xboxone=ZE_LOGOS.xseries=ZE_LOGOS.xbox;ZE_LOGOS.windows=ZE_LOGOS.pc;
 function brandIcon(id){
+ var ZI=ZE_LOGOS[id];if(ZI)return ZI;
  var o='<svg class="pi-f" viewBox="0 0 48 48" aria-hidden="true" focusable="false">',e='</svg>',m;
- var ZF=zeFlatLogo(id);if(ZF)return ZF;
  if(/^ps[1-5]$/.test(id)||id==='playstation'||id==='ps')
   return o+'<path d="M17 6v33l7 3V12c0-2 1-2 2-1.6 3 .9 4 3.5 4 8.6 0 4-1 6-3 7v5.5c6-1.700 10-6 10-13.500 0-8-3-12-9-14-3-1-8-2-12-3z"/><path d="M26 33.500l10.500-3.800c3-1.100 3.500-2.800 1.400-3.600-2-.8-5.400-.5-8.200.5L26 28.200v-3.600l.8-.3s3.500-1.600 7.800-1.700c4.300-.1 9.500.6 11.200 3.300 1.700 2.700-.2 5.500-5 7.300L26 38.100zM5 36.800c-3.500-1.100-4.100-3.400-1.800-5 2-1.500 5.400-2.600 5.400-2.600l14.200-5v4.100l-10.100 3.600c-2.700 1-3.100 2.300-.9 3.100 1.700.6 4.800.5 7.300-.4l3.700-1.300v3.700l-.6.200c-5.400 1.800-12.100 1.500-17.200-.4z" transform="translate(0 0) scale(.96) translate(1 1)"/>'+e;
  if(id==='xbox'||id==='x360'||id==='xone'||id==='xbox360'||id==='xboxone'||id==='xseries'){m='xm'+(__pm++);
@@ -1251,7 +1213,7 @@ var DT={ar:{g:'اللعبة',u:'رابط التحديث',tr:'رابط التعر
 function lnk(k,f,u,t,g){if(!u||u=='#')return '';var c='btn'+(g?' g':''),s='style="text-align:center;text-decoration:none"';return f=='rv'?'<a class="'+c+'" target="_blank" rel="noopener" href="'+esc(u)+'" '+s+'>'+t+'</a>':'<a class="'+c+'" href="#" onclick="return cd('+k+',\''+f+'\')" '+s+'>'+t+'</a>'}
 var detHistoryOpen=false;
 function showDet(k){var o=ITEMS[k],D=DT[lang],c=COL[o.c]||COL.app,nm=esc(lang=='ar'?o.a:o.n);
- $('dbox').innerHTML='<h3><span>'+nm+'</span><button class="btn g" onclick="closeDet()">✕</button></h3><div class="cover dcv" style="border-radius:12px;background:'+(o.img?'#000 url('+o.img+') center/cover no-repeat':'linear-gradient(135deg,'+c[0]+','+c[1]+')')+'">'+(o.img?'':'<strong>'+nm+'</strong>')+'</div><div id="gmed"></div>'+(o.d?'<p style="margin:0;color:var(--mu);font-size:14px;white-space:pre-wrap">'+esc(o.d)+'</p>':'')+(o.genres&&o.genres.length?'<div style="font-size:13px;color:var(--mu)">'+(lang=='ar'?'النوع':'Genres')+': '+esc(o.genres.join('، '))+'</div>':'')+(o.mode?'<div style="font-size:13px;color:var(--mu)">'+(lang=='ar'?'اللعب':'Play mode')+': '+esc(o.mode=='single'?'فردي':o.mode=='multi'?'جماعي':'فردي وجماعي')+'</div>':'')+(o.network?'<div style="font-size:13px;color:var(--mu)">'+(lang=='ar'?'الاتصال':'Network')+': '+esc(o.network)+'</div>':'')+(o.featured?'<div style="font-size:13px;color:#f59e0b">★ '+(lang=='ar'?'لعبة مميزة':'Featured')+'</div>':'')+plgDet(o)+[[D.sz,o.s],[lang=='ar'?'رقم النسخة':'Version ID',o.cn],[lang=='ar'?'سنة الإصدار':'Release year',o.yr],[lang=='ar'?'إصدار اللعبة':'Game version',o.gv],[lang=='ar'?'المنطقة':'Region',o.rg],[lang=='ar'?'صيغة اللعبة':'Format',o.fm],[lang=='ar'?'متطلبات التشغيل':'Requirements',o.rq],[lang=='ar'?'التحميلات':'Downloads',String(counts[ckey(o.n)]||0)]].map(function(r){return r[1]?'<div style="font-size:13px;color:var(--mu)">'+r[0]+': <span dir="auto">'+esc(r[1])+'</span></div>':''}).join('')+gpBtn(k,o)+(o.dp?'<div class="r2"><input id="ps4ip" dir="ltr" inputmode="decimal" placeholder="PS4 IP  192.168.x.x" value="'+esc(ps4ip())+'"><button class="btn" style="white-space:nowrap" onclick="sendPs4('+k+')">'+(lang=='ar'?'إرسال للبلايستيشن':'Send to PS4')+'</button></div>':'')+lnk(k,'up',o.up,D.u,1)+lnk(k,'tr',o.tr,D.tr,1)+lnk(k,'ad',o.ad,D.a,1)+lnk(k,'ad2',o.ad2,D.a2,1)+lnk(k,'sv',o.sv,D.sv,1)+lnk(k,'lc',o.lc,D.lc,1)+lnk(k,'rv',o.rv,D.r,1)+(o.nt?'<div style="font-size:13px;color:var(--mu);white-space:pre-wrap">'+D.nt+': '+esc(o.nt)+'</div>':'')+(o.pw?'<div style="font-size:13px;color:var(--mu)">'+D.p+'</div><div class="r2"><input readonly dir="ltr" value="'+esc(o.pw)+'"><button class="btn g" onclick="copyPw('+k+')">'+D.cp+'</button></div>':'')+'<div id="soc"></div>';
+ $('dbox').innerHTML='<h3><span>'+nm+'</span><button class="btn g" onclick="closeDet()">✕</button></h3><div class="cover dcv" style="border-radius:12px;background:'+(o.img?'#000 url('+o.img+') center/cover no-repeat':'linear-gradient(135deg,'+c[0]+','+c[1]+')')+'">'+(o.img?'':'<strong>'+nm+'</strong>')+'</div><div class="zcin" data-n="'+esc(o.n)+'"></div><div id="gmed"></div>'+(o.d?'<p style="margin:0;color:var(--mu);font-size:14px;white-space:pre-wrap">'+esc(o.d)+'</p>':'')+(o.genres&&o.genres.length?'<div style="font-size:13px;color:var(--mu)">'+(lang=='ar'?'النوع':'Genres')+': '+esc(o.genres.join('، '))+'</div>':'')+(o.mode?'<div style="font-size:13px;color:var(--mu)">'+(lang=='ar'?'اللعب':'Play mode')+': '+esc(o.mode=='single'?'فردي':o.mode=='multi'?'جماعي':'فردي وجماعي')+'</div>':'')+(o.network?'<div style="font-size:13px;color:var(--mu)">'+(lang=='ar'?'الاتصال':'Network')+': '+esc(o.network)+'</div>':'')+(o.featured?'<div style="font-size:13px;color:#f59e0b">★ '+(lang=='ar'?'لعبة مميزة':'Featured')+'</div>':'')+plgDet(o)+[[D.sz,o.s],[lang=='ar'?'رقم النسخة':'Version ID',o.cn],[lang=='ar'?'سنة الإصدار':'Release year',o.yr],[lang=='ar'?'إصدار اللعبة':'Game version',o.gv],[lang=='ar'?'المنطقة':'Region',o.rg],[lang=='ar'?'صيغة اللعبة':'Format',o.fm],[lang=='ar'?'متطلبات التشغيل':'Requirements',o.rq],[lang=='ar'?'التحميلات':'Downloads',String(counts[ckey(o.n)]||0)]].map(function(r){return r[1]?'<div style="font-size:13px;color:var(--mu)">'+r[0]+': <span dir="auto">'+esc(r[1])+'</span></div>':''}).join('')+gpBtn(k,o)+(o.dp?'<div class="r2"><input id="ps4ip" dir="ltr" inputmode="decimal" placeholder="PS4 IP  192.168.x.x" value="'+esc(ps4ip())+'"><button class="btn" style="white-space:nowrap" onclick="sendPs4('+k+')">'+(lang=='ar'?'إرسال للبلايستيشن':'Send to PS4')+'</button></div>':'')+lnk(k,'up',o.up,D.u,1)+lnk(k,'tr',o.tr,D.tr,1)+lnk(k,'ad',o.ad,D.a,1)+lnk(k,'ad2',o.ad2,D.a2,1)+lnk(k,'sv',o.sv,D.sv,1)+lnk(k,'lc',o.lc,D.lc,1)+lnk(k,'rv',o.rv,D.r,1)+(o.nt?'<div style="font-size:13px;color:var(--mu);white-space:pre-wrap">'+D.nt+': '+esc(o.nt)+'</div>':'')+(o.pw?'<div style="font-size:13px;color:var(--mu)">'+D.p+'</div><div class="r2"><input readonly dir="ltr" value="'+esc(o.pw)+'"><button class="btn g" onclick="copyPw('+k+')">'+D.cp+'</button></div>':'')+'<div id="soc"></div>';
  rememberGame(o.n);curK=k;try{gmedDet(o)}catch(e){}var det=$('det');
  if(!det.classList.contains('on')){
   det.classList.add('on');
@@ -1365,7 +1327,7 @@ function gpHtml(){
   +gpRow(L?'النوع':'Genres',o.genres&&o.genres.length?o.genres.join('، '):'')
   +gpRow(L?'اللعب':'Play mode',o.mode=='single'?(L?'فردي':'Single'):o.mode=='multi'?(L?'جماعي':'Multi'):o.mode=='both'?(L?'فردي وجماعي':'Single & multi'):'')
   +gpRow(L?'الاتصال':'Network',o.network)+gpRow(L?'سنة الإصدار':'Release year',o.yr)+gpRow(L?'التحميلات':'Downloads',String(counts[ckey(o.n)]||0))+'</div></div>';
- if(o.d)h+='<p style="color:var(--mu);font-size:14px;white-space:pre-wrap;margin:10px 0 0">'+esc(o.d)+'</p>';
+ h+='<div class="zcin" data-n="'+esc(o.n)+'"></div>';if(o.d)h+='<p style="color:var(--mu);font-size:14px;white-space:pre-wrap;margin:10px 0 0">'+esc(o.d)+'</p>';
  h+=gpSecs(o);h+='<h3>'+(L?'النسخ وروابط اللعبة':'Versions & game links')+'</h3>';
  vs.forEach(function(v,i){
   h+='<div class="gp-v"><div class="gp-vh">'+(L?'النسخة ':'Version ')+(i+1)+(v.label?' — '+esc(v.label):'')+'</div>'
@@ -1986,7 +1948,7 @@ function footUI(){$('fnav').innerHTML=['home','about','privacy','contact'].map(f
 window.addEventListener('hashchange',function(){render();window.scrollTo(0,0);openFromHash()});
 /* ===== Dynamic categories ===== */
 function catHeaders(tok){return {apikey:SB_KEY,Authorization:'Bearer '+(tok||SB_KEY),'Content-Type':'application/json','Prefer':'return=representation'}}
-function loadCategories(){if(!SB_URL)return;fetch(SB_URL+'/rest/v1/site_categories?select=slug,name_ar,name_en,color,sort_order,is_active&order=sort_order.asc',{headers:sbH(),cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){CAT_ROWS=rows||[];TABS=BASE_TABS.concat(CAT_ROWS.filter(function(x){return x.is_active}).map(function(x){return {id:x.slug,ar:x.name_ar,en:x.name_en}}));CAT_ROWS.forEach(function(x){if(x.color)COL[x.slug]=[x.color,'#17112b']});refreshCategorySelect();render();if(isAdmin())drawCategoryList()}).catch(function(){/* Keep built-in tabs if category table has not been installed yet. */})}
+function loadCategories(){if(!SB_URL)return;fetch(SB_URL+'/rest/v1/site_categories?select=slug,name_ar,name_en,color,sort_order,is_active&order=sort_order.asc',{headers:sbH(),cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){CAT_ROWS=rows||[];TABS=BASE_TABS.concat(CAT_ROWS.filter(function(x){return x.is_active}).map(function(x){return {id:x.slug,ar:x.name_ar,en:x.name_en}}));if(!CAT_ROWS.some(function(x){return /^xbox/i.test(x.slug)})){var _xi=TABS.map(function(x){return x.id}).indexOf('x360');TABS.splice(_xi>-1?_xi:TABS.length,0,{id:'xbox',ar:'Xbox',en:'Xbox'})}CAT_ROWS.forEach(function(x){if(x.color)COL[x.slug]=[x.color,'#17112b']});refreshCategorySelect();render();if(isAdmin())drawCategoryList()}).catch(function(){/* Keep built-in tabs if category table has not been installed yet. */})}
 function drawCategoryList(){var el=$('catList');if(!el||!isAdmin())return;el.innerHTML=CAT_ROWS.map(function(c){return '<div class="li"><span>'+esc(c.name_ar)+' · '+esc(c.slug)+(c.is_active?'':' · مؤرشف')+'</span><button class="btn g" onclick="editCategory(\''+esc(c.slug)+'\')">تعديل</button><button class="btn '+(c.is_active?'d':'g')+'" onclick="toggleCategory(\''+esc(c.slug)+'\','+(!c.is_active)+')">'+(c.is_active?'أرشفة':'استرجاع')+'</button></div>'}).join('')||'<small style="color:var(--mu)">شغّل كود إعداد الأقسام في Supabase أولاً</small>'}
 function editCategory(id){if(!isAdmin())return toast(NOPERM);var c=CAT_ROWS.filter(function(x){return x.slug===id})[0];if(!c)return;$('catId').value=c.slug;$('catAr').value=c.name_ar;$('catEn').value=c.name_en;$('catOrder').value=c.sort_order||50}
 function saveCategory(){if(!isAdmin())return toast(NOPERM);var id=$('catId').value.trim().toLowerCase(),ar=$('catAr').value.trim(),en=$('catEn').value.trim(),ord=parseInt($('catOrder').value,10)||50;if(!/^[a-z0-9_-]{2,32}$/.test(id)||['all','fav','new','top','recent'].indexOf(id)>-1||!ar||!en)return toast('اكتب معرّفاً صالحاً واسم القسم باللغتين');if(!SB_URL)return toast('يلزم ربط قاعدة البيانات');guard('admin').then(sbTok).then(function(tok){return fetch(SB_URL+'/rest/v1/site_categories?on_conflict=slug',{method:'POST',headers:Object.assign(catHeaders(tok),{'Prefer':'resolution=merge-duplicates,return=representation'}),body:JSON.stringify({slug:id,name_ar:ar,name_en:en,sort_order:ord,is_active:true})})}).then(function(r){if(!r.ok)return r.text().then(function(t){throw t});var _lg=catLgTake();$('catId').value=$('catAr').value=$('catEn').value='';catLgPvDraw();loadCategories();toast('تم حفظ القسم');catLgApply(id,ar,en,_lg)}).catch(function(e){if(e==='perm')return;toast('فشل حفظ القسم: '+String(e).slice(0,100))})}
@@ -2393,7 +2355,7 @@ window.gmedDet=function(o){
  var box=document.getElementById('gmed');if(!box)return;
  box.innerHTML='';box.dataset.n=o.n;
  gmGet(o,function(m){
-  if(!m||box.dataset.n!==o.n||(!m.shots.length&&!m.videos.length))return;
+  var zu=[];try{zu=(m&&window.ZCIN_USED)?window.ZCIN_USED(m,o):[]}catch(e){}var vs=m?m.videos.filter(function(v){return zu.indexOf(v.id)<0}):[];if(!m||box.dataset.n!==o.n||(!m.shots.length&&!vs.length))return;
   var L=lang=='ar';
   box.innerHTML='';
   var t=document.createElement('div');t.style.cssText='font-weight:800;font-size:14px';t.textContent=L?'لقطات ومقاطع من اللعبة':'Screenshots and videos';box.appendChild(t);
@@ -2410,7 +2372,7 @@ window.gmedDet=function(o){
    sb.onclick=function(){GM.muted=!GM.muted;try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:GM.muted?'mute':'unMute',args:[]}),'*')}catch(e){}sb.textContent=GM.muted?(L?'🔇 تشغيل الصوت':'🔇 Unmute'):(L?'🔊 كتم الصوت':'🔊 Mute')};
    slot.appendChild(sb);
   };
-  m.videos.forEach(function(v){strip.appendChild(gmBtn('gm-it v',gmYt(v.id),L?'تشغيل المقطع':'Play video',function(){play(v)}))});
+  vs.forEach(function(v){strip.appendChild(gmBtn('gm-it v',gmYt(v.id),L?'تشغيل المقطع':'Play video',function(){play(v)}))});
   m.shots.forEach(function(id){strip.appendChild(gmBtn('gm-it',gmImg(id,'t_screenshot_med'),L?'عرض اللقطة':'View screenshot',function(){gmLightbox(gmImg(id,'t_1080p'))}))});
  });
 };
@@ -3089,133 +3051,98 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init);else ini
 }catch(err){console.error('zsb init failed',err)}
 })();
 </script>
-<script id="zx-js">
-/* ===== ZE ZERO IMMERSIVE EXPERIENCE: 3D parallax + ألوان ذكية من غلاف اللعبة =====
-   إضافة فقط: لا تغيّر أي دالة أو بيانات موجودة. تراقب #page وتحسّن صفحة اللعبة (.gp-cv) عند ظهورها. */
-(function(){
-'use strict';
-var H=document.documentElement,PAGE=document.getElementById('page');
-if(!PAGE||!window.MutationObserver)return;
-var rmq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
-var coarse=window.matchMedia?matchMedia('(pointer: coarse)').matches:false;
-var VARS=['--zx-a','--zx-a2','--zx-b1','--zx-b2','--zx-td','--zx-tl'];
-var CACHE={},ctl=null,bg=null,orientOn=false,orientAsked=false;
-function clamp(v,a,b){return v<a?a:v>b?b:v}
-/* ---------- ألوان ---------- */
-function toHsl(r,g,b){r/=255;g/=255;b/=255;var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,h=0,s=0,d=mx-mn;
- if(d){s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx==r?((g-b)/d+(g<b?6:0)):mx==g?((b-r)/d+2):((r-g)/d+4);h*=60}return [h,s,l]}
-function toRgb(h,s,l){h=((h%360)+360)%360;var a=s*Math.min(l,1-l);function f(n){var k=(n+h/30)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1))}
- return [Math.round(f(0)*255),Math.round(f(8)*255),Math.round(f(4)*255)]}
-function lum(c){var a=c.map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*a[0]+.7152*a[1]+.0722*a[2]}
-function cr(a,b){var x=Math.max(a,b),y=Math.min(a,b);return (x+.05)/(y+.05)}
-function hex(c){return '#'+c.map(function(v){return ('0'+v.toString(16)).slice(-2)}).join('')}
-/* أعلى إضاءة تعطي تبايناً كافياً مع الأبيض (للأزرار) */
-function darkEnough(h,s,L,min){var c;do{c=toRgb(h,s,L);L-=.02}while(cr(1,lum(c))<min&&L>.18);return c}
-/* أعلى إضاءة نصية تتباين مع خلفية فاتحة */
-function textOnLight(h,s,L){var c;do{c=toRgb(h,s,L);L-=.02}while(cr(.9,lum(c))<4.7&&L>.15);return c}
-function pick(d){
- var B=24,bins=[],i,tot=0,col=0;for(i=0;i<B;i++)bins.push({w:0,sx:0,sy:0,s:0,l:0});
- for(i=0;i<d.length;i+=4){if(d[i+3]<140)continue;tot++;
-  var p=toHsl(d[i],d[i+1],d[i+2]),s=p[1],l=p[2];
-  if(s<.2||l<.13||l>.93)continue;col++;
-  var w=s*s*(1-Math.abs(l-.5)*1.4),b=bins[Math.floor(p[0]/(360/B))%B],r=p[0]*Math.PI/180;
-  b.w+=w;b.sx+=Math.cos(r)*w;b.sy+=Math.sin(r)*w;b.s+=s*w;b.l+=l*w}
- if(!tot||col/tot<.06)return null;                  // غلاف رمادي/بلا ألوان: نرجع للبنفسجي
- function reg(i){var sx=0,sy=0,s=0,l=0,w=0;[-1,0,1].forEach(function(o){var b=bins[(i+o+B)%B];sx+=b.sx;sy+=b.sy;s+=b.s;l+=b.l;w+=b.w});
-  return w?{h:(Math.atan2(sy,sx)*180/Math.PI+360)%360,s:s/w,l:l/w,w:w}:null}
- var best=0,bw=-1;for(i=0;i<B;i++){var rr=reg(i),sw=rr?rr.w:0;if(sw>bw){bw=sw;best=i}}
- var p1=reg(best);if(!p1||p1.w<=0)return null;
- var p2=null,b2=0;for(i=0;i<B;i++){var dd=Math.min((i-best+B)%B,(best-i+B)%B);if(dd<3)continue;var r2=reg(i);if(r2&&r2.w>b2){b2=r2.w;p2=r2}}
- if(!p2||b2<bw*.3)p2={h:p1.h+34,s:p1.s,l:p1.l};
- var s1=clamp(p1.s,.5,.9),s2=clamp(p2.s,.5,.9);
- return {a:hex(toRgb(p1.h,s1,.52)),a2:hex(toRgb(p2.h,s2,.5)),b1:hex(darkEnough(p1.h,s1,.5,4.6)),b2:hex(darkEnough(p2.h,s2,.44,4.6)),
-  td:hex(toRgb(p1.h,Math.min(1,s1+.05),.74)),tl:hex(textOnLight(p1.h,s1,.42))}}
-function extract(src,cb){
- var im=new Image(),done=false,tm=setTimeout(function(){fin(null)},7000);
- function fin(p){if(done)return;done=true;clearTimeout(tm);cb(p)}
- try{im.crossOrigin='anonymous';im.decoding='async'}catch(e){}
- im.onload=function(){try{var W=48,Hh=64,c=document.createElement('canvas');c.width=W;c.height=Hh;
-   var x=c.getContext('2d');x.drawImage(im,0,0,W,Hh);fin(pick(x.getImageData(0,0,W,Hh).data))}catch(e){fin(null)}};
- im.onerror=function(){fin(null)};
- try{im.src=src}catch(e){fin(null)}}
-/* ---------- تطبيق/إزالة الألوان ---------- */
-function ensureBg(){if(bg&&bg.isConnected)return;bg=document.getElementById('zx-bg');if(!bg){bg=document.createElement('div');bg.id='zx-bg';bg.setAttribute('aria-hidden','true');document.body.appendChild(bg)}}
-function applyPal(p){
- if(!p){H.classList.remove('zx-pal');VARS.forEach(function(v){H.style.removeProperty(v)});return}
- H.style.setProperty('--zx-a',p.a);H.style.setProperty('--zx-a2',p.a2);H.style.setProperty('--zx-b1',p.b1);H.style.setProperty('--zx-b2',p.b2);
- H.style.setProperty('--zx-td',p.td);H.style.setProperty('--zx-tl',p.tl);H.classList.add('zx-pal')}
-/* ---------- الحركة ثلاثية الأبعاد ---------- */
-function motionOK(){return !rmq.matches}
-function Tilt(cv,zone,img,gl){
- var me=this,cur={x:0,y:0,gx:35,gy:25},tg={x:0,y:0,gx:35,gy:25},raf=0,touching=false,maxD=13,maxT=7,maxO=6,dead=false;
- me.o0=null;
- function frame(){raf=0;if(dead||!cv.isConnected){me.stop();return}
-  cur.x+=(tg.x-cur.x)*.14;cur.y+=(tg.y-cur.y)*.14;cur.gx+=(tg.gx-cur.gx)*.14;cur.gy+=(tg.gy-cur.gy)*.14;
-  cv.style.transform='perspective(900px) rotateX('+cur.y.toFixed(2)+'deg) rotateY('+cur.x.toFixed(2)+'deg)';
-  if(img)img.style.transform='translate3d('+(-cur.x*.75).toFixed(2)+'px,'+(cur.y*.75).toFixed(2)+'px,0) scale(1.02)';
-  cv.style.setProperty('--gx',cur.gx.toFixed(1)+'%');cv.style.setProperty('--gy',cur.gy.toFixed(1)+'%');
-  var mv=Math.abs(tg.x-cur.x)+Math.abs(tg.y-cur.y);
-  if(mv>.02)raf=requestAnimationFrame(frame);else{cv.classList.remove('zx-act');if(Math.abs(tg.x)+Math.abs(tg.y)<.05)cv.style.setProperty('--go','0')}}
- function kick(){if(!raf){cv.classList.add('zx-act');raf=requestAnimationFrame(frame)}}
- function aim(nx,ny,mx){nx=clamp(nx,-1,1);ny=clamp(ny,-1,1);tg.x=nx*mx;tg.y=-ny*mx;tg.gx=50+nx*42;tg.gy=50+ny*42;cv.style.setProperty('--go','1');kick()}
- function rest(){tg.x=0;tg.y=0;tg.gx=35;tg.gy=25;kick()}
- function rel(e){var r=cv.getBoundingClientRect();return [(e.clientX-(r.left+r.width/2))/(r.width*.95),(e.clientY-(r.top+r.height/2))/(r.height*.95)]}
- me.onMove=function(e){if(!motionOK())return;var t=e.pointerType==='touch';if(t&&!touching)return;var q=rel(e);aim(q[0],q[1],t?maxT:maxD)};
- me.onDown=function(e){if(!motionOK())return;if(e.pointerType==='touch'||e.pointerType==='pen'){touching=true;var q=rel(e);aim(q[0],q[1],maxT);askOrient()}};
- me.onUp=function(e){if(e&&e.pointerType==='mouse')return;touching=false;rest()};
- me.onLeave=function(e){if(e.pointerType==='touch')return;rest()};
- me.orient=function(ev){
-  if(!motionOK()||touching||dead||!cv.isConnected)return;
-  var ang=(screen.orientation&&screen.orientation.angle)||window.orientation||0;if(ang)return;
-  if(ev.gamma==null||ev.beta==null)return;
-  if(!me.o0)me.o0={g:ev.gamma,b:ev.beta};
-  me.o0.g+=(ev.gamma-me.o0.g)*.012;me.o0.b+=(ev.beta-me.o0.b)*.012;      // معايرة بطيئة لوضع الإمساك
-  aim((ev.gamma-me.o0.g)/22,(ev.beta-me.o0.b)/22,maxO)};
- me.start=function(){
-  zone.addEventListener('pointermove',me.onMove,{passive:true});zone.addEventListener('pointerdown',me.onDown,{passive:true});
-  zone.addEventListener('pointerup',me.onUp,{passive:true});zone.addEventListener('pointercancel',me.onUp,{passive:true});zone.addEventListener('pointerleave',me.onLeave,{passive:true})};
- me.stop=function(){dead=true;if(raf)cancelAnimationFrame(raf);raf=0;
-  zone.removeEventListener('pointermove',me.onMove);zone.removeEventListener('pointerdown',me.onDown);zone.removeEventListener('pointerup',me.onUp);
-  zone.removeEventListener('pointercancel',me.onUp);zone.removeEventListener('pointerleave',me.onLeave)};
- me.start()}
-/* ميلان الجهاز: يعمل فقط على الأجهزة التي تدعمه، وبعد إذن المستخدم في iOS */
-function onOrient(ev){if(ctl)ctl.orient(ev)}
-function enableOrient(){if(orientOn||!coarse)return;orientOn=true;window.addEventListener('deviceorientation',onOrient,{passive:true})}
-function askOrient(){
- if(!coarse||orientOn||orientAsked||!motionOK()||typeof window.DeviceOrientationEvent==='undefined')return;
- var D=window.DeviceOrientationEvent;
- if(typeof D.requestPermission==='function'){orientAsked=true;try{D.requestPermission().then(function(s){if(s==='granted')enableOrient()},function(){})}catch(e){}}
- else enableOrient()}
-/* ---------- ربط صفحة اللعبة ---------- */
-function srcOf(cv){var m=/url\((['"]?)(.*?)\1\)/.exec(cv.style.backgroundImage||'');return m?m[2]:''}
-function enhance(){
- var cv=PAGE.querySelector('.gp-cv'),zone=PAGE.querySelector('.gp-top');
- if(!cv||!zone||PAGE.style.display==='none'){leave();return}
- if(cv.__zx)return;cv.__zx=1;
- if(ctl){ctl.stop();ctl=null}
- H.classList.add('zx-game');ensureBg();
- var src=srcOf(cv),img=null;
- try{
-  if(src){img=document.createElement('div');img.className='zx-img';img.style.backgroundImage=cv.style.backgroundImage;cv.insertBefore(img,cv.firstChild);cv.classList.add('zx-3d')}
-  var gl=document.createElement('i');gl.className='zx-glare';cv.appendChild(gl);
-  var ed=document.createElement('i');ed.className='zx-edge';cv.appendChild(ed);
-  ctl=new Tilt(cv,zone,img,gl);
-  if(coarse&&typeof window.DeviceOrientationEvent!=='undefined'&&typeof window.DeviceOrientationEvent.requestPermission!=='function')enableOrient();
- }catch(e){}
- /* الألوان */
- if(!src){applyPal(null);return}
- if(CACHE.hasOwnProperty(src)){applyPal(CACHE[src]);return}
- applyPal(null);
- extract(src,function(p){CACHE[src]=p;if(cv.isConnected)applyPal(p)})}
-function leave(){
- if(ctl){ctl.stop();ctl=null}
- if(H.classList.contains('zx-game')){H.classList.remove('zx-game','zx-pal');VARS.forEach(function(v){H.style.removeProperty(v)})}}
-var mo=new MutationObserver(function(){try{enhance()}catch(e){}});
-mo.observe(PAGE,{childList:true,attributes:true,attributeFilter:['style']});
-try{if(rmq.addEventListener)rmq.addEventListener('change',function(){if(rmq.matches&&ctl){var c=PAGE.querySelector('.gp-cv');if(c){c.style.transform='';var i=c.querySelector('.zx-img');if(i)i.style.transform=''}}})}catch(e){}
-document.addEventListener('visibilitychange',function(){if(document.hidden&&ctl){var c=PAGE.querySelector('.gp-cv');if(c)c.classList.remove('zx-act')}});
-try{enhance()}catch(e){}
-})();
+<script>
+/* ZE ZERO GAME CINEMA: preview + gameplay highlights (additive; uses existing game-media data) */
+(function(){try{
+var Z={players:[],cur:null,hl:false},YT='https://www.youtube-nocookie.com',D=document;
+function AR(){try{return lang=='ar'}catch(e){return true}}
+function el(t,c){var e=D.createElement(t);if(c)e.className=c;return e}
+function btn(c,txt,label,fn){var b=el('button',c);b.type='button';b.textContent=txt;b.setAttribute('aria-label',label);b.onclick=function(e){e.stopPropagation();fn(e)};return b}
+function auto(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return false}catch(e){}try{var c=navigator.connection;if(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')))return false}catch(e){}return true}
+function poster(id){var i=el('img');i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.src='https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg';i.onload=function(){if(i.naturalWidth<200)i.src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg'};i.onerror=function(){i.onerror=null;i.src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg'};return i}
+function post(f,o){try{f.contentWindow.postMessage(JSON.stringify(o),YT)}catch(e){}}
+function cmd(f,fn,a){post(f,{event:'command',func:fn,args:a||[]})}
+function mkIfr(id,q){var f=el('iframe');f.src=YT+'/embed/'+id+'?playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&enablejsapi=1&origin='+encodeURIComponent(location.origin)+q;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='';f.referrerPolicy='strict-origin-when-cross-origin';f.onload=function(){[0,400,1200,2500].forEach(function(ms){setTimeout(function(){if(f.isConnected)post(f,{event:'listening',id:1,channel:'widget'})},ms)})};return f}
+function act(p){if(Z.cur&&Z.cur!==p){try{Z.cur.stop()}catch(e){}}Z.cur=p}
+function destroy(){Z.players.forEach(function(p){try{p.stop();if(p.io)p.io.disconnect()}catch(e){}});Z.players=[];Z.cur=null;Z.hl=false}
+window.addEventListener('message',function(e){for(var i=0;i<Z.players.length;i++){var p=Z.players[i];if(p.ifr&&e.source===p.ifr.contentWindow){var d=e.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(x){return}}if(!d)return;var s=null;if(d.event==='onStateChange'&&typeof d.info==='number')s=d.info;else if(d.event==='infoDelivery'&&d.info&&typeof d.info.playerState==='number')s=d.info.playerState;if(s!==null)p.onState(s);return}}});
+D.addEventListener('visibilitychange',function(){Z.players.forEach(function(p){if(p.kind==='prev'){if(D.hidden)p.pauseAuto();else if(p.vis)p.tryAuto()}})});
+
+/* Official Game Preview: 25s muted autoplay clip, play/pause + manual sound */
+function Prev(host,v){
+ var p={kind:'prev',ifr:null,st:-1,muted:true,userPaused:false,vis:false,t:0},A=AR(),S=4,E=29;
+ var w=el('div','zc-st');p.root=w;w.appendChild(poster(v.id));w.appendChild(el('div','zc-veil'));
+ var big=btn('zc-big','\u25B6',A?'\u062A\u0634\u063A\u064A\u0644 \u0627\u0644\u0645\u0639\u0627\u064A\u0646\u0629':'Play preview',function(){toggle()});w.appendChild(big);
+ var bar=el('div','zc-bar'),pp=btn('zc-cb','\u25B6',A?'\u062A\u0634\u063A\u064A\u0644 / \u0625\u064A\u0642\u0627\u0641':'Play / Pause',function(){toggle()}),sn=btn('zc-cb','\uD83D\uDD07',A?'\u062A\u0641\u0639\u064A\u0644 \u0627\u0644\u0635\u0648\u062A':'Unmute',function(){sound()});
+ bar.appendChild(pp);bar.appendChild(sn);w.appendChild(bar);
+ function ui(){var pl=p.st===1||p.st===3;w.classList.toggle('pl',p.st===1);pp.textContent=pl?'\u23F8':'\u25B6';sn.textContent=p.muted?'\uD83D\uDD07':'\uD83D\uDD0A';sn.setAttribute('aria-label',p.muted?(A?'\u062A\u0641\u0639\u064A\u0644 \u0627\u0644\u0635\u0648\u062A':'Unmute'):(A?'\u0643\u062A\u0645 \u0627\u0644\u0635\u0648\u062A':'Mute'))}
+ p.load=function(muted){if(p.ifr)return;act(p);p.muted=muted;p.ended=false;var f=mkIfr(v.id,'&autoplay=1&mute='+(muted?1:0)+'&controls=0&disablekb=1&fs=0&start='+S+'&end='+E);w.insertBefore(f,w.firstChild.nextSibling);p.ifr=f;p.st=-1;clearTimeout(p.t);p.t=setTimeout(function(){if(p.ifr===f&&p.st!==1&&p.st!==3){p.stop()}},7000);ui()};
+ p.stop=function(){clearTimeout(p.t);if(p.ifr&&p.ifr.parentNode)p.ifr.parentNode.removeChild(p.ifr);p.ifr=null;p.st=-1;ui();if(Z.cur===p)Z.cur=null};
+ p.onState=function(s){p.st=s;if(s===1)clearTimeout(p.t);if(s===0){p.ended=true;p.userPaused=true}ui()};
+ p.pauseAuto=function(){if(p.ifr&&p.st===1){cmd(p.ifr,'pauseVideo');p.autoPaused=true}};
+ p.tryAuto=function(){if(p.userPaused||Z.hl||!auto())return;if(!p.ifr)p.load(true);else if(p.st!==1){cmd(p.ifr,'playVideo');p.autoPaused=false}};
+ function toggle(){
+  if(!p.ifr){p.userPaused=false;p.load(p.muted);return}
+  act(p);
+  if(p.ended){p.ended=false;p.userPaused=false;cmd(p.ifr,'seekTo',[S,true]);cmd(p.ifr,'playVideo');return}
+  if(p.st===1){p.userPaused=true;cmd(p.ifr,'pauseVideo')}else{p.userPaused=false;cmd(p.ifr,'playVideo')}
+ }
+ function sound(){
+  if(!p.ifr){p.userPaused=false;p.load(false);return}
+  p.muted=!p.muted;if(p.muted)cmd(p.ifr,'mute');else{cmd(p.ifr,'unMute');cmd(p.ifr,'setVolume',[100])}ui();
+ }
+ if('IntersectionObserver' in window){p.io=new IntersectionObserver(function(es){var vis=es[es.length-1].isIntersecting;p.vis=vis;if(vis){if(!D.hidden)p.tryAuto()}else p.pauseAuto()},{threshold:.5});p.io.observe(w)}
+ Z.players.push(p);ui();return w}
+
+/* Gameplay Highlights: tap to play, one at a time, fullscreen supported */
+function Card(v){
+ var p={kind:'hl',ifr:null,st:-1},A=AR();
+ var c=el('div','zc-card');p.root=c;c.setAttribute('role','button');c.tabIndex=0;c.setAttribute('aria-label',A?'\u062A\u0634\u063A\u064A\u0644 \u0627\u0644\u0645\u0642\u0637\u0639':'Play clip');
+ var im=poster(v.id);c.appendChild(im);
+ var b=el('div','zc-big');b.textContent='\u25B6';c.appendChild(b);
+ var cap=el('div','zc-cap');cap.textContent=v.title||(A?'\u0644\u0642\u0637\u0627\u062A \u0645\u0646 \u0627\u0644\u0644\u0639\u0628':'Gameplay');c.appendChild(cap);
+ var fs=btn('zc-cb zc-fs','\u26F6',A?'\u0645\u0644\u0621 \u0627\u0644\u0634\u0627\u0634\u0629':'Fullscreen',function(){var r=c.requestFullscreen||c.webkitRequestFullscreen;try{if(D.fullscreenElement||D.webkitFullscreenElement){(D.exitFullscreen||D.webkitExitFullscreen).call(D)}else if(r)r.call(c);else if(p.ifr&&p.ifr.requestFullscreen)p.ifr.requestFullscreen()}catch(e){}});c.appendChild(fs);
+ p.stop=function(){if(p.ifr&&p.ifr.parentNode)p.ifr.parentNode.removeChild(p.ifr);p.ifr=null;p.st=-1;c.classList.remove('on');if(Z.cur===p)Z.cur=null;if(Z.cur===null||Z.cur.kind!=='hl')Z.hl=false};
+ p.onState=function(s){p.st=s;if(s===0){p.stop();Z.players.forEach(function(q){if(q.kind==='prev')q.userPaused=true})}};
+ function play(){if(p.ifr)return;act(p);Z.hl=true;Z.players.forEach(function(q){if(q.kind==='prev'){q.userPaused=true}});var f=mkIfr(v.id,'&autoplay=1&controls=1&fs=1');c.insertBefore(f,fs);p.ifr=f;c.classList.add('on')}
+ c.onclick=play;c.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();play()}};
+ Z.players.push(p);return c}
+
+var BAD=/review|reaction|react\b|\bmod\b|mods\b|fan[- ]?(made|film)|leak|rumou?r|tutorial|how to|guide|let'?s play|walkthrough|part \d|tier list|ranking|top \d+|\bvs\b|unboxing|stream|crack|download|\u0645\u0631\u0627\u062C\u0639\u0629|\u0634\u0631\u062D|\u062A\u062D\u0645\u064A\u0644/i,TR=/trailer|announce|reveal|\u062A\u0631\u064A\u0644\u0631|\u0625\u0639\u0644\u0627\u0646/i,GP=/gameplay|game play|combat|boss|campaign|\u0642\u064A\u0645\u0628\u0644\u0627\u064A|\u0623\u0633\u0644\u0648\u0628 \u0627\u0644\u0644\u0639\u0628/i;
+function yrOk(o){return !!o&&!!o.n&&/^(19|20)\d{2}$/.test(String(o.yr==null?'':o.yr).trim())}
+function titleOk(v,o){var t=String(v.title||'');if(!t||BAD.test(t))return false;var ys=t.match(/\b(?:19|20)\d{2}\b/g);if(ys){var y=+o.yr;if(ys.every(function(s){return Math.abs(+s-y)>1}))return false}return true}
+function pick(m,o){
+ if(!m||!m.videos||!m.videos.length||!yrOk(o))return null;
+ var vs=m.videos.filter(function(v){return titleOk(v,o)}),prev=null,k;
+ for(k=0;k<vs.length&&!prev;k++)if(TR.test(vs[k].title)&&!GP.test(vs[k].title))prev=vs[k];
+ for(k=0;k<vs.length&&!prev;k++)if(TR.test(vs[k].title))prev=vs[k];
+ var hl=vs.filter(function(v){return v!==prev&&GP.test(v.title)});
+ return(prev||hl.length)?{prev:prev,hl:hl}:null}
+window.ZCIN_USED=function(m,o){var k=pick(m,o);if(!k)return[];var a=k.hl.map(function(v){return v.id});if(k.prev)a.push(k.prev.id);return a};
+function mount(host){
+ host.setAttribute('data-z','1');var n=host.getAttribute('data-n'),o=null;
+ try{for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].n===n){o=ITEMS[i];break}}catch(e){}
+ if(!o||typeof gmGet!=='function')return;
+ gmGet(o,function(m){
+  if(!host.isConnected||host.getAttribute('data-n')!==n)return;
+  var pk=pick(m,o);if(!pk)return;
+  var A=AR(),root=el('section','zc');
+  root.setAttribute('aria-label','ZE ZERO GAME CINEMA');
+  var h=el('div','zc-h'),b=el('span','zc-b');b.textContent='ZE ZERO GAME CINEMA';h.appendChild(b);root.appendChild(h);
+  if(pk.prev){var s1=el('div','zc-sec'),t1=el('div','zc-t');t1.textContent=A?'\u0645\u0639\u0627\u064A\u0646\u0629 \u0627\u0644\u0644\u0639\u0628\u0629 \u00B7 Game Preview':'Game Preview';s1.appendChild(t1);s1.appendChild(Prev(host,pk.prev));root.appendChild(s1)}
+  if(pk.hl.length){var s2=el('div','zc-sec'),t2=el('div','zc-t');t2.textContent=A?'\u0623\u0628\u0631\u0632 \u0644\u0642\u0637\u0627\u062A \u0627\u0644\u0644\u0639\u0628 \u00B7 Gameplay Highlights':'Gameplay Highlights';s2.appendChild(t2);var g=el('div','zc-grid');pk.hl.forEach(function(v){g.appendChild(Card(v))});s2.appendChild(g);root.appendChild(s2)}
+  host.appendChild(root);
+ });
+}
+var sched=false;function scan(){sched=false;var l=D.querySelectorAll('.zcin:not([data-z])');for(var i=0;i<l.length;i++){try{mount(l[i])}catch(e){console.error('cinema',e)}}
+ Z.players=Z.players.filter(function(p){if(p.root&&p.root.isConnected)return true;try{p.stop();if(p.io)p.io.disconnect()}catch(e){}return false});if(Z.cur&&Z.players.indexOf(Z.cur)<0)Z.cur=null}
+function queue(){if(sched)return;sched=true;(window.requestAnimationFrame||setTimeout)(scan)}
+new MutationObserver(queue).observe(D.body,{childList:true,subtree:true});
+try{var _cd=window.closeDet;if(typeof _cd==='function'){window.closeDet=function(){try{var z=D.querySelector('#dbox .zcin');if(z){destroy();z.innerHTML=''}}catch(e){}return _cd.apply(this,arguments)}}}catch(e){}
+window.addEventListener('popstate',function(){setTimeout(function(){Z.players=Z.players.filter(function(p){var ok=p.ifr?p.ifr.isConnected:true;if(!ok){p.ifr=null}return true})},0)});
+window.ZCIN_ON=true;queue();
+}catch(err){console.error('ZE ZERO cinema init failed',err)}})();
 </script>
+
 </body>
 </html>
