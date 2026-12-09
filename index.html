@@ -768,6 +768,92 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
 .zc-card.on .zc-fs{display:flex}
 @media(max-width:560px){.zc{padding:10px;border-radius:16px}.zc-grid{grid-template-columns:1fr}}
 </style>
+<style id="adm-ui">
+/* ===== ZE ZERO — إعادة تصميم لوحة إدارة الملفات (شاشة رئيسية + شاشات مستقلة) ===== */
+#adm{padding:14px;background:rgba(0,0,0,.78)}
+#adm>.pn{max-width:1120px;padding:20px;gap:14px;border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.5)}
+#adm>.pn>h3{font-size:19px;padding-bottom:12px;border-bottom:1px solid var(--bd)}
+#adm .ahb{display:flex;gap:8px;align-items:center}
+#adm>.pn>#lg{max-width:420px;width:100%;margin:10px auto}
+#ad{gap:16px!important}
+/* شريط الرجوع والمسار */
+.anav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.aback{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--bd);color:var(--tx);border-radius:12px;padding:9px 16px;font-weight:800;font-size:14px;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+.aback:hover{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.aback:active{transform:scale(.97)}
+.acrumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mu);min-width:0}
+.acrumb b{color:var(--tx);font-weight:800}
+.acr-h{background:none;border:0;padding:0;color:var(--mu);font-size:13px;cursor:pointer}
+.acr-h:hover{color:var(--ac)}
+#ad.at-home>.anav{display:none}
+/* الشاشات */
+.as{display:none}
+.as.on{display:block;animation:asIn .3s cubic-bezier(.2,.8,.2,1) both}
+.as.on.back{animation-name:asInB}
+@keyframes asIn{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@keyframes asInB{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.as>*+*{margin-top:14px}
+.ash h2{margin:0;font-size:28px;font-weight:800;outline:none}
+.ash p{margin:6px 0 0;color:var(--mu);font-size:14px;line-height:1.8}
+/* بطاقات الشاشة الرئيسية */
+.atiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.atile{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto 1fr auto;grid-template-areas:"ic chip" "tt tt" "ds ds" "ar ar";align-items:start;min-height:208px;padding:20px;text-align:start;border-radius:20px;background:var(--card);border:1px solid var(--bd);color:var(--tx);font:inherit;cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s}
+.atile:hover,.atile:focus-visible{transform:translateY(-3px);border-color:var(--ac);box-shadow:0 14px 34px rgba(0,0,0,.32),0 0 0 1px var(--ac);outline:none}
+.atile:active{transform:translateY(-1px) scale(.99)}
+.ati{grid-area:ic;justify-self:start;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--bd);color:var(--ac);transition:background .22s,color .22s,border-color .22s}
+.atile:hover .ati,.atile:focus-visible .ati{background:var(--grad);border-color:transparent;color:#fff}
+.atchip{grid-area:chip;justify-self:end;font-size:12px;color:var(--mu);border:1px solid var(--bd);border-radius:99px;padding:3px 12px;background:var(--bg)}
+.att{grid-area:tt;margin-top:22px;font-size:23px;font-weight:800;line-height:1.3}
+.atd{grid-area:ds;margin-top:6px;color:var(--mu);font-size:13.5px;line-height:1.8}
+.ata{grid-area:ar;justify-self:end;margin-top:14px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--bd);background:var(--bg);color:var(--tx);transition:background .22s,color .22s,border-color .22s}
+.atile:hover .ata,.atile:focus-visible .ata{background:var(--grad);border-color:transparent;color:#fff}
+/* البطاقات والنماذج */
+.acard{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.act{font-weight:800;font-size:15px}
+.acs{font-size:12px;color:var(--mu)}
+.agrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.agrid>.act,.agrid>div,.agrid>button,.agrid>textarea{grid-column:1/-1}
+.agrid>button{justify-self:start}
+.agrid>#frv,.agrid>#fpw{grid-column:1/-1}
+.acard>#zaimBox{border:0!important;padding:0!important;background:none!important}
+.acard>#zmBox>div:first-child,.acard>#lcBox>div:first-child,.acard>#dvBox>div:first-child,.acard>#thmBox>div:first-child,.acard>#plvBox>div:first-child{margin-top:0!important}
+.up-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;align-items:start}
+.up-main,.up-side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.up-side{position:sticky;top:12px}
+#fi{border:2px dashed var(--bd);border-radius:14px;padding:26px 12px;background:var(--bg);cursor:pointer;color:var(--mu)}
+#fi:hover{border-color:var(--ac)}
+#fi::file-selector-button{background:var(--grad);color:#fff;border:0;border-radius:10px;padding:8px 14px;margin-inline-end:10px;font:inherit;cursor:pointer}
+.asave .r2{gap:10px}
+.asave .r2 .btn{flex:1;padding:12px;font-weight:800}
+.anote{background:var(--card);border:1px dashed var(--bd);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.9;color:var(--mu);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.anote b{color:var(--tx)}
+#adminQ{padding:12px 16px;font-size:15px}
+#lst{gap:8px!important}
+#lst .li{padding:10px 14px;border-radius:12px;background:var(--bg);flex-wrap:wrap;gap:8px}
+#lst .li:hover{border-color:var(--ac)}
+#lst .li span{font-size:14px;font-weight:700;min-width:180px}
+#lst .li button{padding:6px 12px}
+/* التجاوب */
+@media (max-width:980px){
+ .atiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .up-grid{grid-template-columns:minmax(0,1fr)}
+ .up-side{position:static}
+}
+@media (max-width:640px){
+ #adm{padding:0}
+ #adm>.pn{border-radius:0;border-width:0;min-height:100vh;min-height:100dvh;padding:14px}
+ .ash h2{font-size:23px}
+ .atiles{grid-template-columns:minmax(0,1fr);gap:10px}
+ .atile{min-height:0;padding:16px}
+ .att{margin-top:14px;font-size:20px}
+ .ata{margin-top:8px}
+ .agrid{grid-template-columns:minmax(0,1fr)}
+ .acard{padding:13px}
+ #lst .li span{flex:1 1 100%;white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){.as.on{animation:none}.atile,.ati,.ata,.aback{transition:none}}
+
+</style>
 </head> 
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d946ef"/><stop offset=".35" stop-color="#ec4899"/><stop offset=".7" stop-color="#f97316"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><symbol id="zi-home" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.500 2.500 11H5v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9h2.500z"/></symbol><symbol id="zi-grid" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></g></symbol><symbol id="zi-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21.500 10.500 20.100C5.400 15.500 2 12.400 2 8.600 2 5.500 4.400 3 7.500 3c1.700 0 3.400.8 4.500 2.100C13.100 3.800 14.800 3 16.500 3 19.600 3 22 5.500 22 8.600c0 3.800-3.400 6.900-8.500 11.500z"/></symbol><symbol id="zi-flame" viewBox="0 0 24 24"><path fill="currentColor" d="M19.48 12.35c-1.57-4.08-7.16-4.3-5.81-10.23.1-.44-.37-.78-.75-.55C9.29 3.71 6.68 8 8.87 13.62c.18.46-.36.89-.75.59-1.81-1.37-2-3.34-1.84-4.75.06-.52-.62-.77-.91-.34C4.69 10.16 4 11.84 4 14.37c.38 5.6 5.11 7.32 6.81 7.54 2.43.31 5.06-.14 6.95-1.87 2.08-1.93 2.84-5.01 1.72-7.69zm-9.28 5.03c1.44-.35 2.18-1.39 2.38-2.31.33-1.43-.96-2.83-.09-5.09.33 1.87 3.27 3.04 3.27 5.08.08 2.53-2.66 4.7-5.56 2.32z"/></symbol><symbol id="zi-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M3 4.500h18A1.500 1.500 0 0 1 22.500 6v.4L12 13 1.500 6.400V6A1.500 1.500 0 0 1 3 4.500zM22.500 9v9A1.500 1.500 0 0 1 21 19.500H3A1.500 1.500 0 0 1 1.500 18V9L12 15.500z"/></symbol><symbol id="zi-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M16 16l5 5"/></g></symbol></defs></svg>
@@ -798,9 +884,26 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
 <footer id="foot"><nav id="fnav"></nav><div id="fcp"></div></footer>
 <div id="tg"><span class="t" id="tgt"></span><a class="btn" id="tgb" target="_blank" rel="noopener" href="https://t.me/zerop3"></a><button class="btn g" onclick="closeTg()">✕</button></div>
 <div id="adm"><div class="pn">
-<h3><span>⚙️ إدارة الملفات <small id="admRole" style="font-size:12px;opacity:.75;margin-inline-start:6px"></small></span><button class="btn g" onclick="closeAdm()">✕</button></h3>
+<h3><span>⚙️ إدارة الملفات <small id="admRole" style="font-size:12px;opacity:.75;margin-inline-start:6px"></small></span><span class="ahb"><button class="btn g" onclick="logoutAdm()">خروج</button><button class="btn g" onclick="closeAdm()" aria-label="إغلاق">✕</button></span></h3>
 <div id="lg" style="display:none;flex-direction:column;gap:10px"><input id="lem" type="email" dir="ltr" placeholder="البريد الإلكتروني" style="display:none"><input id="pw" type="password" placeholder="كلمة السر"><button class="btn" onclick="login()">دخول</button></div>
 <div id="ad" style="display:none;flex-direction:column;gap:10px">
+<div class="anav" id="anav"><button type="button" class="aback" id="aback" onclick="admGo('home')" aria-label="رجوع إلى الشاشة الرئيسية"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>رجوع</span></button><nav class="acrumb" aria-label="مسار التنقل"><button type="button" class="acr-h" onclick="admGo('home')">إدارة الملفات</button><i aria-hidden="true">›</i><b id="acr">الرئيسية</b></nav></div>
+<div class="as on" id="as-home" data-title="الرئيسية">
+<header class="ash"><h2 tabindex="-1">إدارة الملفات</h2><p>اختر العملية المطلوبة — كل عملية تُفتح في شاشة مستقلة مرتبة وواضحة.</p></header>
+<div class="atiles">
+<button type="button" class="atile" data-go="upload" onclick="admGo('upload')"><span class="ati"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><span class="atchip"><span>إضافة سريعة</span></span><span class="att">رفع لعبة</span><span class="atd">أضف لعبة جديدة بكل بياناتها وغلافها وروابطها ثم انشرها.</span><span class="ata" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></button>
+<button type="button" class="atile" data-go="games" onclick="admGo('games')"><span class="ati"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r=".8"/><circle cx="18" cy="13.5" r=".8"/></svg></span><span class="atchip"><span id="atcGames">—</span></span><span class="att">جميع الألعاب</span><span class="atd">تصفح وابحث وعدّل كل الألعاب المنشورة، أو أرشفها أو احذفها.</span><span class="ata" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></button>
+<button type="button" class="atile ao" data-go="images" onclick="admGo('images')"><span class="ati"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/></svg></span><span class="atchip"><span>شعارات</span></span><span class="att">رفع الصور</span><span class="atd">شعارات الأقسام والمنصات، وفحص ظهورها للزوار.</span><span class="ata" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></button>
+<button type="button" class="atile" data-go="links" onclick="admGo('links')"><span class="ati"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="atchip"><span>التحميل والتحديث</span></span><span class="att">إدارة الروابط</span><span class="atd">فحص روابط التحميل وحمايتها ومتابعة المعطوب منها.</span><span class="ata" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></button>
+<button type="button" class="atile ao" data-go="files" onclick="admGo('files')"><span class="ati"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span class="atchip"><span>نسخ ومراقبة</span></span><span class="att">إدارة الملفات</span><span class="atd">الأقسام، مراقبة الأخطاء، التصدير والنسخ الاحتياطي.</span><span class="ata" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></button>
+<button type="button" class="atile ao" data-go="settings" onclick="admGo('settings')"><span class="ati"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><span class="atchip"><span>المظهر والاشتراكات</span></span><span class="att">إعدادات الملفات</span><span class="atd">مظهر الموقع، العدّاد، وطلبات الاشتراك والتفعيل.</span><span class="ata" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></button>
+</div>
+<div class="acard astats"><div style="font-weight:800;margin-top:6px">إحصائيات الموقع</div><div id="adstats" class="r2" style="flex-wrap:wrap;gap:8px"></div></div>
+</div>
+<section class="as" id="as-upload" data-title="رفع لعبة" aria-label="رفع لعبة">
+<header class="ash"><h2 tabindex="-1">رفع لعبة</h2><p>أدخل بيانات اللعبة ثم انشرها — كل شيء في شاشة واحدة مرتبة.</p></header>
+<div class="up-grid"><div class="up-main">
+<div class="acard agrid"><div class="act">المعلومات الأساسية</div>
 <input id="fnE" placeholder="الاسم بالإنجليزي">
 <input id="fnA" placeholder="الاسم بالعربي">
 <div id="gfBox" style="display:none;flex-direction:column;gap:8px">
@@ -814,16 +917,13 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
 <div class="r2"><input id="fgenres" placeholder="أنواع اللعبة: أكشن، مغامرات، رعب (افصل بفاصلة)"><select id="fmode"><option value="">نوع اللعب</option><option value="single">فردي</option><option value="multi">جماعي</option><option value="both">فردي وجماعي</option></select></div>
 <div class="r2"><select id="fnetwork"><option value="">الاتصال</option><option value="online">Online</option><option value="offline">Offline</option><option value="both">Online و Offline</option></select><label style="display:flex;align-items:center;gap:6px;font-size:13px"><input id="ffeat" type="checkbox" style="width:auto"> لعبة مميزة</label></div>
 <div class="r2"><input id="fs" placeholder="الحجم (مثال 2 GB)"><label style="display:flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap"><input id="fnw" type="checkbox" style="width:auto">جديد</label></div>
+</div>
+<div class="acard agrid"><div class="act">روابط اللعبة</div>
 <input id="fu" placeholder="رابط اللعبة https://..." dir="ltr">
 <input id="fdp" placeholder="رابط مباشر لملف PKG (للإرسال للبلايستيشن) https://..." dir="ltr">
 <div style="font-weight:800;margin-top:4px">روابط إضافية للعبة (أي عدد، وسمّها زي ما تريد)</div>
 <div id="flinks" style="display:flex;flex-direction:column;gap:8px"></div>
 <button class="btn g" type="button" onclick="addLink()">+ إضافة رابط</button>
-<div class="r2"><input id="fcn" placeholder="رقم النسخة (مثال CUSA-07408)" dir="ltr"><input id="fyr" placeholder="سنة الإصدار" inputmode="numeric"></div>
-<input id="fgv" placeholder="إصدار اللعبة (مثال v1.05)" dir="ltr">
-<div class="r2"><input id="frg" placeholder="المنطقة (مثال USA / EUR / ASIA)" list="lrg"><input id="ffm" placeholder="صيغة اللعبة (مثال PKG / FPKG)" list="lfm" dir="ltr"></div>
-<datalist id="lrg"><option value="USA"><option value="EUR"><option value="ASIA"><option value="JPN"><option value="ALL"></datalist><datalist id="lfm"><option value="PKG"><option value="FPKG"><option value="ISO"><option value="Backport"></datalist>
-<input id="frq" placeholder="متطلبات التشغيل (مثال: جلبريك 9.00 فما فوق)">
 <input id="fup" placeholder="رابط التحديث https://..." dir="ltr">
 <input id="ftr" placeholder="رابط التعريب https://..." dir="ltr">
 <input id="fad" placeholder="رابط الإضافة https://..." dir="ltr">
@@ -831,33 +931,74 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
 <input id="fsv" placeholder="رابط ملف الحفظ https://..." dir="ltr">
 <input id="flc" placeholder="رابط ملف الترخيص https://..." dir="ltr">
 <input id="frv" placeholder="رابط المراجعة (يوتيوب) https://..." dir="ltr">
+</div>
+<div class="acard agrid"><div class="act">بيانات النسخة والملف</div>
+<div class="r2"><input id="fcn" placeholder="رقم النسخة (مثال CUSA-07408)" dir="ltr"><input id="fyr" placeholder="سنة الإصدار" inputmode="numeric"></div>
+<div class="r2"><input id="frg" placeholder="المنطقة (مثال USA / EUR / ASIA)" list="lrg"><input id="ffm" placeholder="صيغة اللعبة (مثال PKG / FPKG)" list="lfm" dir="ltr"></div>
+<input id="fgv" placeholder="إصدار اللعبة (مثال v1.05)" dir="ltr">
+<input id="frq" placeholder="متطلبات التشغيل (مثال: جلبريك 9.00 فما فوق)">
+<datalist id="lrg"><option value="USA"><option value="EUR"><option value="ASIA"><option value="JPN"><option value="ALL"></datalist><datalist id="lfm"><option value="PKG"><option value="FPKG"><option value="ISO"><option value="Backport"></datalist>
+</div>
+<div class="acard "><div class="act">النسخ وأقسام الصفحة المتقدمة</div>
 <div id="vsBox" style="display:flex;flex-direction:column;gap:8px"></div>
+</div>
+<div class="acard agrid"><div class="act">الوصف والملاحظات</div>
 <input id="fpw" placeholder="كلمة سر الملف (إن وجدت)">
 <textarea id="fd" rows="3" dir="rtl" placeholder="عنوان / وصف اللعبة"></textarea>
 <textarea id="fnt" rows="2" placeholder="ملاحظة (اختياري)"></textarea>
+</div>
+</div><aside class="up-side">
+<div class="acard "><div class="act">غلاف اللعبة</div>
 <div style="font-size:12px;color:var(--mu)">صورة الغلاف: يفضّل بالطول (مثال 600×800)</div>
 <input id="fi" type="file" accept="image/*">
-<div class="r2"><button class="btn" id="fsave" onclick="saveItem()">إضافة</button><button class="btn g" onclick="resetForm()">مسح</button></div>
-<div class="ao" style="display:flex;flex-direction:column;gap:10px"><div class="r2"><div id="subn" style="flex:1;font-size:14px"></div><button class="btn g" onclick="loadSubs()">تحديث</button></div>
-<div style="font-size:12px;color:var(--mu)">الإيميلات تشوفها من Firebase ← Realtime Database ← subs</div>
-<input id="ffb" placeholder="رابط Firebase للعداد (اختياري) https://xxx.firebaseio.com" dir="ltr"><button class="btn g" onclick="saveFb()">حفظ رابط العداد</button>
-<button class="btn g" id="mig" style="display:none" onclick="arm(this,sbMigrate)">نقل ملفاتي الحالية إلى Supabase</button></div>
-<div class="ao" style="display:flex;flex-direction:column;gap:10px"><div style="font-weight:800;margin-top:12px">إدارة الأقسام</div>
+</div>
+<div class="acard asave"><div class="act">النشر</div><div class="r2"><button class="btn" id="fsave" onclick="saveItem()">إضافة</button><button class="btn g" onclick="resetForm()">مسح</button></div></div>
+</aside></div>
+</section>
+
+<section class="as" id="as-games" data-title="جميع الألعاب" aria-label="جميع الألعاب">
+<header class="ash"><h2 tabindex="-1">جميع الألعاب</h2><p>ابحث في قائمة الألعاب وعدّلها أو أرشفها بسرعة.</p></header>
+<div class="acard"><input id="adminQ" placeholder="ابحث عن لعبة لإدارتها..." oninput="drawList()"><div id="lst" style="display:flex;flex-direction:column;gap:6px"></div></div>
+</section>
+
+<section class="as ao" id="as-images" data-title="رفع الصور" aria-label="رفع الصور">
+<header class="ash"><h2 tabindex="-1">رفع الصور</h2><p>شعارات الأقسام والمنصات وفحص ظهورها للزوار.</p></header>
+<div class="anote"><b>غلاف اللعبة:</b> يُرفع من شاشة «رفع لعبة» مع بيانات اللعبة نفسها. <button type="button" class="btn g" onclick="admGo('upload')">فتح شاشة رفع لعبة</button></div>
+<div class="acard"><div class="ao" style="display:flex;flex-direction:column;gap:10px"><div style="font-weight:800;margin-top:12px">إدارة الأقسام</div>
 <div class="r2"><input id="catId" placeholder="معرّف إنجليزي مثل xbox"><input id="catAr" placeholder="اسم القسم بالعربي"></div>
 <div class="r2"><input id="catEn" placeholder="اسم القسم بالإنجليزي"><input id="catOrder" type="number" placeholder="الترتيب" value="50"></div>
 <div id="catLg" class="plgr" style="width:100%"><img id="catLgPv" alt="" style="display:none;max-height:44px;max-width:90px;object-fit:contain;background:rgba(0,0,0,.2);border-radius:6px;padding:2px"><span id="catLgTx" style="font-size:12px;color:var(--mu)">بدون شعار</span><input id="catLgF" type="file" accept="image/png,image/webp,image/gif,image/jpeg" style="display:none" onchange="catLgFileChosen()"><button class="btn g" type="button" onclick="document.getElementById('catLgF').click()">رفع شعار</button><button class="btn g" type="button" onclick="catLgPickOpen()">اختيار موجود</button><button class="btn g" type="button" onclick="catLgClearPending()">تراجع</button></div><div id="catLgPick" style="display:none;flex-wrap:wrap;gap:6px"></div><div style="font-size:11px;color:var(--mu)">الشعار: PNG أو WEBP أو GIF (متحرك) أو JPEG حتى 1 ميغابايت، ويُحفظ مع القسم عند الضغط على إضافة/حفظ. لإخفائه أو حذفه استخدم أزرار القسم في القائمة أدناه. للأدمن الرئيسي فقط.</div><div id="plgMsg" style="display:none;font-size:13px;white-space:pre-wrap"></div><button class="btn" onclick="saveCategory()">+ إضافة / حفظ القسم</button>
 <div id="catList" style="display:flex;flex-direction:column;gap:6px"></div>
-<div style="font-size:11px;color:var(--mu)">حذف القسم هنا يعني أرشفته حتى لا تضيع الألعاب المرتبطة به. تقدر تسترجعه بأي وقت.</div></div>
-<div class="ao" id="zmBox" style="display:flex;flex-direction:column;gap:8px"><div style="font-weight:800;margin-top:12px">🛡️ مراقبة الموقع والأخطاء <span id="zmBadge" style="display:none;font-size:11px;padding:2px 8px;border-radius:99px;background:#f59e0b;color:#000"></span></div><div class="r2" style="flex-wrap:wrap;gap:8px"><select id="zmFilter" onchange="zmLoad()" style="flex:1"><option value="new">الأخطاء الجديدة فقط</option><option value="all">الكل (مع المعالَجة)</option></select><button class="btn g" type="button" onclick="zmLoad()">تحديث</button></div><div id="zmMsg" style="display:none;font-size:13px;white-space:pre-wrap"></div><div id="zmList" style="display:flex;flex-direction:column;gap:6px"></div></div>
-<div style="font-weight:800;margin-top:6px">إحصائيات الموقع</div><div id="adstats" class="r2" style="flex-wrap:wrap;gap:8px"></div><div class="ao" style="display:flex;flex-direction:column;gap:10px"><div style="font-weight:800">طلبات الاشتراك</div><div id="reqs" style="display:flex;flex-direction:column;gap:6px"></div>
-<div class="r2"><input id="aun" placeholder="تفعيل يدوي: اسم المستخدم"><input id="adays" inputmode="numeric" placeholder="30" style="max-width:80px"><button class="btn" onclick="activate()">تفعيل</button></div></div>
-<div class="ao" id="thmBox" style="display:flex;flex-direction:column;gap:8px"><div style="font-weight:800;margin-top:6px">🎨 تخصيص مظهر الموقع</div><div style="font-size:12px;color:var(--mu)">الألوان الأساسية الجاهزة، أو اختر أي لون بنفسك:</div><div class="r2" style="flex-wrap:wrap;gap:6px"><button type="button" class="btn g" onclick="thmPick('red')">🔴 الأحمر</button><button type="button" class="btn g" onclick="thmPick('white')">⚪ الأبيض</button><button type="button" class="btn g" onclick="thmPick('black')">⚫ الأسود</button><button type="button" class="btn g" onclick="thmPick('purple')">🟣 البنفسجي</button></div><label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px"><span>لون أساسي آخر (يبني بقية الألوان تلقائياً)</span><input type="color" id="thmBase" onchange="thmBase(this.value)" style="width:48px;height:32px;padding:0;border:0;background:none"></label><label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px"><span>خلفية الموقع</span><input type="color" id="thm_bg" oninput="thmField('bg',this.value)" style="width:48px;height:32px;padding:0;border:0;background:none"></label><label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px"><span>خلفية البطاقات</span><input type="color" id="thm_card" oninput="thmField('card',this.value)" style="width:48px;height:32px;padding:0;border:0;background:none"></label><label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px"><span>النصوص والعناوين</span><input type="color" id="thm_text" oninput="thmField('text',this.value)" style="width:48px;height:32px;padding:0;border:0;background:none"></label><label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px"><span>الأزرار</span><input type="color" id="thm_btn" oninput="thmField('btn',this.value)" style="width:48px;height:32px;padding:0;border:0;background:none"></label><label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px"><span>حدود البطاقات</span><input type="color" id="thm_cardBorder" oninput="thmField('cardBorder',this.value)" style="width:48px;height:32px;padding:0;border:0;background:none"></label><label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px"><span>إطارات الألعاب</span><input type="color" id="thm_frame" oninput="thmField('frame',this.value)" style="width:48px;height:32px;padding:0;border:0;background:none"></label><label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px"><span>ألوان الأيقونات</span><input type="color" id="thm_icon" oninput="thmField('icon',this.value)" style="width:48px;height:32px;padding:0;border:0;background:none"></label><label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px"><span>تأثيرات التوهج</span><input type="color" id="thm_glow" oninput="thmField('glow',this.value)" style="width:48px;height:32px;padding:0;border:0;background:none"></label><select id="thmMode" onchange="thmOpt()"><option value="neon">إطارات نيون متوهجة</option><option value="static">إطارات فسفورية ثابتة (بدون وهج)</option></select><label style="font-size:13px"><input type="checkbox" id="thmGlow" checked onchange="thmOpt()"> تفعيل التوهج</label><label style="font-size:13px"><input type="checkbox" id="thmFollow" onchange="thmOpt()"> لون الإطار = اللون الأساسي (الأزرار)</label><label class="btn g" style="text-align:center;cursor:pointer">🖼️ استخراج الألوان من صورة مرجعية<input type="file" accept="image/*" style="display:none" onchange="thmImage(this)"></label><div class="r2"><button type="button" class="btn" onclick="thmSave()">حفظ التغييرات</button><button type="button" class="btn d" onclick="thmReset()">استعادة التصميم الافتراضي</button></div><div id="thmMsg" style="display:none;font-size:12px"></div></div>
-<div class="ao" id="plvBox" style="display:flex;flex-direction:column;gap:8px"><div style="font-weight:800;margin-top:6px">🖼️ فحص ظهور الشعارات للزوار</div><button class="btn g" type="button" onclick="plgVisitorCheck()">افحص كما يراها الزائر</button><div id="plvOut" style="font-size:13px;display:flex;flex-direction:column;gap:3px"></div></div>
-<div class="ao" id="dvBox" style="display:flex;flex-direction:column;gap:8px"><div style="font-weight:800;margin-top:6px">🔐 حماية روابط التحميل</div><select id="dvMode"><option value="off">بدون تحقق (تحميل مباشر)</option><option value="countdown">عدّاد انتظار فقط</option><option value="turnstile">Cloudflare Turnstile (تحقق من الخادم)</option></select><div class="r2"><input id="dvSec" inputmode="numeric" placeholder="ثواني العدّاد (0-30)"><input id="dvKey" dir="ltr" placeholder="Turnstile Site key"></div><label style="display:flex;align-items:center;gap:6px;font-size:13px"><input id="dvSkip" type="checkbox" style="width:auto">استثناء المشتركين Premium من التحقق</label><label style="display:flex;align-items:center;gap:6px;font-size:13px"><input id="dvProt" type="checkbox" style="width:auto">إخفاء الروابط الحقيقية عن الجمهور عند الحفظ (بعد تشغيل ملفات SQL)</label><button class="btn" type="button" onclick="dvSave()">حفظ إعدادات الحماية</button><div id="dvMsg" style="display:none;font-size:13px;white-space:pre-wrap"></div></div>
-<div id="lcBox" style="display:flex;flex-direction:column;gap:8px"><div style="font-weight:800;margin-top:6px">🔗 فحص روابط التحميل</div><div class="r2" style="flex-wrap:wrap;gap:8px"><button class="btn" type="button" onclick="arm(this,lcAll)">فحص كل الألعاب</button><button class="btn g" type="button" onclick="lcRecheck()">إعادة فحص المشاكل</button><button class="btn g" type="button" onclick="lcLoad()">آخر النتائج</button><select id="lcFilter" onchange="lcDraw()" style="flex:1"><option value="bad">المشاكل فقط</option><option value="all">كل الروابط</option></select></div><div style="font-size:12px;color:var(--mu)">الفحص للعرض فقط: لا يحذف ولا يعدّل أي رابط. بعض المواقع تمنع الفحص الآلي، فتظهر «تعذر التأكد» بدل «لا يعمل».</div><div id="lcMsg" style="display:none;font-size:13px;white-space:pre-wrap"></div><div id="lcList" style="display:flex;flex-direction:column;gap:6px"></div></div>
-<div class="ao" id="zaimBox" style="display:flex;flex-direction:column;gap:10px;border:1px solid var(--bd);border-radius:14px;padding:12px;background:linear-gradient(160deg,rgba(124,58,237,.10),transparent 70%)"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><div style="font-weight:900;letter-spacing:.04em">🤖 ZE ZERO AI MANAGER</div><span id="zaimState" style="font-size:11px;padding:2px 10px;border-radius:99px;background:var(--card);border:1px solid var(--bd);color:var(--mu)">…</span><span id="zaimBadge" style="display:none;font-size:11px;padding:2px 8px;border-radius:99px;background:#f59e0b;color:#000"></span></div><div id="zaimTimes" style="display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--mu)"></div><div id="zaimStats" style="display:flex;flex-wrap:wrap;gap:8px"></div><div class="r2" style="flex-wrap:wrap;gap:8px"><button class="btn" type="button" id="zaimRun" onclick="arm(this,zaimScan)">تشغيل الفحص الآن</button><button class="btn g" type="button" onclick="zaimLoad(true)">تحديث</button></div><div style="font-size:12px;color:var(--mu)">لا يعدّل المساعد ولا يحذف أي لعبة أو رابط من هنا. الموافقة أو الرفض يسجّلان قرارك فقط، والتنفيذ يتم على الخادم.</div><div id="zaimMsg" style="display:none;font-size:13px;white-space:pre-wrap"></div><div class="r2" style="flex-wrap:wrap;gap:6px"><button class="btn g sel" type="button" id="zaimV-issues" onclick="zaimView('issues')">المشاكل</button><button class="btn g" type="button" id="zaimV-appr" onclick="zaimView('appr')">بانتظار الموافقة</button><button class="btn g" type="button" id="zaimV-audit" onclick="zaimView('audit')">سجل العمليات</button><button class="btn g" type="button" id="zaimV-tasks" onclick="zaimView('tasks')">المهام</button></div><select id="zaimFilter" onchange="zaimDraw()" style="display:block"><option value="bad">المعطوبة فقط</option><option value="unk">غير المؤكدة فقط</option><option value="both">المعطوبة وغير المؤكدة</option></select><div id="zaimList" style="display:flex;flex-direction:column;gap:6px"></div></div>
-<input id="adminQ" placeholder="ابحث عن لعبة لإدارتها..." oninput="drawList()"><div id="lst" style="display:flex;flex-direction:column;gap:6px"></div>
-<div class="r2" style="flex-wrap:wrap"><button class="btn ao" onclick="exportSite(1)">تصدير الموقع</button><button class="btn g ao" onclick="exportSite(0)">نسخة بلوحة الإدارة</button><button class="btn g" onclick="logoutAdm()">خروج</button><button class="btn d ao" onclick="arm(this,resetAll)">إرجاع الأصل</button></div>
+<div style="font-size:11px;color:var(--mu)">حذف القسم هنا يعني أرشفته حتى لا تضيع الألعاب المرتبطة به. تقدر تسترجعه بأي وقت.</div></div></div>
+<div class="acard"><div class="ao" id="plvBox" style="display:flex;flex-direction:column;gap:8px"><div style="font-weight:800;margin-top:6px">🖼️ فحص ظهور الشعارات للزوار</div><button class="btn g" type="button" onclick="plgVisitorCheck()">افحص كما يراها الزائر</button><div id="plvOut" style="font-size:13px;display:flex;flex-direction:column;gap:3px"></div></div></div>
+</section>
+
+<section class="as" id="as-links" data-title="إدارة الروابط" aria-label="إدارة الروابط">
+<header class="ash"><h2 tabindex="-1">إدارة الروابط</h2><p>فحص روابط التحميل وحمايتها ومتابعة المعطوب منها.</p></header>
+<div class="anote"><b>تعديل روابط لعبة:</b> افتح اللعبة من قائمة «جميع الألعاب» ثم اضغط «تعديل» لتظهر حقول روابطها ونسخها. <button type="button" class="btn g" onclick="admGo('games')">جميع الألعاب</button></div>
+<div class="acard"><div id="lcBox" style="display:flex;flex-direction:column;gap:8px"><div style="font-weight:800;margin-top:6px">🔗 فحص روابط التحميل</div><div class="r2" style="flex-wrap:wrap;gap:8px"><button class="btn" type="button" onclick="arm(this,lcAll)">فحص كل الألعاب</button><button class="btn g" type="button" onclick="lcRecheck()">إعادة فحص المشاكل</button><button class="btn g" type="button" onclick="lcLoad()">آخر النتائج</button><select id="lcFilter" onchange="lcDraw()" style="flex:1"><option value="bad">المشاكل فقط</option><option value="all">كل الروابط</option></select></div><div style="font-size:12px;color:var(--mu)">الفحص للعرض فقط: لا يحذف ولا يعدّل أي رابط. بعض المواقع تمنع الفحص الآلي، فتظهر «تعذر التأكد» بدل «لا يعمل».</div><div id="lcMsg" style="display:none;font-size:13px;white-space:pre-wrap"></div><div id="lcList" style="display:flex;flex-direction:column;gap:6px"></div></div></div>
+<div class="acard"><div class="ao" id="zaimBox" style="display:flex;flex-direction:column;gap:10px;border:1px solid var(--bd);border-radius:14px;padding:12px;background:linear-gradient(160deg,rgba(124,58,237,.10),transparent 70%)"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><div style="font-weight:900;letter-spacing:.04em">🤖 ZE ZERO AI MANAGER</div><span id="zaimState" style="font-size:11px;padding:2px 10px;border-radius:99px;background:var(--card);border:1px solid var(--bd);color:var(--mu)">…</span><span id="zaimBadge" style="display:none;font-size:11px;padding:2px 8px;border-radius:99px;background:#f59e0b;color:#000"></span></div><div id="zaimTimes" style="display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--mu)"></div><div id="zaimStats" style="display:flex;flex-wrap:wrap;gap:8px"></div><div class="r2" style="flex-wrap:wrap;gap:8px"><button class="btn" type="button" id="zaimRun" onclick="arm(this,zaimScan)">تشغيل الفحص الآن</button><button class="btn g" type="button" onclick="zaimLoad(true)">تحديث</button></div><div style="font-size:12px;color:var(--mu)">لا يعدّل المساعد ولا يحذف أي لعبة أو رابط من هنا. الموافقة أو الرفض يسجّلان قرارك فقط، والتنفيذ يتم على الخادم.</div><div id="zaimMsg" style="display:none;font-size:13px;white-space:pre-wrap"></div><div class="r2" style="flex-wrap:wrap;gap:6px"><button class="btn g sel" type="button" id="zaimV-issues" onclick="zaimView('issues')">المشاكل</button><button class="btn g" type="button" id="zaimV-appr" onclick="zaimView('appr')">بانتظار الموافقة</button><button class="btn g" type="button" id="zaimV-audit" onclick="zaimView('audit')">سجل العمليات</button><button class="btn g" type="button" id="zaimV-tasks" onclick="zaimView('tasks')">المهام</button></div><select id="zaimFilter" onchange="zaimDraw()" style="display:block"><option value="bad">المعطوبة فقط</option><option value="unk">غير المؤكدة فقط</option><option value="both">المعطوبة وغير المؤكدة</option></select><div id="zaimList" style="display:flex;flex-direction:column;gap:6px"></div></div></div>
+<div class="acard"><div class="ao" id="dvBox" style="display:flex;flex-direction:column;gap:8px"><div style="font-weight:800;margin-top:6px">🔐 حماية روابط التحميل</div><select id="dvMode"><option value="off">بدون تحقق (تحميل مباشر)</option><option value="countdown">عدّاد انتظار فقط</option><option value="turnstile">Cloudflare Turnstile (تحقق من الخادم)</option></select><div class="r2"><input id="dvSec" inputmode="numeric" placeholder="ثواني العدّاد (0-30)"><input id="dvKey" dir="ltr" placeholder="Turnstile Site key"></div><label style="display:flex;align-items:center;gap:6px;font-size:13px"><input id="dvSkip" type="checkbox" style="width:auto">استثناء المشتركين Premium من التحقق</label><label style="display:flex;align-items:center;gap:6px;font-size:13px"><input id="dvProt" type="checkbox" style="width:auto">إخفاء الروابط الحقيقية عن الجمهور عند الحفظ (بعد تشغيل ملفات SQL)</label><button class="btn" type="button" onclick="dvSave()">حفظ إعدادات الحماية</button><div id="dvMsg" style="display:none;font-size:13px;white-space:pre-wrap"></div></div></div>
+</section>
+
+<section class="as ao" id="as-files" data-title="إدارة الملفات" aria-label="إدارة الملفات">
+<header class="ash"><h2 tabindex="-1">إدارة الملفات</h2><p>مراقبة الموقع، التصدير والنسخ الاحتياطي، ونقل البيانات.</p></header>
+<div class="acard"><div class="ao" id="zmBox" style="display:flex;flex-direction:column;gap:8px"><div style="font-weight:800;margin-top:12px">🛡️ مراقبة الموقع والأخطاء <span id="zmBadge" style="display:none;font-size:11px;padding:2px 8px;border-radius:99px;background:#f59e0b;color:#000"></span></div><div class="r2" style="flex-wrap:wrap;gap:8px"><select id="zmFilter" onchange="zmLoad()" style="flex:1"><option value="new">الأخطاء الجديدة فقط</option><option value="all">الكل (مع المعالَجة)</option></select><button class="btn g" type="button" onclick="zmLoad()">تحديث</button></div><div id="zmMsg" style="display:none;font-size:13px;white-space:pre-wrap"></div><div id="zmList" style="display:flex;flex-direction:column;gap:6px"></div></div></div>
+<div class="acard ao"><div class="act">التصدير والنسخ الاحتياطي</div><div class="r2" style="flex-wrap:wrap"><button class="btn ao" onclick="exportSite(1)">تصدير الموقع</button><button class="btn g ao" onclick="exportSite(0)">نسخة بلوحة الإدارة</button><button class="btn d ao" onclick="arm(this,resetAll)">إرجاع الأصل</button></div></div>
+<div class="acard ao"><div class="act">نقل البيانات</div><button class="btn g" id="mig" style="display:none" onclick="arm(this,sbMigrate)">نقل ملفاتي الحالية إلى Supabase</button></div>
+</section>
+
+<section class="as ao" id="as-settings" data-title="إعدادات الملفات" aria-label="إعدادات الملفات">
+<header class="ash"><h2 tabindex="-1">إعدادات الملفات</h2><p>مظهر الموقع، عدّاد المشتركين، وطلبات الاشتراك والتفعيل.</p></header>
+<div class="acard"><div class="ao" id="thmBox" style="display:flex;flex-direction:column;gap:8px"><div style="font-weight:800;margin-top:6px">🎨 تخصيص مظهر الموقع</div><div style="font-size:12px;color:var(--mu)">الألوان الأساسية الجاهزة، أو اختر أي لون بنفسك:</div><div class="r2" style="flex-wrap:wrap;gap:6px"><button type="button" class="btn g" onclick="thmPick('red')">🔴 الأحمر</button><button type="button" class="btn g" onclick="thmPick('white')">⚪ الأبيض</button><button type="button" class="btn g" onclick="thmPick('black')">⚫ الأسود</button><button type="button" class="btn g" onclick="thmPick('purple')">🟣 البنفسجي</button></div><label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px"><span>لون أساسي آخر (يبني بقية الألوان تلقائياً)</span><input type="color" id="thmBase" onchange="thmBase(this.value)" style="width:48px;height:32px;padding:0;border:0;background:none"></label><label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px"><span>خلفية الموقع</span><input type="color" id="thm_bg" oninput="thmField('bg',this.value)" style="width:48px;height:32px;padding:0;border:0;background:none"></label><label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px"><span>خلفية البطاقات</span><input type="color" id="thm_card" oninput="thmField('card',this.value)" style="width:48px;height:32px;padding:0;border:0;background:none"></label><label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px"><span>النصوص والعناوين</span><input type="color" id="thm_text" oninput="thmField('text',this.value)" style="width:48px;height:32px;padding:0;border:0;background:none"></label><label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px"><span>الأزرار</span><input type="color" id="thm_btn" oninput="thmField('btn',this.value)" style="width:48px;height:32px;padding:0;border:0;background:none"></label><label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px"><span>حدود البطاقات</span><input type="color" id="thm_cardBorder" oninput="thmField('cardBorder',this.value)" style="width:48px;height:32px;padding:0;border:0;background:none"></label><label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px"><span>إطارات الألعاب</span><input type="color" id="thm_frame" oninput="thmField('frame',this.value)" style="width:48px;height:32px;padding:0;border:0;background:none"></label><label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px"><span>ألوان الأيقونات</span><input type="color" id="thm_icon" oninput="thmField('icon',this.value)" style="width:48px;height:32px;padding:0;border:0;background:none"></label><label style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px"><span>تأثيرات التوهج</span><input type="color" id="thm_glow" oninput="thmField('glow',this.value)" style="width:48px;height:32px;padding:0;border:0;background:none"></label><select id="thmMode" onchange="thmOpt()"><option value="neon">إطارات نيون متوهجة</option><option value="static">إطارات فسفورية ثابتة (بدون وهج)</option></select><label style="font-size:13px"><input type="checkbox" id="thmGlow" checked onchange="thmOpt()"> تفعيل التوهج</label><label style="font-size:13px"><input type="checkbox" id="thmFollow" onchange="thmOpt()"> لون الإطار = اللون الأساسي (الأزرار)</label><label class="btn g" style="text-align:center;cursor:pointer">🖼️ استخراج الألوان من صورة مرجعية<input type="file" accept="image/*" style="display:none" onchange="thmImage(this)"></label><div class="r2"><button type="button" class="btn" onclick="thmSave()">حفظ التغييرات</button><button type="button" class="btn d" onclick="thmReset()">استعادة التصميم الافتراضي</button></div><div id="thmMsg" style="display:none;font-size:12px"></div></div></div>
+<div class="acard"><div class="ao" style="display:flex;flex-direction:column;gap:10px"><div class="r2"><div id="subn" style="flex:1;font-size:14px"></div><button class="btn g" onclick="loadSubs()">تحديث</button></div>
+<div style="font-size:12px;color:var(--mu)">الإيميلات تشوفها من Firebase ← Realtime Database ← subs</div>
+<input id="ffb" placeholder="رابط Firebase للعداد (اختياري) https://xxx.firebaseio.com" dir="ltr"><button class="btn g" onclick="saveFb()">حفظ رابط العداد</button>
+</div></div>
+<div class="acard"><div class="ao" style="display:flex;flex-direction:column;gap:10px"><div style="font-weight:800">طلبات الاشتراك</div><div id="reqs" style="display:flex;flex-direction:column;gap:6px"></div>
+<div class="r2"><input id="aun" placeholder="تفعيل يدوي: اسم المستخدم"><input id="adays" inputmode="numeric" placeholder="30" style="max-width:80px"><button class="btn" onclick="activate()">تفعيل</button></div></div></div>
+</section>
+
 </div></div></div>
 <div id="acc" onclick="if(event.target==this)closeAcc()"><div class="pn" id="abox"></div></div>
 <div id="det" onclick="if(event.target==this)closeDet()"><div class="pn" id="dbox"></div></div>
@@ -3362,6 +3503,45 @@ window.zaimScan=function(){
 var _oa=window.openAdm;
 if(typeof _oa==='function')window.openAdm=function(){var r=_oa.apply(this,arguments);try{if(isAdmin())zaimLoad(false)}catch(e){}return r};
 }catch(err){console.error('ZE ZERO AI MANAGER init failed',err)}})();
+</script>
+<script id="adm-ui-js">
+/* ZE ZERO — تنقل شاشات لوحة إدارة الملفات. لا يغيّر أي وظيفة قائمة؛ يغلّف openAdm/editItem/drawList فقط ويستدعي الأصل كما هو. */
+(function(){
+ var cur='home';
+ function g(i){return document.getElementById(i)}
+ function isAdminNow(){try{return typeof isAdmin==='function'&&isAdmin()}catch(e){return false}}
+ function counts(){try{var e=g('atcGames');if(e&&typeof ITEMS!=='undefined'&&ITEMS)e.textContent=ITEMS.filter(function(x){return x&&!x.archived}).length+' لعبة'}catch(x){}}
+ window.admGo=function(k,instant){
+  var s=g('as-'+k);
+  if(!s||(s.classList.contains('ao')&&!isAdminNow())){k='home';s=g('as-home')}
+  if(!s)return;
+  var all=document.querySelectorAll('#ad .as');
+  for(var i=0;i<all.length;i++)all[i].classList.remove('on','back');
+  s.classList.add('on');if(k==='home')s.classList.add('back');
+  cur=k;
+  var ad=g('ad');if(ad)ad.classList.toggle('at-home',k==='home');
+  var cr=g('acr');if(cr)cr.textContent=s.getAttribute('data-title')||'';
+  try{g('adm').scrollTo(0,0)}catch(e){}
+  if(k==='home')counts();
+  if(!instant){var h=s.querySelector('h2');if(h)try{h.focus({preventScroll:true})}catch(e){}}
+ };
+ var _o=window.openAdm;
+ if(typeof _o==='function')window.openAdm=function(){var r=_o.apply(this,arguments);try{admGo('home',true);counts()}catch(e){}return r};
+ var _dl=window.drawList;
+ if(typeof _dl==='function')window.drawList=function(){var r=_dl.apply(this,arguments);counts();return r};
+ var _e=window.editItem;
+ if(typeof _e==='function')window.editItem=function(k){
+  var r=_e.apply(this,arguments);
+  try{
+   if(!isStaff()||typeof ITEMS==='undefined'||!ITEMS[k])return r;
+   if(editing===k){admGo('upload');return r}
+   var n=0,t=setInterval(function(){if(editing===k){clearInterval(t);admGo('upload')}else if(++n>40)clearInterval(t)},150);
+  }catch(x){}
+  return r;
+ };
+ admGo('home',true);
+})();
+
 </script>
 </body>
 </html>
