@@ -897,6 +897,7 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
 <button type="button" class="atile" data-go="links" onclick="admGo('links')"><span class="ati"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="atchip"><span>التحميل والتحديث</span></span><span class="att">إدارة الروابط</span><span class="atd">فحص روابط التحميل وحمايتها ومتابعة المعطوب منها.</span><span class="ata" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></button>
 <button type="button" class="atile ao" data-go="files" onclick="admGo('files')"><span class="ati"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span class="atchip"><span>نسخ ومراقبة</span></span><span class="att">إدارة الملفات</span><span class="atd">الأقسام، مراقبة الأخطاء، التصدير والنسخ الاحتياطي.</span><span class="ata" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></button>
 <button type="button" class="atile ao" data-go="settings" onclick="admGo('settings')"><span class="ati"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><span class="atchip"><span>المظهر والاشتراكات</span></span><span class="att">إعدادات الملفات</span><span class="atd">مظهر الموقع، العدّاد، وطلبات الاشتراك والتفعيل.</span><span class="ata" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></button>
+<button type="button" class="atile ao" data-go="visitors" onclick="admGo('visitors');loadVisitorStats()"><span class="ati">📊</span><span class="atchip"><span>للأدمن فقط</span></span><span class="att">إحصائيات الزوار</span><span class="atd">الزيارات والزوار والمتواجدون والدول والألعاب الأكثر مشاهدة.</span><span class="ata" aria-hidden="true">←</span></button>
 </div>
 <div class="acard astats"><div style="font-weight:800;margin-top:6px">إحصائيات الموقع</div><div id="adstats" class="r2" style="flex-wrap:wrap;gap:8px"></div></div>
 </div>
@@ -997,6 +998,14 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
 </div></div>
 <div class="acard"><div class="ao" style="display:flex;flex-direction:column;gap:10px"><div style="font-weight:800">طلبات الاشتراك</div><div id="reqs" style="display:flex;flex-direction:column;gap:6px"></div>
 <div class="r2"><input id="aun" placeholder="تفعيل يدوي: اسم المستخدم"><input id="adays" inputmode="numeric" placeholder="30" style="max-width:80px"><button class="btn" onclick="activate()">تفعيل</button></div></div></div>
+</section>
+<section class="as ao" id="as-visitors" data-title="إحصائيات الزوار" aria-label="إحصائيات الزوار">
+<header class="ash"><h2 tabindex="-1">📊 إحصائيات الزوار</h2><p>لوحة خاصة بالأدمن فقط — التوقيت حسب بغداد.</p></header>
+<div class="acard"><div class="r2" style="align-items:center;justify-content:space-between"><b>ملخص الزيارات</b><button type="button" class="btn g" onclick="loadVisitorStats()">تحديث</button></div><div id="visitorStatsMsg" style="font-size:12px;color:var(--mu);margin-top:8px">اضغط تحديث لجلب الأرقام.</div><div id="visitorStatsCards" class="r2" style="flex-wrap:wrap;gap:8px;margin-top:12px"></div></div>
+<div class="acard"><b>آخر 30 يومًا</b><div id="visitorDaily" style="display:flex;flex-direction:column;gap:7px;margin-top:10px"></div></div>
+<div class="acard"><b>الدول</b><div id="visitorCountries" style="display:flex;flex-direction:column;gap:7px;margin-top:10px"></div></div>
+<div class="acard"><b>الألعاب الأكثر مشاهدة</b><div id="visitorGames" style="display:flex;flex-direction:column;gap:7px;margin-top:10px"></div></div>
+<div class="acard"><b>الصفحات الأكثر مشاهدة</b><div id="visitorPages" style="display:flex;flex-direction:column;gap:7px;margin-top:10px"></div></div>
 </section>
 
 </div></div></div>
@@ -3615,6 +3624,33 @@ if(typeof _oa==='function')window.openAdm=function(){var r=_oa.apply(this,argume
   document.addEventListener('visibilitychange',function(){if(!document.hidden)ping()});
   trackCurrent();
   window.setInterval(function(){if(!document.hidden)ping()},60000);
+})();
+</script>
+
+
+<script>
+/* ZE ZERO — Visitor Analytics dashboard (admin only) */
+(function(){
+ function ve(id){return document.getElementById(id)}
+ function vx(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function vc(label,value){return '<div style="flex:1 1 125px;min-width:115px;padding:13px;border:1px solid var(--bd);border-radius:12px;background:var(--card)"><div style="font-size:12px;color:var(--mu)">'+vx(label)+'</div><strong style="font-size:24px">'+vx(value)+'</strong></div>'}
+ function vl(id,arr,label,empty){var e=ve(id);if(!e)return;e.innerHTML=arr&&arr.length?arr.map(function(x){return '<div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--bd)"><span>'+vx(label(x))+'</span><b>'+vx(x.views||0)+'</b></div>'}).join(''):'<small style="color:var(--mu)">'+empty+'</small>'}
+ window.loadVisitorStats=function(){
+  if(typeof isAdmin!=='function'||!isAdmin()){if(typeof toast==='function')toast('هذا القسم للأدمن فقط');return}
+  var msg=ve('visitorStatsMsg'),cards=ve('visitorStatsCards');
+  if(msg)msg.textContent='جاري تحميل الإحصائيات...';if(cards)cards.innerHTML='';
+  Promise.resolve().then(function(){return sbTok()}).then(function(tok){
+   return fetch(SB_URL+'/rest/v1/rpc/get_visitor_stats',{method:'POST',headers:sbH(tok),body:'{}',cache:'no-store'}).then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error(t||('HTTP '+r.status))});return r.json()})
+  }).then(function(d){
+   var t=d.total||{},a=d.today||{},w=d.week||{},m=d.month||{};
+   if(cards)cards.innerHTML=vc('كل الزيارات',t.views||0)+vc('كل الجلسات',t.sessions||0)+vc('الزوار الفريدون',t.visitors||0)+vc('زيارات اليوم',a.views||0)+vc('زوار اليوم',a.visitors||0)+vc('هذا الأسبوع',w.views||0)+vc('هذا الشهر',m.views||0)+vc('متواجدون الآن',d.online_now||0);
+   vl('visitorDaily',(d.daily||[]).slice().reverse(),function(x){return x.day+' · '+(x.visitors||0)+' زائر'},'لا توجد بيانات بعد');
+   vl('visitorCountries',d.countries||[],function(x){return x.country+' · '+(x.visitors||0)+' زائر'},'لا توجد بيانات دول بعد');
+   vl('visitorGames',d.top_games||[],function(x){return x.key||'لعبة غير معروفة'},'لا توجد مشاهدات ألعاب بعد');
+   vl('visitorPages',d.top_pages||[],function(x){return (x.type||'صفحة')+' · '+(x.key||'الرئيسية')},'لا توجد بيانات صفحات بعد');
+   if(msg)msg.textContent='آخر تحديث: '+new Date(d.generated_at||Date.now()).toLocaleString('ar-IQ',{timeZone:'Asia/Baghdad'});
+  }).catch(function(e){if(msg)msg.textContent='تعذر تحميل الإحصائيات: '+String(e.message||e).slice(0,180);if(typeof toast==='function')toast('فشل تحميل إحصائيات الزوار')})
+ };
 })();
 </script>
 
