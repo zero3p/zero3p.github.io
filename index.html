@@ -885,7 +885,7 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
 <div id="tg"><span class="t" id="tgt"></span><a class="btn" id="tgb" target="_blank" rel="noopener" href="https://t.me/zerop3"></a><button class="btn g" onclick="closeTg()">✕</button></div>
 <div id="adm"><div class="pn">
 <h3><span>⚙️ إدارة الملفات <small id="admRole" style="font-size:12px;opacity:.75;margin-inline-start:6px"></small></span><span class="ahb"><button class="btn g" onclick="logoutAdm()">خروج</button><button class="btn g" onclick="closeAdm()" aria-label="إغلاق">✕</button></span></h3>
-<div id="lg" style="display:none;flex-direction:column;gap:10px"><input id="lem" type="email" dir="ltr" placeholder="البريد الإلكتروني" style="display:none"><input id="pw" type="password" placeholder="كلمة السر"><button class="btn" onclick="login()">دخول</button></div>
+<div id="lg" style="display:none;flex-direction:column;gap:10px"><input id="lem" type="text" dir="ltr" autocomplete="username" placeholder="البريد الإلكتروني أو اسم المستخدم" style="display:none"><input id="pw" type="password" placeholder="كلمة السر"><button class="btn" onclick="login()">دخول</button></div>
 <div id="ad" style="display:none;flex-direction:column;gap:10px">
 <div class="anav" id="anav"><button type="button" class="aback" id="aback" onclick="admGo('home')" aria-label="رجوع إلى الشاشة الرئيسية"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>رجوع</span></button><nav class="acrumb" aria-label="مسار التنقل"><button type="button" class="acr-h" onclick="admGo('home')">إدارة الملفات</button><i aria-hidden="true">›</i><b id="acr">الرئيسية</b></nav></div>
 <div class="as on" id="as-home" data-title="الرئيسية">
@@ -898,6 +898,7 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
 <button type="button" class="atile ao" data-go="files" onclick="admGo('files')"><span class="ati"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span class="atchip"><span>نسخ ومراقبة</span></span><span class="att">إدارة الملفات</span><span class="atd">الأقسام، مراقبة الأخطاء، التصدير والنسخ الاحتياطي.</span><span class="ata" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></button>
 <button type="button" class="atile ao" data-go="settings" onclick="admGo('settings')"><span class="ati"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span><span class="atchip"><span>المظهر والاشتراكات</span></span><span class="att">إعدادات الملفات</span><span class="atd">مظهر الموقع، العدّاد، وطلبات الاشتراك والتفعيل.</span><span class="ata" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span></button>
 <button type="button" class="atile ao" data-go="visitors" onclick="admGo('visitors');loadVisitorStats()"><span class="ati">📊</span><span class="atchip"><span>للأدمن فقط</span></span><span class="att">إحصائيات الزوار</span><span class="atd">الزيارات والزوار والمتواجدون والدول والألعاب الأكثر مشاهدة.</span><span class="ata" aria-hidden="true">←</span></button>
+<button type="button" class="atile ao" data-go="staff" onclick="admGo('staff');loadStaffManager()"><span class="ati">👥</span><span class="atchip"><span>للأدمن فقط</span></span><span class="att">إدارة المسؤولين</span><span class="atd">إنشاء حسابات المشرفين، متابعة النشطين، ومدة التواجد وسجل العمل.</span><span class="ata" aria-hidden="true">←</span></button>
 </div>
 <div class="acard astats"><div style="font-weight:800;margin-top:6px">إحصائيات الموقع</div><div id="adstats" class="r2" style="flex-wrap:wrap;gap:8px"></div></div>
 </div>
@@ -1006,6 +1007,25 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
 <div class="acard"><b>الدول</b><div id="visitorCountries" style="display:flex;flex-direction:column;gap:7px;margin-top:10px"></div></div>
 <div class="acard"><b>الألعاب الأكثر مشاهدة</b><div id="visitorGames" style="display:flex;flex-direction:column;gap:7px;margin-top:10px"></div></div>
 <div class="acard"><b>الصفحات الأكثر مشاهدة</b><div id="visitorPages" style="display:flex;flex-direction:column;gap:7px;margin-top:10px"></div></div>
+</section>
+<section class="as ao" id="as-staff" data-title="إدارة المسؤولين" aria-label="إدارة المسؤولين">
+<header class="ash"><h2 tabindex="-1">👥 إدارة المسؤولين</h2><p>إنشاء حسابات المشرفين ومراقبة وجودهم ونشاطهم — هذه الصفحة للأدمن فقط.</p></header>
+<div class="acard agrid">
+ <div class="act">إضافة مسؤول جديد</div>
+ <input id="staffName" placeholder="الاسم الظاهر للمسؤول" maxlength="70">
+ <input id="staffEmail" type="email" dir="ltr" autocomplete="email" placeholder="البريد الإلكتروني">
+ <input id="staffUsername" type="text" dir="ltr" autocomplete="username" placeholder="اسم المستخدم (3 إلى 24 حرفًا: a-z 0-9 . _ -)" maxlength="24">
+ <input id="staffPassword" type="password" dir="ltr" autocomplete="new-password" placeholder="كلمة المرور (8 أحرف على الأقل)" maxlength="100">
+ <select id="staffRole"><option value="moderator">مشرف — رفع وتعديل الألعاب</option><option value="admin">أدمن — جميع الصلاحيات</option></select>
+ <button type="button" class="btn" onclick="createStaffAccount()">إنشاء الحساب</button>
+ <div id="staffCreateMsg" role="status" aria-live="polite" style="font-size:12px;color:var(--mu)">سيتم إنشاء حساب دخول مستقل وربطه بصلاحياته.</div>
+</div>
+<div class="acard">
+ <div class="r2" style="align-items:center;justify-content:space-between"><b>حالة المسؤولين الآن</b><button type="button" class="btn g" onclick="loadStaffManager()">تحديث</button></div>
+ <div id="staffRosterMsg" style="font-size:12px;color:var(--mu);margin:8px 0">اضغط تحديث لعرض المسؤولين.</div>
+ <div id="staffRoster" style="display:flex;flex-direction:column;gap:10px"></div>
+</div>
+<div class="acard"><b>سجل النشاط الأخير</b><div id="staffActivityFeed" style="display:flex;flex-direction:column;gap:8px;margin-top:10px"><small style="color:var(--mu)">يظهر هنا من رفع أو عدّل لعبة ووقت العملية.</small></div></div>
 </section>
 
 </div></div></div>
@@ -3651,6 +3671,71 @@ if(typeof _oa==='function')window.openAdm=function(){var r=_oa.apply(this,argume
    if(msg)msg.textContent='آخر تحديث: '+new Date(d.generated_at||Date.now()).toLocaleString('ar-IQ',{timeZone:'Asia/Baghdad'});
   }).catch(function(e){if(msg)msg.textContent='تعذر تحميل الإحصائيات: '+String(e.message||e).slice(0,180);if(typeof toast==='function')toast('فشل تحميل إحصائيات الزوار')})
  };
+})();
+</script>
+
+
+<script id="ze-staff-manager">
+/* ZE STAFF PRESENCE V1 — admin-only account management and staff presence */
+(function(){
+ 'use strict';
+ var ENDPOINT='https://nnzfzmpvmnromnaumujg.supabase.co/functions/v1/staff-manager';
+ var presenceTimer=null, staffSessionId='';
+ function el(id){return document.getElementById(id)}
+ function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function uid(){var a=new Uint8Array(18);crypto.getRandomValues(a);return Array.from(a).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}
+ function token(){return typeof sbTok==='function'?sbTok():Promise.reject(new Error('no_session'))}
+ function call(action,data,withAuth){
+  data=data||{};
+  var send=function(tok){var h={'apikey':SB_KEY,'Content-Type':'application/json'};if(tok)h.Authorization='Bearer '+tok;return fetch(ENDPOINT,{method:'POST',headers:h,body:JSON.stringify(Object.assign({action:action},data)),cache:'no-store'}).then(function(r){return r.text().then(function(t){var j={};try{j=JSON.parse(t)}catch(e){}if(!r.ok)throw new Error(j.message||j.error||('HTTP '+r.status));return j})})};
+  return withAuth===false?send(''):token().then(send);
+ }
+ function isAdminSafe(){try{return typeof isAdmin==='function'&&isAdmin()}catch(e){return false}}
+ function isStaffSafe(){try{return typeof isStaff==='function'&&isStaff()}catch(e){return false}}
+ function fmtDate(v){if(!v)return '—';var d=new Date(v);return isNaN(d)?'—':d.toLocaleString('ar-IQ',{timeZone:'Asia/Baghdad'})}
+ function duration(start,end){if(!start)return '—';var ms=Math.max(0,(end||Date.now())-Date.parse(start));var mins=Math.floor(ms/60000),h=Math.floor(mins/60),m=mins%60;return h? h+' س '+m+' د':m+' د'}
+ function notify(m){if(typeof toast==='function')toast(m)}
+ function setAction(action){if(!isStaffSafe())return;call('presence',{session_id:staffSessionId,mode:'ping',current_action:action||'يتصفح الموقع'}).catch(function(){});}
+ function startPresence(){
+  if(!isStaffSafe())return;
+  if(!staffSessionId){try{staffSessionId=sessionStorage.getItem('ze_staff_session')||'';if(!staffSessionId){staffSessionId=uid();sessionStorage.setItem('ze_staff_session',staffSessionId)}}catch(e){staffSessionId=uid()}}
+  call('presence',{session_id:staffSessionId,mode:'ping',current_action:'داخل الموقع'}).catch(function(){});
+  if(presenceTimer)clearInterval(presenceTimer);
+  presenceTimer=setInterval(function(){if(!isStaffSafe())return;if(document.visibilityState==='visible')setAction(document.getElementById('as-upload')&&document.getElementById('as-upload').classList.contains('on')?(typeof editing!=='undefined'&&editing>-1?'يعدّل لعبة':'يرفع لعبة'):'يتصفح الموقع')},30000);
+ }
+ function stopPresence(){
+  if(presenceTimer){clearInterval(presenceTimer);presenceTimer=null}
+  if(staffSessionId&&isStaffSafe())call('presence',{session_id:staffSessionId,mode:'leave'}).catch(function(){});
+  if(staffSessionId){try{sessionStorage.removeItem('ze_staff_session')}catch(e){}}
+  staffSessionId='';
+ }
+ window.createStaffAccount=function(){
+  if(!isAdminSafe())return notify('هذه الميزة للأدمن فقط');
+  var name=el('staffName').value.trim(),email=el('staffEmail').value.trim(),username=el('staffUsername').value.trim().toLowerCase(),password=el('staffPassword').value,role=el('staffRole').value;
+  var msg=el('staffCreateMsg');if(msg)msg.textContent='جاري إنشاء الحساب...';
+  call('create',{name:name,email:email,username:username,password:password,role:role}).then(function(){['staffName','staffEmail','staffUsername','staffPassword'].forEach(function(id){el(id).value=''});if(msg)msg.textContent='تم إنشاء الحساب بنجاح.';notify('تم إنشاء حساب المسؤول');loadStaffManager()}).catch(function(e){if(msg)msg.textContent='تعذر إنشاء الحساب: '+e.message;notify('فشل إنشاء الحساب')});
+ };
+ window.loadStaffManager=function(){
+  if(!isAdminSafe())return notify('هذه الصفحة للأدمن فقط');
+  var msg=el('staffRosterMsg'),box=el('staffRoster'),feed=el('staffActivityFeed');if(msg)msg.textContent='جاري تحميل بيانات المسؤولين...';
+  call('list').then(function(d){var list=d.staff||[];if(msg)msg.textContent='عدد المسؤولين: '+list.length+' — الحالة النشطة تتحدث تلقائيًا كل 30 ثانية.';
+   if(box)box.innerHTML=list.map(function(x){var label=x.role==='admin'?'أدمن':'مشرف',badge=x.suspended?'<span style="color:#d97706;font-weight:800">● موقوف مؤقتًا</span>':(x.online?'<span style="color:#16a34a;font-weight:800">● نشط الآن</span>':'<span style="color:var(--mu);font-weight:800">● غير نشط</span>');var last=x.online?'آخر نبضة: '+fmtDate(x.last_seen):'آخر ظهور: '+fmtDate(x.last_seen);var end=x.online?Date.now():(x.last_seen?Date.parse(x.last_seen):null);var recent=(x.recent_activity||[]).slice(0,3).map(function(a){return '<div style="font-size:11px;color:var(--mu)">• '+esc(a.action)+' — '+esc(fmtDate(a.created_at))+'</div>'}).join('');return '<div style="border:1px solid var(--bd);border-radius:12px;padding:12px;background:var(--card)"><div class="r2" style="align-items:center;justify-content:space-between"><b>'+esc(x.name||x.username||'مسؤول')+'</b>'+badge+'</div><div style="font-size:12px;color:var(--mu);margin-top:5px">'+esc(label)+' · '+esc(x.username?'@'+x.username:x.email)+'</div><div style="font-size:12px;margin-top:7px">الحالة: '+esc(x.current_action||'غير نشط')+'</div><div style="font-size:12px;color:var(--mu)">مدة التواجد: '+esc(duration(x.started_at,end))+' · '+esc(last)+'</div><div style="margin-top:7px">'+recent+'</div><div class="r2" style="margin-top:9px;flex-wrap:wrap">'+(x.suspended?'<button type="button" class="btn g" onclick="staffReactivate(\''+esc(x.user_id)+'\')">تفعيل الحساب</button>':'<button type="button" class="btn g" onclick="staffSuspend(\''+esc(x.user_id)+'\')">إيقاف مؤقت</button><button type="button" class="btn g" onclick="staffChangeRole(\''+esc(x.user_id)+'\',\''+(x.role==='admin'?'moderator':'admin')+'\')">'+(x.role==='admin'?'تحويل إلى مشرف':'ترقية إلى أدمن')+'</button>')+'<button type="button" class="btn g" onclick="staffRemove(\''+esc(x.user_id)+'\')">حذف نهائي</button></div></div>'}).join('')||'<small style="color:var(--mu)">لا يوجد مسؤولون.</small>';
+   var all=[];list.forEach(function(x){(x.recent_activity||[]).forEach(function(a){all.push({name:x.name||x.email,action:a.action,details:a.details,created_at:a.created_at})})});all.sort(function(a,b){return Date.parse(b.created_at)-Date.parse(a.created_at)});if(feed)feed.innerHTML=all.slice(0,25).map(function(a){return '<div style="padding:8px 0;border-bottom:1px solid var(--bd);font-size:12px"><b>'+esc(a.name)+'</b> — '+esc(a.action)+'<div style="color:var(--mu)">'+esc(a.details||'')+' · '+esc(fmtDate(a.created_at))+'</div></div>'}).join('')||'<small style="color:var(--mu)">لا يوجد نشاط مسجل بعد.</small>';
+  }).catch(function(e){if(msg)msg.textContent='تعذر تحميل المسؤولين: '+e.message;});
+ };
+ window.staffChangeRole=function(id,role){if(!isAdminSafe())return notify('للأدمن فقط');if(!confirm('تأكيد تغيير صلاحية هذا الحساب؟'))return;call('set_role',{user_id:id,role:role}).then(function(){notify('تم تحديث الصلاحية');loadStaffManager()}).catch(function(e){notify('تعذر تغيير الصلاحية: '+e.message)})};
+ window.staffSuspend=function(id){if(!isAdminSafe())return notify('للأدمن فقط');if(!confirm('سيتم إيقاف هذا الحساب فورًا، وإنهاء جلساته الحالية، ومنعه من استخدام صلاحياته. ستبقى بياناته وسجلاته محفوظة. متابعة؟'))return;call('suspend',{user_id:id}).then(function(){notify('تم إيقاف الحساب مؤقتًا');loadStaffManager()}).catch(function(e){notify('تعذر إيقاف الحساب: '+e.message)})};
+ window.staffReactivate=function(id){if(!isAdminSafe())return notify('للأدمن فقط');if(!confirm('إعادة صلاحيات هذا الحساب؟ سيحتاج إلى تسجيل الدخول من جديد.'))return;call('reactivate',{user_id:id}).then(function(){notify('تم تفعيل الحساب');loadStaffManager()}).catch(function(e){notify('تعذر تفعيل الحساب: '+e.message)})};
+ window.staffRemove=function(id){if(!isAdminSafe())return notify('للأدمن فقط');if(!confirm('سيتم حذف حساب هذا المسؤول نهائيًا من تسجيل الدخول. هل تريد المتابعة؟'))return;call('remove',{user_id:id}).then(function(){notify('تم حذف الحساب');loadStaffManager()}).catch(function(e){notify('تعذر حذف الحساب: '+e.message)})};
+ // Username or email sign-in is resolved on the server; credentials are never stored in the browser.
+ window.sbLogin=function(){var identifier=el('lem').value.trim(),password=el('pw').value;if(!identifier||!password)return notify('اكتب البريد أو اسم المستخدم وكلمة المرور');call('login',{identifier:identifier,password:password},false).then(function(d){setSess(d);return loadRole().then(function(r){if(!r){setSess(null);throw new Error('هذا الحساب ليس أدمن ولا مشرفًا')}el('pw').value='';applyAdm();openAdm();startPresence();call('activity',{activity:'تسجيل الدخول',details:'تسجيل دخول ناجح'}).catch(function(){});}).catch(function(e){throw e})}).catch(function(e){notify(e.message==='invalid_login'?'بيانات الدخول غير صحيحة':e.message||'فشل تسجيل الدخول')})};
+ var oldLogout=window.logoutAdm;window.logoutAdm=function(){if(isStaffSafe()){call('activity',{activity:'تسجيل الخروج',details:'تسجيل خروج'}).catch(function(){});stopPresence()}if(typeof oldLogout==='function')return oldLogout.apply(this,arguments)};
+ var oldOpen=window.openAdm;window.openAdm=function(){var r=oldOpen.apply(this,arguments);if(isStaffSafe())startPresence();return r};
+ var oldGo=window.admGo;window.admGo=function(k,instant){var r=oldGo.apply(this,arguments);if(isStaffSafe()){if(k==='upload')setAction(typeof editing!=='undefined'&&editing>-1?'يعدّل لعبة':'يرفع لعبة');else if(k==='staff')loadStaffManager();else setAction('يتصفح إدارة الملفات')}return r};
+ var oldSave=window.saveItem;window.saveItem=function(){var wasEdit=typeof editing!=='undefined'&&editing>-1;var game=(el('fnA')&&el('fnA').value||el('fnE')&&el('fnE').value||'لعبة').trim();var result=oldSave.apply(this,arguments);var done=function(){call('activity',{activity:wasEdit?'تعديل لعبة':'رفع لعبة',details:game}).catch(function(){});setAction('يتصفح إدارة الملفات')};if(result&&typeof result.then==='function')result.then(done,function(){});return result};
+ var oldArchive=window.archiveItem;window.archiveItem=function(k){var result=oldArchive.apply(this,arguments);if(isStaffSafe()&&isAdminSafe())call('activity',{activity:'أرشفة لعبة',details:'رقم اللعبة '+k}).catch(function(){});return result};
+ window.addEventListener('pagehide',function(){if(!staffSessionId||!isStaffSafe())return;try{var s=sess();var payload=JSON.stringify({action:'presence',session_id:staffSessionId,mode:'leave'});fetch(ENDPOINT,{method:'POST',keepalive:true,headers:{'apikey':SB_KEY,'Authorization':'Bearer '+(s&&s.a||''),'Content-Type':'application/json'},body:payload})}catch(e){}});
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&isStaffSafe())setAction('نشط في الموقع')});
 })();
 </script>
 
