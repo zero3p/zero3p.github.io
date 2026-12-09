@@ -3227,7 +3227,7 @@ function cls(r){
  return ''}
 function gname(r){return String(pick(r,['game_name','game','item_name','item_title','title','name'])||(pick(r,['game_id','item_id'])!==''?'ID '+pick(r,['game_id','item_id']):''))}
 function gid(r){return String(pick(r,['game_id','item_id'])||gname(r))}
-function compute(){
+function compute0(){
  var S={games:0,links:0,ok:0,bad:0,unk:0,last:0,issues:[],ok_data:false};
  var rows=Z.rows.scan.map(function(r){return{r:r,t:tm(r)}});
  rows.sort(function(a,b){return b.t-a.t});
@@ -3244,6 +3244,19 @@ function compute(){
   var c=cls(r);S.links++;games[gid(r)]=1;if(c==='ok')S.ok++;else if(c==='bad')S.bad++;else S.unk++;
   if(c!=='ok')S.issues.push({r:r,c:c||'unk',t:x.t})});
  S.games=Object.keys(games).length;return S}
+function crt(r){var v=r&&r.created_at,d=v?new Date(v).getTime():0;return d&&!isNaN(d)?d:tm(r)}
+function parseRes(v){if(typeof v==='string'){try{v=JSON.parse(v)}catch(e){return null}}return v&&typeof v==='object'?v:null}
+function taskStats(){
+ var ts=Z.rows.tasks.filter(function(r){return String(pick(r,['task_type','type','kind'])).toLowerCase()==='daily_scan'});
+ ts.sort(function(a,b){return crt(b)-crt(a)});
+ for(var i=0;i<ts.length;i++){var res=parseRes(ts[i].result);if(res&&(res.scanned_items!=null||res.link_checks))return{r:ts[i],res:res}}
+ return null}
+function compute(){
+ var S=compute0(),T=taskStats();
+ if(!T)return S;
+ var res=T.res,lc=parseRes(res.link_checks)||{};
+ S.games=num(res,['scanned_items'])||0;S.links=num(lc,['total_checked'])||0;S.ok=num(lc,['ok'])||0;S.bad=num(lc,['broken'])||0;S.unk=num(lc,['unverified'])||0;
+ S.last=crt(T.r)||S.last;S.ok_data=true;return S}
 function tget(tb,limit,tok){
  var h=sbH(tok),ord=['created_at.desc','updated_at.desc','id.desc',''];
  function go(i){var q='select=*&limit='+limit+(ord[i]?'&order='+ord[i]:'');return fetch(SB_URL+'/rest/v1/'+tb+'?'+q,{headers:h,cache:'no-store'}).then(function(r){if(r.ok)return r.json();if(r.status===400&&i<ord.length-1)return go(i+1);throw{http:r.status}})}
