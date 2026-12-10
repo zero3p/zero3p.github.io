@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "ZE ZERO – زيرو",
+  "short_name": "ZERO",
+  "description": "منصة ZE ZERO للألعاب والبرامج وملفات PlayStation",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#030b18",
+  "theme_color": "#6b00e6",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
