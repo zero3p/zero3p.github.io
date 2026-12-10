@@ -125,7 +125,7 @@ function makeGameHtml(item, slug) {
   const title = String(data.n || "لعبة").trim();
 
   const description = String(
-    data.d || `تحميل لعبة ${title} للاندرويد`
+    data.d || `تحميل لعبة ${title} على ZE ZERO.`
   ).trim();
 
   const canonical = `${SITE_URL}/game/${slug}/`;
