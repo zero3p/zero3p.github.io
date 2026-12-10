@@ -1,0 +1,142 @@
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+
+const ROOT = process.cwd();
+const SITE_URL = "https://zero3p.github.io";
+const failures = [];
+
+function fail(message) {
+  failures.push(message);
+}
+
+function read(relativePath) {
+  const fullPath = path.join(ROOT, relativePath);
+  if (!fs.existsSync(fullPath)) {
+    fail("Missing required file: " + relativePath);
+    return "";
+  }
+  return fs.readFileSync(fullPath, "utf8");
+}
+
+function checkInlineScripts(html, label) {
+  const pattern = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+  let match;
+  let index = 0;
+
+  while ((match = pattern.exec(html))) {
+    index += 1;
+    const attributes = match[1] || "";
+    const source = match[2] || "";
+
+    if (/\bsrc\s*=/.test(attributes) || !source.trim()) continue;
+    if (/application\/ld\+json/i.test(attributes)) continue;
+
+    try {
+      new vm.Script(source, { filename: label + ":inline-" + index });
+    } catch (error) {
+      fail("JavaScript syntax error in " + label + ", inline script " + index + ": " + error.message);
+    }
+  }
+}
+
+const indexHtml = read("index.html");
+if (!/^\s*<!doctype html>/i.test(indexHtml)) fail("index.html must start with a doctype.");
+if (!/<meta\s+name=["']viewport["']/i.test(indexHtml)) fail("index.html is missing its viewport meta tag.");
+if (!/<title>[^<]+<\/title>/i.test(indexHtml)) fail("index.html is missing its page title.");
+if (!/manifest\.webmanifest/.test(indexHtml)) fail("index.html is missing the PWA manifest link.");
+if (!/logo\.png/.test(indexHtml)) fail("index.html is missing the site logo reference.");
+checkInlineScripts(indexHtml, "index.html");
+
+const manifestText = read("manifest.webmanifest");
+let manifest;
+try {
+  manifest = JSON.parse(manifestText);
+} catch (error) {
+  fail("manifest.webmanifest is not valid JSON: " + error.message);
+}
+if (manifest && Array.isArray(manifest.icons) && manifest.icons.length) {
+  for (const icon of manifest.icons) {
+    const iconPath = String(icon.src || "").replace(/^\//, "");
+    if (!iconPath || !fs.existsSync(path.join(ROOT, iconPath))) {
+      fail("PWA icon file is missing: " + (icon.src || "(empty)"));
+    }
+  }
+} else {
+  fail("PWA manifest must define at least one icon.");
+}
+
+const packageText = read("package.json");
+let packageData;
+try {
+  packageData = JSON.parse(packageText);
+} catch (error) {
+  fail("package.json is not valid JSON: " + error.message);
+}
+const repositoryUrl = packageData && packageData.repository ? packageData.repository.url || "" : "";
+if (repositoryUrl !== "https://github.com/zero3p/zero3p.github.io.git") {
+  fail("package.json repository URL must be the public ZE ZERO repository URL.");
+}
+if (/\/\/[^/ \t\r\n:@]+:[^@ \t\r\n]+@/.test(repositoryUrl)) {
+  fail("package.json repository URL must not contain embedded credentials.");
+}
+
+for (const relativePath of ["scripts/build-pages.mjs", "service-worker.js"]) {
+  const source = read(relativePath);
+  try {
+    new vm.Script(source, { filename: relativePath });
+  } catch (error) {
+    fail("JavaScript syntax error in " + relativePath + ": " + error.message);
+  }
+}
+
+const gameRoot = path.join(ROOT, "game");
+if (!fs.existsSync(gameRoot)) fail("Missing game/ directory.");
+
+const gameSlugs = fs.existsSync(gameRoot)
+  ? fs.readdirSync(gameRoot, { withFileTypes: true })
+      .filter(entry => entry.isDirectory() && fs.existsSync(path.join(gameRoot, entry.name, "index.html")))
+      .map(entry => entry.name)
+      .sort()
+  : [];
+
+const sitemap = read("sitemap-games.xml");
+if (!/<urlset\b[^>]*>/.test(sitemap) || !/<\/urlset>\s*$/.test(sitemap)) {
+  fail("sitemap-games.xml has an invalid urlset wrapper.");
+}
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+const sitemapSet = new Set(sitemapUrls);
+if (sitemapUrls.length !== sitemapSet.size) fail("sitemap-games.xml contains duplicate URLs.");
+if (sitemapUrls.length !== gameSlugs.length) {
+  fail("Sitemap/page count mismatch: " + sitemapUrls.length + " sitemap URLs vs " + gameSlugs.length + " game pages.");
+}
+
+for (const slug of gameSlugs) {
+  const relativePath = "game/" + slug + "/index.html";
+  const html = read(relativePath);
+  const canonical = SITE_URL + "/game/" + slug + "/";
+
+  if (!/^\s*<!doctype html>/i.test(html)) fail(relativePath + " is missing its doctype.");
+  if (!html.includes("ZE-GENERATED-GAME-PAGE")) fail(relativePath + " is missing the generated-page marker.");
+  if (!html.includes('rel="canonical" href="' + canonical + '"')) fail(relativePath + " has an incorrect canonical URL.");
+  if (!sitemapSet.has(canonical)) fail(relativePath + " is missing from sitemap-games.xml.");
+  if (!/<title>[^<]+<\/title>/i.test(html)) fail(relativePath + " is missing its title.");
+  checkInlineScripts(html, relativePath);
+}
+
+for (const url of sitemapUrls) {
+  if (!url.startsWith(SITE_URL + "/game/")) {
+    fail("Unexpected non-game URL in sitemap: " + url);
+    continue;
+  }
+  const slug = url.slice((SITE_URL + "/game/").length).replace(/\/$/, "");
+  if (!gameSlugs.includes(slug)) fail("Sitemap points to a missing game page: " + url);
+}
+
+if (failures.length) {
+  console.error("ZE ZERO validation failed with " + failures.length + " issue(s):");
+  for (const failure of failures) console.error("- " + failure);
+  process.exitCode = 1;
+} else {
+  console.log("ZE ZERO validation passed: homepage, PWA manifest, service worker, build script, " + gameSlugs.length + " game pages, and sitemap.");
+}
