@@ -2487,6 +2487,7 @@ function gfGenerateCoverVariants(){
  var original=img&&/^data:image\//.test(img)?img:'';
  var sourceUrl=(GFV.sourceUrl||((editing>-1&&ITEMS[editing])?(ITEMS[editing].img_original||ITEMS[editing].img):''));
  if(!original&&sourceUrl){
+  GFV.sourceUrl=sourceUrl;
   if(msg)msg.textContent='جاري تجهيز الغلاف الأصلي...';
   btn.disabled=true;
   fetch(sourceUrl,{mode:'cors',cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('تعذر قراءة الغلاف الحالي');return r.blob()}).then(gfVData).then(function(d){gfVRun(d,en,ar)}).catch(function(e){btn.disabled=false;if(msg)msg.textContent=e.message||'تعذر قراءة الغلاف الحالي.'});
@@ -2508,7 +2509,7 @@ function gfVRun(original,en,ar){
   GFV.originalData=original;GFV.originalBlob=ob;GFV.arabicData=d.arabic;GFV.bilingualData=d.bilingual;
   GFV.arabicBlob=gfVBlob(d.arabic);GFV.bilingualBlob=gfVBlob(d.bilingual);
   if(!GFV.arabicBlob||!GFV.bilingualBlob)throw new Error('تعذر تجهيز ملفات الصور.');
-  GFV.sourceUrl=sourceUrl||'';GFV.choice='original';gfVChoose('original');gfVRender();
+  GFV.choice='original';gfVChoose('original');gfVRender();
   if(msg)msg.textContent='اكتملت النسختان. اختر الغلاف الذي تريد نشره؛ الأصلي محفوظ أيضاً.';
  }).catch(function(e){if(msg)msg.textContent='تعذر إنشاء الأغلفة: '+String(e.message||e).slice(0,240)})
  .then(function(){GFV.busy=false;if(btn){btn.disabled=false;btn.textContent='↻ إعادة إنشاء النسختين'}});
