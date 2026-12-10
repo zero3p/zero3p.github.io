@@ -2441,7 +2441,7 @@ try{(function(){
    لا يحفظ شيئاً: يملأ حقول النموذج فقط، والحفظ يتم بزر «إضافة/حفظ التعديل» وبنفس صلاحياته. */
 var GF_FN='hyper-endpoint';/* اسم Edge Function كما هو منشور في Supabase */
 var GF={busy:false,seq:0,ids:[],autoSize:''};
-var GFV={busy:false,originalBlob:null,arabicBlob:null,bilingualBlob:null,originalData:'',originalUrl:'',arabicUrl:'',bilingualUrl:'',choice:'original'};
+var GFV={busy:false,sourceUrl:'',originalBlob:null,arabicBlob:null,bilingualBlob:null,originalData:'',originalUrl:'',arabicUrl:'',bilingualUrl:'',choice:'original'};
 function gfVBlob(data){
  var m=String(data||'').match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
  if(!m)return null;
@@ -2451,7 +2451,7 @@ function gfVData(blob){
  return new Promise(function(resolve,reject){var r=new FileReader();r.onload=function(){resolve(String(r.result||''))};r.onerror=function(){reject(new Error('تعذر قراءة الغلاف'))};r.readAsDataURL(blob)})
 }
 function gfVReset(){
- GFV.busy=false;GFV.originalBlob=null;GFV.arabicBlob=null;GFV.bilingualBlob=null;GFV.originalData='';GFV.originalUrl='';GFV.arabicUrl='';GFV.bilingualUrl='';GFV.choice='original';
+ GFV.busy=false;GFV.sourceUrl='';GFV.originalBlob=null;GFV.arabicBlob=null;GFV.bilingualBlob=null;GFV.originalData='';GFV.originalUrl='';GFV.arabicUrl='';GFV.bilingualUrl='';GFV.choice='original';
  var box=$('gfCoverVariants'),msg=$('gfCoverVariantsMsg'),btn=$('gfCoverVariantsBtn');
  if(box){box.style.display='none';box.innerHTML=''}if(msg)msg.textContent='';if(btn){btn.disabled=false;btn.textContent='✨ إنشاء غلاف عربي وثنائي'}
 }
@@ -2485,7 +2485,7 @@ function gfGenerateCoverVariants(){
  if(en.length<2||ar.length<2)return toast('اكتب اسم اللعبة بالإنجليزي والعربي أولاً.');
  var btn=$('gfCoverVariantsBtn'),msg=$('gfCoverVariantsMsg');
  var original=img&&/^data:image\//.test(img)?img:'';
- var sourceUrl=(GFV.originalUrl||((editing>-1&&ITEMS[editing])?(ITEMS[editing].img_original||ITEMS[editing].img):''));
+ var sourceUrl=(GFV.sourceUrl||((editing>-1&&ITEMS[editing])?(ITEMS[editing].img_original||ITEMS[editing].img):''));
  if(!original&&sourceUrl){
   if(msg)msg.textContent='جاري تجهيز الغلاف الأصلي...';
   btn.disabled=true;
@@ -2508,7 +2508,7 @@ function gfVRun(original,en,ar){
   GFV.originalData=original;GFV.originalBlob=ob;GFV.arabicData=d.arabic;GFV.bilingualData=d.bilingual;
   GFV.arabicBlob=gfVBlob(d.arabic);GFV.bilingualBlob=gfVBlob(d.bilingual);
   if(!GFV.arabicBlob||!GFV.bilingualBlob)throw new Error('تعذر تجهيز ملفات الصور.');
-  GFV.originalUrl=sourceUrl||'';GFV.choice='original';gfVChoose('original');gfVRender();
+  GFV.sourceUrl=sourceUrl||'';GFV.choice='original';gfVChoose('original');gfVRender();
   if(msg)msg.textContent='اكتملت النسختان. اختر الغلاف الذي تريد نشره؛ الأصلي محفوظ أيضاً.';
  }).catch(function(e){if(msg)msg.textContent='تعذر إنشاء الأغلفة: '+String(e.message||e).slice(0,240)})
  .then(function(){GFV.busy=false;if(btn){btn.disabled=false;btn.textContent='↻ إعادة إنشاء النسختين'}});
