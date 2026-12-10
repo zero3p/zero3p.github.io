@@ -622,6 +622,14 @@ body{background:radial-gradient(1200px 500px at 80% -5%,rgba(124,58,237,.18),tra
 .top>.logo .ze-mark{width:30px!important;height:30px!important;font-size:18px!important}
 .top>.logo{gap:6px!important}
 }
+
+/* Reliable game-cover rendering: real image elements, graceful fallback, async decode. */
+.card .cover{position:relative;overflow:hidden;background-color:#10172b!important}
+.card .cover .cover-art{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;opacity:1;transition:opacity .18s ease}
+.card .cover .cover-art[hidden]{display:none!important}
+.card .cover .cover-fallback{position:absolute;z-index:1;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;text-align:center;color:#fff;text-shadow:0 2px 12px #000;font-weight:800}
+.card .cover .pl,.card .cover .rt,.card .cover .fav{z-index:2}
+.card .cover.cover-failed{background:linear-gradient(145deg,#192847,#101326)!important}
 </style>
 <style id="zsb-css">
 /* ===== ZE ZERO sidebar (zsb) — added module, uses the site's own CSS variables ===== */
@@ -1796,7 +1804,9 @@ function zeCard(i,k,t){
  if(t==null)t=zeCatOf(i);
  var yr=i.yr?'<span class="yr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2v3M17 2v3M3 9h18M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'+esc(i.yr)+'</span>':'';
  var pg=plgImgs(i)||'<svg class="pgi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.500 1.600L15.500 14h-7l-1 1.600A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4z" fill="currentColor"/></svg>';
- return '<div class="card"><div class="cover" onclick="gpGo('+k+')" style="cursor:pointer;background:'+(i.img?'#000 url('+i.img+') center/cover no-repeat':'linear-gradient(135deg,'+c[0]+','+c[1]+')')+'">'+cnt(i)+rtb(i)+'<button class="fav'+(favs[i.n]?' on':'')+'" onclick="event.stopPropagation();fav(\''+encodeURIComponent(i.n).replace(/'/g,'%27')+'\')">'+(favs[i.n]?'♥':'♡')+'</button>'+(i.img?'':'<strong>'+nm+'</strong>')+'</div><div class="info"><a class="nm" href="'+gpUrl(k)+'" onclick="gpGo('+k+');return false">'+nm+'</a><div class="pills">'+yr+'<span class="pl">'+pg+esc(t)+'</span></div></div></div>'}
+ var hasImg=typeof i.img==='string'&&i.img.trim()!=='';
+ var coverImg=hasImg?'<img class="cover-art" src="'+esc(i.img)+'" alt="'+nm+'" loading="'+(k<4?'eager':'lazy')+'" decoding="async"'+(k<2?' fetchpriority="high"':'')+' onerror="this.hidden=true;this.parentNode.classList.add(\'cover-failed\');var fb=this.parentNode.querySelector(\'.cover-fallback\');if(fb)fb.style.display=\'flex\'" onload="this.parentNode.classList.remove(\'cover-failed\')">':'';
+ return '<div class="card"><div class="cover'+(hasImg?'':' cover-no-image')+'" onclick="gpGo('+k+')" style="cursor:pointer;background:linear-gradient(135deg,'+c[0]+','+c[1]+')">'+coverImg+cnt(i)+rtb(i)+'<button class="fav'+(favs[i.n]?' on':'')+'" onclick="event.stopPropagation();fav(\''+encodeURIComponent(i.n).replace(/'/g,'%27')+'\')">'+(favs[i.n]?'♥':'♡')+'</button><strong class="cover-fallback"'+(hasImg?' style="display:none"':'')+'>'+nm+'</strong></div><div class="info"><a class="nm" href="'+gpUrl(k)+'" onclick="gpGo('+k+');return false">'+nm+'</a><div class="pills">'+yr+'<span class="pl">'+pg+esc(t)+'</span></div></div></div>'}
 function znScroll(id){var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
 function znReset(){if(location.hash&&location.hash!='#')location.hash='';q='';var s=$('q');if(s)s.value='';sub='all';genreFilter='all'}
 function znHome(){znReset();srt=SRT[0].id;setTab('all');window.scrollTo({top:0,behavior:'smooth'})}
