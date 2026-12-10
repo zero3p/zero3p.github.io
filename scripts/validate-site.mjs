@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { spawnSync } from "node:child_process";
 
 const ROOT = process.cwd();
 const SITE_URL = "https://zero3p.github.io";
@@ -82,11 +83,13 @@ if (/\/\/[^/ \t\r\n:@]+:[^@ \t\r\n]+@/.test(repositoryUrl)) {
 }
 
 for (const relativePath of ["scripts/build-pages.mjs", "service-worker.js"]) {
-  const source = read(relativePath);
-  try {
-    new vm.Script(source, { filename: relativePath });
-  } catch (error) {
-    fail("JavaScript syntax error in " + relativePath + ": " + error.message);
+  read(relativePath);
+  const checked = spawnSync(process.execPath, ["--check", relativePath], {
+    cwd: ROOT,
+    encoding: "utf8"
+  });
+  if (checked.status !== 0) {
+    fail("JavaScript syntax error in " + relativePath + ": " + (checked.stderr || checked.stdout || "node --check failed").trim());
   }
 }
 
