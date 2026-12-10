@@ -926,6 +926,11 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
 <div id="gfMsg" role="status" aria-live="polite" style="display:none;white-space:pre-line;font-size:13px;line-height:1.8;border:1px solid var(--bd);border-radius:10px;padding:8px 10px;background:var(--card);color:var(--mu)"></div>
 <div id="gfCands" style="display:none;flex-wrap:wrap;gap:6px"></div>
 <div id="gfPrev" style="display:none;gap:10px;align-items:center;border:1px solid var(--bd);border-radius:10px;padding:8px;background:var(--card)"></div>
+<div style="display:flex;flex-direction:column;gap:7px">
+<button class="btn g" type="button" id="gfCoverVariantsBtn" onclick="gfGenerateCoverVariants()">✨ إنشاء غلاف عربي وثنائي</button>
+<div id="gfCoverVariantsMsg" role="status" style="font-size:12px;color:var(--mu);white-space:pre-line"></div>
+<div id="gfCoverVariants" style="display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"></div>
+</div>
 </div>
 <div class="r2"><select id="fc"></select><select id="fl"><option value="">بدون لغة</option><option value="en">إنجليزي</option><option value="ar">عربي</option></select></div>
 <div id="fplgBox" style="display:none;flex-direction:column;gap:6px"><div style="font-size:12px;color:var(--mu)">المنصات (اختياري). إن لم تختر شيئاً يُستخدم شعار تصنيف اللعبة تلقائياً.</div><div id="fplg" style="display:flex;flex-wrap:wrap;gap:6px"></div></div>
@@ -1365,17 +1370,20 @@ function login(){if(SB_URL)return sbLogin();if(!PUBLIC&&ADMIN_PASS&&$('pw').valu
 function logoutAdm(){setSess(null);ROLE='';try{localStorage.removeItem('za')}catch(e){}applyAdm();closeAdm()}
 function arm(b,fn){if(b.dataset.a){fn();return}b.dataset.a=1;var t=b.textContent;b.textContent='تأكيد؟';setTimeout(function(){delete b.dataset.a;b.textContent=t},2500)}
 function persist(){try{localStorage.setItem('zi',JSON.stringify(ITEMS))}catch(e){toast('المساحة ممتلئة، استخدم صور أصغر')}render();drawList()}
-function resetForm(){editing=-1;img='';imgBlob=null;['fnE','fnA','fs','fu','fdp','fi','fup','ftr','fad','frv','fpw','fd','fcn','fyr','fad2','fsv','flc','fnt','fgv','frg','ffm','frq'].forEach(function(k){$(k).value=''});$('fnw').checked=false;$('ffeat').checked=false;$('fgenres').value='';$('fmode').value='';$('fnetwork').value='';$('fl').value='';setLinks([]);$('fsave').textContent='إضافة'}
+function resetForm(){gfVReset();editing=-1;img='';imgBlob=null;['fnE','fnA','fs','fu','fdp','fi','fup','ftr','fad','frv','fpw','fd','fcn','fyr','fad2','fsv','flc','fnt','fgv','frg','ffm','frq'].forEach(function(k){$(k).value=''});$('fnw').checked=false;$('ffeat').checked=false;$('fgenres').value='';$('fmode').value='';$('fnetwork').value='';$('fl').value='';setLinks([]);$('fsave').textContent='إضافة'}
 function saveItem(){if(!isStaff())return toast(NOPERM);var n=$('fnE').value.trim(),a=$('fnA').value.trim(),u=$('fu').value.trim();
  if(!n&&!a)return toast('اكتب الاسم');
  var lks=getLinks();if(lks===null)return toast('كل رابط لازم يبدأ بـ https://');
  if([u,$('fdp').value,$('fup').value,$('ftr').value,$('fad').value,$('fad2').value,$('fsv').value,$('flc').value,$('frv').value].some(function(v){v=v.trim();return v&&!/^https?:\/\//i.test(v)}))return toast('الرابط لازم يبدأ بـ https://');
  var o={c:$('fc').value,n:n||a,a:a||n,s:$('fs').value.trim(),u:u||'#'},old=editing>-1?ITEMS[editing]:null;if(old&&old.archived)o.archived=true;if(old)['versions','sections'].forEach(function(f){if(old[f])o[f]=old[f]});o.slug=gpSlugFor(o,editing,old);var pls=plgGet();if(pls&&pls.length)o.plats=pls;else if(!pls&&old&&old.plats)o.plats=old.plats;
  if($('fl').value)o.l=$('fl').value;if(lks.length)o.links=lks;var gs=$('fgenres').value.split(/[،,]/).map(function(x){return x.trim()}).filter(Boolean);if(gs.length)o.genres=gs;if($('fmode').value)o.mode=$('fmode').value;if($('fnetwork').value)o.network=$('fnetwork').value;if($('ffeat').checked)o.featured=true;[['dp','fdp'],['up','fup'],['tr','ftr'],['ad','fad'],['ad2','fad2'],['sv','fsv'],['lc','flc'],['rv','frv'],['nt','fnt'],['rg','frg'],['fm','ffm'],['rq','frq']].forEach(function(p){var v=$(p[1]).value.trim();if(v)o[p[0]]=v});if($('fpw').value.trim())o.pw=$('fpw').value.trim();if($('fd').value.trim())o.d=$('fd').value.trim();if($('fcn').value.trim())o.cn=$('fcn').value.trim();if($('fyr').value.trim())o.yr=$('fyr').value.trim();if($('fgv').value.trim())o.gv=$('fgv').value.trim();if($('fnw').checked)o.new=1;
- var ve=veGet();if(ve===null)return;if(ve.versions.length)o.versions=ve.versions;else delete o.versions;if(ve.sections.length)o.sections=ve.sections;else delete o.sections;if(JSON.stringify(o).indexOf(':"@"')>-1)return toast('الروابط المحمية لم تُحمّل، أعد فتح التعديل');if(img)o.img=img;else if(old&&old.img)o.img=old.img;
+ var ve=veGet();if(ve===null)return;if(ve.versions.length)o.versions=ve.versions;else delete o.versions;if(ve.sections.length)o.sections=ve.sections;else delete o.sections;if(JSON.stringify(o).indexOf(':"@"')>-1)return toast('الروابط المحمية لم تُحمّل، أعد فتح التعديل');
+ if(old){o.img_original=old.img_original||old.img||'';o.img_ar=old.img_ar||'';o.img_bi=old.img_bi||'';o.img_variant=old.img_variant||''}
+ if(GFV.arabicBlob&&GFV.bilingualBlob&&GFV.originalBlob){o.img_variant=GFV.choice;o.img_original=o.img_original||GFV.originalUrl||''}
+ if(img)o.img=img;else if(old&&old.img)o.img=old.img;
  if(SB_URL)return sbSave(o,editing>-1?ITEMS[editing]._id:0);if(editing>-1)ITEMS[editing]=o;else ITEMS.unshift(o);
  resetForm();persist();toast('تم الحفظ ✅')}
-function editItem(k){if(!isStaff())return toast(NOPERM);var o=ITEMS[k];editing=k;img='';imgBlob=null;gfPrevSync();plgSet(o.plats);$('fnE').value=o.n||'';$('fnA').value=o.a||'';$('fc').value=o.c;$('fl').value=o.l||'';$('fgenres').value=(o.genres||[]).join('، ');$('fmode').value=o.mode||'';$('fnetwork').value=o.network||'';$('ffeat').checked=!!o.featured;$('fs').value=o.s||'';$('fu').value=o.u=='#'?'':o.u;$('fup').value=o.up||'';$('ftr').value=o.tr||'';$('fad').value=o.ad||'';$('frv').value=o.rv||'';$('fad2').value=o.ad2||'';$('fsv').value=o.sv||'';$('flc').value=o.lc||'';$('fnt').value=o.nt||'';$('fpw').value=o.pw||'';$('fd').value=o.d||'';$('fcn').value=o.cn||'';$('fyr').value=o.yr||'';$('fgv').value=o.gv||'';$('frg').value=o.rg||'';$('ffm').value=o.fm||'';$('frq').value=o.rq||'';$('fdp').value=o.dp||'';setLinks(o.links);$('fnw').checked=!!o.new;$('fsave').textContent='حفظ التعديل';$('adm').scrollTo(0,0)}
+function editItem(k){if(!isStaff())return toast(NOPERM);var o=ITEMS[k];gfVReset();editing=k;img='';imgBlob=null;gfPrevSync();plgSet(o.plats);$('fnE').value=o.n||'';$('fnA').value=o.a||'';$('fc').value=o.c;$('fl').value=o.l||'';$('fgenres').value=(o.genres||[]).join('، ');$('fmode').value=o.mode||'';$('fnetwork').value=o.network||'';$('ffeat').checked=!!o.featured;$('fs').value=o.s||'';$('fu').value=o.u=='#'?'':o.u;$('fup').value=o.up||'';$('ftr').value=o.tr||'';$('fad').value=o.ad||'';$('frv').value=o.rv||'';$('fad2').value=o.ad2||'';$('fsv').value=o.sv||'';$('flc').value=o.lc||'';$('fnt').value=o.nt||'';$('fpw').value=o.pw||'';$('fd').value=o.d||'';$('fcn').value=o.cn||'';$('fyr').value=o.yr||'';$('fgv').value=o.gv||'';$('frg').value=o.rg||'';$('ffm').value=o.fm||'';$('frq').value=o.rq||'';$('fdp').value=o.dp||'';setLinks(o.links);$('fnw').checked=!!o.new;$('fsave').textContent='حفظ التعديل';$('adm').scrollTo(0,0)}
 function delItem(k){if(!isAdmin())return toast(NOPERM);archiveItem(k)}
 function archiveItem(k){if(!isAdmin())return toast(NOPERM);var o=Object.assign({},ITEMS[k]);o.archived=!o.archived;if(SB_URL)return guard('admin').then(function(){return sbSave(o,o._id)}).catch(function(){});ITEMS[k]=o;if(editing==k)resetForm();persist();toast(o.archived?'تمت أرشفة اللعبة ويمكن استرجاعها':'تم استرجاع اللعبة')}
 
@@ -2195,6 +2203,12 @@ function sbSave(o,id){
   if(r!=='admin'){var cur=ITEMS.filter(function(x){return id&&x._id===id})[0];if(!!o.archived!==!!(cur&&cur.archived)){toast(NOPERM);return Promise.reject('perm')}}
   return sbTok()}).then(function(tok){
   var p=Promise.resolve();
+  function uploadExtra(blob,field){
+   if(!blob)return Promise.resolve();
+   var ct=blob.type||'image/png',ex=ct==='image/jpeg'?'.jpg':ct==='image/webp'?'.webp':'.png';
+   var name='variants/'+Date.now()+'-'+Math.random().toString(36).slice(2,9)+ex,hx=sbH(tok);hx['Content-Type']=ct;hx['x-upsert']='false';
+   return fetch(SB_URL+'/storage/v1/object/covers/'+name,{method:'POST',headers:hx,body:blob}).then(function(r){if(!r.ok)return r.text().then(function(t){throw {kind:'img',status:r.status,detail:sbErrText(t)}});o[field]=SB_URL+'/storage/v1/object/public/covers/'+name});
+  }
   if(imgBlob){
    var ct=imgBlob.type||'image/jpeg',ex=ct==='image/png'?'.png':ct==='image/webp'?'.webp':'.jpg';
    nm=Date.now()+'-'+Math.random().toString(36).slice(2,8)+ex;
@@ -2204,9 +2218,14 @@ function sbSave(o,id){
     o.img=SB_URL+'/storage/v1/object/public/covers/'+nm;
    });
   }
+  if(GFV.arabicBlob&&GFV.bilingualBlob&&GFV.originalBlob){
+   p=p.then(function(){return uploadExtra(GFV.originalBlob,'img_original')})
+    .then(function(){return uploadExtra(GFV.arabicBlob,'img_ar')})
+    .then(function(){return uploadExtra(GFV.bilingualBlob,'img_bi')});
+  }
   return p.then(function(){var hp=sbH(tok);if(!id)hp.Prefer='return=representation';return dvPersist(o,id,hp)})
    .then(function(r){if(!r.ok)return r.text().then(function(t){throw {kind:'db',status:r.status,detail:sbErrText(t)}});return id?[]:r.json().catch(function(){return []})})
-   .then(function(rows){resetForm();sbLoad();toast('تم الحفظ في قاعدة البيانات ✅');lcAfterSave(id);if(!id&&!o.archived&&rows&&rows[0]&&rows[0].id)tgNotify(rows[0].id,o)});
+   .then(function(rows){gfVReset();resetForm();sbLoad();toast('تم الحفظ في قاعدة البيانات ✅');lcAfterSave(id);if(!id&&!o.archived&&rows&&rows[0]&&rows[0].id)tgNotify(rows[0].id,o)});
 
  }).catch(function(e){
   if(e==='perm')return;
@@ -2422,6 +2441,79 @@ try{(function(){
    لا يحفظ شيئاً: يملأ حقول النموذج فقط، والحفظ يتم بزر «إضافة/حفظ التعديل» وبنفس صلاحياته. */
 var GF_FN='hyper-endpoint';/* اسم Edge Function كما هو منشور في Supabase */
 var GF={busy:false,seq:0,ids:[],autoSize:''};
+var GFV={busy:false,originalBlob:null,arabicBlob:null,bilingualBlob:null,originalData:'',originalUrl:'',arabicUrl:'',bilingualUrl:'',choice:'original'};
+function gfVBlob(data){
+ var m=String(data||'').match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
+ if(!m)return null;
+ try{var bin=atob(m[2]),u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);return new Blob([u8],{type:m[1]})}catch(e){return null}
+}
+function gfVData(blob){
+ return new Promise(function(resolve,reject){var r=new FileReader();r.onload=function(){resolve(String(r.result||''))};r.onerror=function(){reject(new Error('تعذر قراءة الغلاف'))};r.readAsDataURL(blob)})
+}
+function gfVReset(){
+ GFV.busy=false;GFV.originalBlob=null;GFV.arabicBlob=null;GFV.bilingualBlob=null;GFV.originalData='';GFV.originalUrl='';GFV.arabicUrl='';GFV.bilingualUrl='';GFV.choice='original';
+ var box=$('gfCoverVariants'),msg=$('gfCoverVariantsMsg'),btn=$('gfCoverVariantsBtn');
+ if(box){box.style.display='none';box.innerHTML=''}if(msg)msg.textContent='';if(btn){btn.disabled=false;btn.textContent='✨ إنشاء غلاف عربي وثنائي'}
+}
+function gfVCard(title,data,choice,selected){
+ var wrap=document.createElement('div');wrap.style.cssText='border:1px solid var(--bd);border-radius:10px;padding:7px;background:var(--card);display:flex;flex-direction:column;gap:6px;min-width:0';
+ var im=document.createElement('img');im.src=data;im.alt=title;im.style.cssText='width:100%;aspect-ratio:2/3;object-fit:contain;background:#111;border-radius:7px';
+ var tx=document.createElement('b');tx.textContent=title;tx.style.cssText='font-size:12px;text-align:center';
+ var b=document.createElement('button');b.type='button';b.className='btn '+(selected?'':'g');b.textContent=selected?'✓ المختار':'اختيار هذا الغلاف';
+ b.onclick=function(){gfVChoose(choice);};
+ wrap.appendChild(im);wrap.appendChild(tx);wrap.appendChild(b);return wrap;
+}
+function gfVRender(){
+ var box=$('gfCoverVariants');if(!box)return;
+ box.innerHTML='';box.style.display='grid';
+ box.appendChild(gfVCard('العربي فقط',GFV.arabicData,'arabic',GFV.choice==='arabic'));
+ box.appendChild(gfVCard('عربي + إنجليزي',GFV.bilingualData,'bilingual',GFV.choice==='bilingual'));
+ var original=gfVCard('الغلاف الأصلي',GFV.originalData,'original',GFV.choice==='original');
+ original.style.gridColumn='1 / -1';original.style.maxWidth='50%';original.style.justifySelf='center';box.appendChild(original);
+}
+function gfVChoose(which){
+ var data=which==='arabic'?GFV.arabicData:which==='bilingual'?GFV.bilingualData:GFV.originalData;
+ var blob=which==='arabic'?GFV.arabicBlob:which==='bilingual'?GFV.bilingualBlob:GFV.originalBlob;
+ if(!data||!blob)return toast('هذه النسخة غير جاهزة');
+ GFV.choice=which;img=data;imgBlob=blob;gfPrevSync();gfVRender();
+ var msg=$('gfCoverVariantsMsg');if(msg)msg.textContent='تم اختيار '+(which==='arabic'?'الغلاف العربي':which==='bilingual'?'الغلاف الثنائي':'الغلاف الأصلي')+'؛ سيُعتمد عند حفظ اللعبة.';
+}
+function gfGenerateCoverVariants(){
+ if(!isStaff())return toast(NOPERM);
+ if(GFV.busy)return;
+ var en=$('fnE').value.trim()||$('fnA').value.trim(),ar=$('fnA').value.trim();
+ if(en.length<2||ar.length<2)return toast('اكتب اسم اللعبة بالإنجليزي والعربي أولاً.');
+ var btn=$('gfCoverVariantsBtn'),msg=$('gfCoverVariantsMsg');
+ var original=img&&/^data:image\//.test(img)?img:'';
+ var sourceUrl=(GFV.originalUrl||((editing>-1&&ITEMS[editing])?(ITEMS[editing].img_original||ITEMS[editing].img):''));
+ if(!original&&sourceUrl){
+  if(msg)msg.textContent='جاري تجهيز الغلاف الأصلي...';
+  btn.disabled=true;
+  fetch(sourceUrl,{mode:'cors',cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('تعذر قراءة الغلاف الحالي');return r.blob()}).then(gfVData).then(function(d){gfVRun(d,en,ar)}).catch(function(e){btn.disabled=false;if(msg)msg.textContent=e.message||'تعذر قراءة الغلاف الحالي.'});
+  return;
+ }
+ if(!original&&GFV.originalData)original=GFV.originalData;
+ if(!original)return toast('أضف صورة الغلاف أولاً أو اجلب الغلاف من IGDB.');
+ gfVRun(original,en,ar);
+}
+function gfVRun(original,en,ar){
+ var btn=$('gfCoverVariantsBtn'),msg=$('gfCoverVariantsMsg'),ob=gfVBlob(original);
+ if(!ob){if(btn)btn.disabled=false;if(msg)msg.textContent='صيغة الغلاف غير مدعومة.';return}
+ GFV.busy=true;if(btn){btn.disabled=true;btn.textContent='⏳ جاري إنشاء النسختين...'}if(msg)msg.textContent='جاري إنشاء النسخة العربية والنسخة الثنائية. قد يستغرق الأمر بعض الوقت.';
+ guard('staff').then(sbTok).then(function(tok){
+  return fetch(SB_URL+'/functions/v1/generate-cover-variants',{method:'POST',headers:sbH(tok),body:JSON.stringify({image:original,title_en:en,title_ar:ar})});
+ }).then(function(r){return r.text().then(function(t){var j=null;try{j=JSON.parse(t)}catch(e){}if(!r.ok)throw new Error((j&&j.detail)||('HTTP '+r.status));return j})})
+ .then(function(d){
+  if(!d||d.status!=='ok'||!d.arabic||!d.bilingual)throw new Error('لم ترجع خدمة الصور النسختين المطلوبتين.');
+  GFV.originalData=original;GFV.originalBlob=ob;GFV.arabicData=d.arabic;GFV.bilingualData=d.bilingual;
+  GFV.arabicBlob=gfVBlob(d.arabic);GFV.bilingualBlob=gfVBlob(d.bilingual);
+  if(!GFV.arabicBlob||!GFV.bilingualBlob)throw new Error('تعذر تجهيز ملفات الصور.');
+  GFV.originalUrl=sourceUrl||'';GFV.choice='original';gfVChoose('original');gfVRender();
+  if(msg)msg.textContent='اكتملت النسختان. اختر الغلاف الذي تريد نشره؛ الأصلي محفوظ أيضاً.';
+ }).catch(function(e){if(msg)msg.textContent='تعذر إنشاء الأغلفة: '+String(e.message||e).slice(0,240)})
+ .then(function(){GFV.busy=false;if(btn){btn.disabled=false;btn.textContent='↻ إعادة إنشاء النسختين'}});
+}
+
 function gfSize(v){var m=String(v||'').match(/^(\d{1,4}(?:\.\d{1,2})?)\s?(MB|GB|TB)$/i);return m?m[1]+' '+m[2].toUpperCase():''}
 function gfHasImg(){return !!img||(editing>-1&&!!(ITEMS[editing]&&ITEMS[editing].img))}
 function gfCover(url,valid,done){
@@ -2435,7 +2527,7 @@ function gfCover(url,valid,done){
   try{var bin=atob(mt[2]),u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);b=new Blob([u8],{type:mt[1]})}catch(e){done('fail');return}
   if(!valid()){done('stale');return}
   if(gfHasImg()){done('kept');return}
-  img=url;imgBlob=b;gfPrevSync();done('ok',w,h)
+  img=url;imgBlob=b;GFV.originalData=url;GFV.originalBlob=b;GFV.originalUrl='';gfPrevSync();done('ok',w,h)
  };
  m.onerror=function(){done('fail')};
  m.src=url;
@@ -2898,7 +2990,7 @@ function gfFetch(){
  ['fnE','fnA'].forEach(function(id){var el=$(id);if(el)el.addEventListener('input',gfUI)});
  var fc=$('fc');if(fc)fc.addEventListener('change',function(){gfShow('');gfCands(null)});
  /* نغلّف الدالتين دون تغيير سلوكهما: تحديث ظهور الزر بعد التعديل/المسح */
- var _re=resetForm;resetForm=function(){var r=_re.apply(this,arguments);try{gfShow('');gfCands(null);gfUI();gfPrevSync();plgSet([])}catch(e){}return r};
+ var _re=resetForm;resetForm=function(){var r=_re.apply(this,arguments);try{gfShow('');gfCands(null);gfUI();gfPrevSync();gfVReset();plgSet([])}catch(e){}return r};
  var _ed=editItem;editItem=function(){var r=_ed.apply(this,arguments);try{gfShow('');gfCands(null);gfUI()}catch(e){}return r};
 })();
 /* ===== مراقبة الموقع (للمالك) + فحص الروابط (للأدمن والمشرف) ===== */
