@@ -906,6 +906,28 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
  #homeSections .home-section .card .info .nm{font-size:11px}
  #homeSections .home-section .card .info .dl{font-size:10px;padding:3px 6px}
 }
+
+/* PSPKG-like game tile details, homepage only */
+#homeSections .home-section .card{position:relative;background:#110b2e;border:1px solid rgba(124,78,240,.55);border-radius:10px;overflow:hidden}
+#homeSections .home-section .card .cover{aspect-ratio:3/4!important}
+#homeSections .home-section .card .cover .cover-art{width:100%;height:100%;object-fit:cover}
+#homeSections .home-section .card .info{margin-top:-82px!important;padding:48px 9px 12px!important;min-height:82px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;background:linear-gradient(180deg,rgba(10,6,30,0) 0%,rgba(10,6,30,.88) 38%,#100a2b 100%)!important}
+#homeSections .home-section .card .info .nm{width:100%;text-align:center;font-size:clamp(12px,1.15vw,16px)!important;font-weight:800;line-height:1.35;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#fff}
+#homeSections .home-section .card .pills{display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}
+#homeSections .home-section .card .pills .pl,#homeSections .home-section .card .pills .yr{font-size:10px!important;padding:4px 8px!important;border-radius:5px!important;background:rgba(88,60,200,.38)!important;border:1px solid rgba(167,139,250,.45)!important}
+#homeSections .home-section .card .pills img.plg{width:14px;height:14px}
+#homeSections .home-section .card .rt{top:8px!important;bottom:auto!important;inset-inline-start:8px!important;inset-inline-end:auto!important;z-index:4}
+#homeSections .home-section .card .fav{z-index:5}
+#homeSections .home-section .card .ze-home-cover-meta{position:absolute;z-index:4;top:8px;inset-inline-start:8px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;pointer-events:none}
+#homeSections .home-section .card .ze-home-tag,#homeSections .home-section .card .ze-home-downloads{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:5px;background:rgba(10,7,30,.82);border:1px solid rgba(192,132,252,.5);color:#fff;font-size:10px;font-weight:900;line-height:1.3;backdrop-filter:blur(6px)}
+#homeSections .home-section .card .ze-home-new{background:linear-gradient(110deg,#dc2626,#f97316);border-color:#fb923c}
+#homeSections .home-section .card .ze-home-downloads{color:#ddd6fe}
+@media(max-width:699px){
+ #homeSections .home-section .card .info{margin-top:-76px!important;padding:43px 6px 9px!important;min-height:76px!important;gap:6px!important}
+ #homeSections .home-section .card .info .nm{font-size:11px!important}
+ #homeSections .home-section .card .pills .pl,#homeSections .home-section .card .pills .yr{font-size:9px!important;padding:3px 6px!important}
+ #homeSections .home-section .card .ze-home-tag,#homeSections .home-section .card .ze-home-downloads{font-size:9px;padding:2px 5px}
+}
 </style>
 </head> 
 <body>
@@ -1369,7 +1391,16 @@ function render(){
     (items||[]).forEach(function(i){if(i&&!seen[i.n]&&clean.length<12){seen[i.n]=1;clean.push(i)}});
     if(!clean.length)return '';
     var action=target?'<button type="button" onclick="'+target+'">'+(label|| (lang=='ar'?'عرض الكل':'View all'))+' ←</button>':'';
-    return '<section class="home-section '+(extraClass||'')+'"><div class="home-section-head"><h3>'+title+'</h3>'+action+'</div><div class="grid">'+clean.map(gameCard).join('')+'</div></section>';
+    var cards=clean.map(function(i){
+     var card=gameCard(i),coverAt=card.indexOf('>',card.indexOf('<div class="cover'));
+     var marks='';
+     if(i.new)marks+='<span class="ze-home-tag ze-home-new">'+(lang=='ar'?'جديد':'NEW')+'</span>';
+     var dlCount=+(counts[ckey(i.n)]||0);
+     if(dlCount>0)marks+='<span class="ze-home-downloads">⬇ '+dlCount.toLocaleString(lang=='ar'?'ar':'en')+'</span>';
+     if(coverAt>0&&marks)card=card.slice(0,coverAt+1)+'<div class="ze-home-cover-meta">'+marks+'</div>'+card.slice(coverAt+1);
+     return card;
+    }).join('');
+    return '<section class="home-section '+(extraClass||'')+'"><div class="home-section-head"><h3>'+title+'</h3>'+action+'</div><div class="grid">'+cards+'</div></section>';
    }
    var byDownloads=homePool.slice().sort(function(a,b){return (counts[ckey(b.n)]||0)-(counts[ckey(a.n)]||0)});
    var rated=homePool.filter(function(i){return STATS[i.n]&&STATS[i.n].n>0}).sort(function(a,b){var x=STATS[a.n]||{avg:0},y=STATS[b.n]||{avg:0};return (y.avg-x.avg)||((y.n||0)-(x.n||0))});
