@@ -1605,10 +1605,20 @@ function gpBtn(k,o){
  if(!gpHasLinks(o))return '';
  return '<a class="btn" id="gpGo" href="'+gpUrl(k)+'" onclick="return gpGo('+k+')" style="text-align:center;text-decoration:none">⬇ '+(lang=='ar'?'تحميل الآن':'Download now')+'</a>'}
 function gpGo(k){
- var o=ITEMS[k];if(!o)return false;
- closeDet(true);
- history.pushState({gp:1},'',gpUrl(k));
- render();window.scrollTo(0,0);return false}
+ k=Number(k);var o=ITEMS[k];if(!o)return false;
+ try{closeDet(true)}catch(e){}
+ try{history.pushState({gp:1},'',gpUrl(k))}catch(e){location.href=gpUrl(k);return false}
+ try{render()}catch(e){console.error('ZE game page render:',e)}
+ var hero=document.querySelector('.zero-hero'),benefits=document.querySelector('.zero-benefits'),tabs=$('tabs'),main=$('main'),home=$('homeSections'),page=$('page');
+ if(hero)hero.style.display='none';
+ if(benefits)benefits.style.display='none';
+ if(tabs)tabs.style.display='none';
+ if(main)main.style.display='none';
+ if(home){home.hidden=true;home.style.display='none'}
+ if(page){
+  try{page.innerHTML=gpHtml();page.style.display='block'}catch(e){page.innerHTML='<h2>تعذر فتح صفحة اللعبة</h2><button class="btn" onclick="gpBack()">رجوع</button>';page.style.display='block';console.error('ZE game page content:',e)}
+ }
+ window.scrollTo(0,0);return false}
 function gpBack(){
  if(history.state&&history.state.gp){history.back();return false}
  history.replaceState(null,'','/');render();window.scrollTo(0,0);return false}
@@ -1940,7 +1950,7 @@ function zeCard(i,k,t){
  var pg=plgImgs(i)||'<svg class="pgi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.500 1.600L15.500 14h-7l-1 1.600A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4z" fill="currentColor"/></svg>';
  var hasImg=typeof i.img==='string'&&i.img.trim()!=='';
  var coverImg=hasImg?'<img class="cover-art" src="'+esc(i.img)+'" alt="'+nm+'" loading="'+(k<4?'eager':'lazy')+'" decoding="async"'+(k<2?' fetchpriority="high"':'')+' onerror="this.hidden=true;var p=this.parentNode;if(p){p.classList.add(\'cover-failed\');var fb=p.querySelector(\'.cover-fallback\');if(fb)fb.style.display=\'flex\'}" onload="var p=this.parentNode;if(p)p.classList.remove(\'cover-failed\')">':'';
- return '<div class="card"><div class="cover'+(hasImg?'':' cover-no-image')+'" onclick="gpGo('+k+')" style="cursor:pointer;background:linear-gradient(135deg,'+c[0]+','+c[1]+')">'+coverImg+cnt(i)+rtb(i)+'<button class="fav'+(favs[i.n]?' on':'')+'" onclick="event.stopPropagation();fav(\''+encodeURIComponent(i.n).replace(/'/g,'%27')+'\')">'+(favs[i.n]?'♥':'♡')+'</button><strong class="cover-fallback"'+(hasImg?' style="display:none"':'')+'>'+nm+'</strong></div><div class="info"><a class="nm" href="'+gpUrl(k)+'" onclick="gpGo('+k+');return false">'+nm+'</a><div class="pills">'+yr+'<span class="pl">'+pg+esc(t)+'</span></div></div></div>'}
+ return '<div class="card"><div class="cover'+(hasImg?'':' cover-no-image')+'" onclick="gpGo('+k+')" style="cursor:pointer;background:linear-gradient(135deg,'+c[0]+','+c[1]+')">'+coverImg+cnt(i)+rtb(i)+'<button class="fav'+(favs[i.n]?' on':'')+'" onclick="event.stopPropagation();fav(\''+encodeURIComponent(i.n).replace(/'/g,'%27')+'\')">'+(favs[i.n]?'♥':'♡')+'</button><strong class="cover-fallback"'+(hasImg?' style="display:none"':'')+'>'+nm+'</strong></div><div class="info"><a class="nm" href="'+gpUrl(k)+'" onclick="return gpGo('+k+')">'+nm+'</a><div class="pills">'+yr+'<span class="pl">'+pg+esc(t)+'</span></div></div></div>'}
 function znScroll(id){var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
 function znReset(){if(location.hash&&location.hash!='#')location.hash='';q='';var s=$('q');if(s)s.value='';sub='all';genreFilter='all'}
 function znHome(){znReset();srt=SRT[0].id;setTab('all');window.scrollTo({top:0,behavior:'smooth'})}
