@@ -1899,11 +1899,11 @@ function veB(t,fn,cls){return '<button class="btn '+(cls||'g')+'" type="button" 
 function veDraw(){
  var bx=$('vsBox');if(!bx)return;
  var h='<div style="font-weight:800;margin-top:6px">📦 النسخ (أي عدد) — لكل نسخة رقمها ومنطقتها وحجمها وروابطها</div>'
-  +'<div style="font-size:12px;color:var(--mu)">عند وجود نسخ هنا تُعرض هي في صفحة اللعبة بدل الحقول البسيطة أعلاه.</div>';
+  +'<div style="font-size:12px;color:var(--mu)">كل نسخة مستقلة تماماً: رقمها ومنطقتها وإصدارها وحجمها وروابطها الخاصة. في صفحة الزائر تظهر كل نسخة داخل خانة قابلة للفتح والإغلاق، ولا تختلط روابط النسخ ببعضها.</div>';
  VE.versions.forEach(function(v,i){
-  h+='<div class="ve-c" style="border:1px solid var(--bd);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px"><div class="r2" style="align-items:center"><b>نسخة '+(i+1)+'</b><span style="display:flex;gap:4px">'+veB('↑','veMv('+i+',-1)')+veB('↓','veMv('+i+',1)')+'<button class="btn g" type="button" style="padding:4px 10px;min-width:0" onclick="arm(this,function(){veDel('+i+')})">حذف</button></span></div>'
+  h+='<div class="ve-c" style="border:1px solid var(--bd);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px"><div class="r2" style="align-items:center"><b>📦 نسخة '+(i+1)+' · '+((v.links||[]).length)+' رابط</b><span style="display:flex;gap:4px">'+veB('↑','veMv('+i+',-1)')+veB('↓','veMv('+i+',1)')+'<button class="btn g" type="button" style="padding:4px 10px;min-width:0" onclick="arm(this,function(){veDel('+i+')})">حذف</button></span></div>'
   +veI(0,'','اسم النسخة (مثال: النسخة الأمريكية)',v.label,'veF('+i+',\'label\',this.value)')
-  +'<div class="r2">'+veI(0,'','رقم النسخة CUSA',v.cn,'veF('+i+',\'cn\',this.value)',1)+veI(0,'','المنطقة',v.rg,'veF('+i+',\'rg\',this.value)')+'</div>'
+  +'<div class="r2">'+veI(0,'','رقم النسخة CUSA / PPSA / Title ID',v.cn,'veF('+i+',\'cn\',this.value)',1)+veI(0,'','المنطقة',v.rg,'veF('+i+',\'rg\',this.value)')+'</div>'
   +'<div class="r2">'+veI(0,'','إصدار اللعبة v1.05',v.gv,'veF('+i+',\'gv\',this.value)',1)+veI(0,'','الحجم',v.s,'veF('+i+',\'s\',this.value)')+'</div>'
   +'<div class="r2">'+veI(0,'','الصيغة PKG / FPKG',v.fm,'veF('+i+',\'fm\',this.value)',1)+veI(0,'','اللغة',v.lang,'veF('+i+',\'lang\',this.value)')+'</div>'
   +veI(0,'','متطلبات التشغيل',v.rq,'veF('+i+',\'rq\',this.value)');
