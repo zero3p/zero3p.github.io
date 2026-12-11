@@ -929,6 +929,23 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
  #homeSections .home-section .card .ze-home-tag,#homeSections .home-section .card .ze-home-downloads{font-size:9px;padding:2px 5px}
 }
 </style>
+<style>
+/* ZE ZERO — expandable version cards, independent per-version links */
+.gp-v{display:block;border:1px solid var(--bd);border-radius:14px;overflow:hidden;margin:10px 0;background:var(--card)}
+.gp-v>.gp-vh{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 15px;cursor:pointer;font-weight:900;user-select:none}
+.gp-v>.gp-vh::-webkit-details-marker{display:none}
+.gp-vsum{display:flex;align-items:center;gap:10px;min-width:0}
+.gp-vsum small{font-size:11px;font-weight:500;color:var(--mu);text-align:end;line-height:1.5}
+.gp-varrow{display:grid;place-items:center;width:28px;height:28px;flex:0 0 28px;border:1px solid var(--bd);border-radius:9px;font-size:18px;transition:transform .18s ease}
+.gp-v[open]>.gp-vh{border-bottom:1px solid var(--bd);background:rgba(124,58,237,.08)}
+.gp-v[open] .gp-varrow{transform:rotate(180deg)}
+.gp-vbody{padding:12px;display:flex;flex-direction:column;gap:8px}
+.gp-vcount{font-size:12px;color:var(--mu);margin-top:4px}
+@media(max-width:520px){.gp-v>.gp-vh{padding:12px;font-size:13px}.gp-vsum small{max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gp-vbody{padding:10px}}
+#vsBox .ve-c{background:var(--card);box-shadow:0 2px 12px #0000000a}
+#vsBox .ve-c>.r2:first-child{padding-bottom:5px;border-bottom:1px solid var(--bd)}
+#vsBox .ve-l{padding:7px;border:1px dashed var(--bd);border-radius:9px;background:var(--bg)}
+</style>
 </head> 
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d946ef"/><stop offset=".35" stop-color="#ec4899"/><stop offset=".7" stop-color="#f97316"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><symbol id="zi-home" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.500 2.500 11H5v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9h2.500z"/></symbol><symbol id="zi-grid" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></g></symbol><symbol id="zi-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21.500 10.500 20.100C5.400 15.500 2 12.400 2 8.600 2 5.500 4.400 3 7.500 3c1.700 0 3.400.8 4.500 2.100C13.100 3.800 14.800 3 16.500 3 19.600 3 22 5.500 22 8.600c0 3.800-3.400 6.900-8.500 11.500z"/></symbol><symbol id="zi-flame" viewBox="0 0 24 24"><path fill="currentColor" d="M19.48 12.35c-1.57-4.08-7.16-4.3-5.81-10.23.1-.44-.37-.78-.75-.55C9.29 3.71 6.68 8 8.87 13.62c.18.46-.36.89-.75.59-1.81-1.37-2-3.34-1.84-4.75.06-.52-.62-.77-.91-.34C4.69 10.16 4 11.84 4 14.37c.38 5.6 5.11 7.32 6.81 7.54 2.43.31 5.06-.14 6.95-1.87 2.08-1.93 2.84-5.01 1.72-7.69zm-9.28 5.03c1.44-.35 2.18-1.39 2.38-2.31.33-1.43-.96-2.83-.09-5.09.33 1.87 3.27 3.04 3.27 5.08.08 2.53-2.66 4.7-5.56 2.32z"/></symbol><symbol id="zi-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M3 4.500h18A1.500 1.500 0 0 1 22.500 6v.4L12 13 1.500 6.400V6A1.500 1.500 0 0 1 3 4.500zM22.500 9v9A1.500 1.500 0 0 1 21 19.500H3A1.500 1.500 0 0 1 1.500 18V9L12 15.500z"/></symbol><symbol id="zi-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M16 16l5 5"/></g></symbol></defs></svg>
@@ -1647,10 +1664,13 @@ function gpHtml(){
  h+='<div class="zcin" data-n="'+esc(o.n)+'"></div>';if(o.d)h+='<p style="color:var(--mu);font-size:14px;white-space:pre-wrap;margin:10px 0 0">'+esc(o.d)+'</p>';
  h+=gpSecs(o);h+='<h3>'+(L?'النسخ وروابط اللعبة':'Versions & game links')+'</h3>';
  vs.forEach(function(v,i){
-  h+='<div class="gp-v"><div class="gp-vh">'+(L?'النسخة ':'Version ')+(i+1)+(v.label?' — '+esc(v.label):'')+'</div>'
-   +gpRow(L?'رقم النسخة':'Version ID',v.cn)+gpRow(L?'المنطقة':'Region',v.rg)+gpRow(L?'إصدار اللعبة':'Game version',v.gv)+gpRow(D.sz,v.s)+gpRow(L?'صيغة اللعبة':'Format',v.fm)+gpRow(L?'اللغة':'Language',v.lang)+gpRow(L?'متطلبات التشغيل':'Requirements',v.rq)
-   +(v.links.length?'<div class="gp-l">'+v.links.map(function(l){return lnk(k,l.f,l.u,esc(l.t||D.g))}).join('')+'</div>':'<div style="color:var(--mu);font-size:13px">'+(L?'لا توجد روابط لهذه النسخة بعد':'No links for this version yet')+'</div>')+'</div>'});
- var ex=lnk(k,'up',o.up,D.u,1)+lnk(k,'tr',o.tr,D.tr,1)+lnk(k,'ad',o.ad,D.a,1)+lnk(k,'ad2',o.ad2,D.a2,1)+lnk(k,'sv',o.sv,D.sv,1)+lnk(k,'lc',o.lc,D.lc,1)+lnk(k,'rv',o.rv,D.r,1);
+  var vname=(L?'النسخة ':'Version ')+(i+1)+(v.label?' — '+esc(v.label):'');
+  var vmeta=[v.cn,v.rg,v.gv,v.fm,v.s].filter(Boolean).join(' · ');
+  h+='<details class="gp-v"><summary class="gp-vh"><span>'+vname+'</span><span class="gp-vsum"><small>'+esc(vmeta|| (L?'تفاصيل النسخة':'Version details'))+'</small><b class="gp-varrow" aria-hidden="true">⌄</b></span></summary>'
+   +'<div class="gp-vbody">'+gpRow(L?'رقم النسخة':'Version ID',v.cn)+gpRow(L?'المنطقة':'Region',v.rg)+gpRow(L?'إصدار اللعبة':'Game version',v.gv)+gpRow(D.sz,v.s)+gpRow(L?'صيغة اللعبة':'Format',v.fm)+gpRow(L?'اللغة':'Language',v.lang)+gpRow(L?'متطلبات التشغيل':'Requirements',v.rq)
+   +'<div class="gp-vcount">'+(L?'روابط هذه النسخة: ':'Links for this version: ')+'<b>'+v.links.length+'</b></div>'
+   +(v.links.length?'<div class="gp-l">'+v.links.map(function(l){return lnk(k,l.f,l.u,esc(l.t||D.g))}).join('')+'</div>':'<div style="color:var(--mu);font-size:13px">'+(L?'لا توجد روابط لهذه النسخة بعد':'No links for this version yet')+'</div>')+'</div></details>'});
+var ex=lnk(k,'up',o.up,D.u,1)+lnk(k,'tr',o.tr,D.tr,1)+lnk(k,'ad',o.ad,D.a,1)+lnk(k,'ad2',o.ad2,D.a2,1)+lnk(k,'sv',o.sv,D.sv,1)+lnk(k,'lc',o.lc,D.lc,1)+lnk(k,'rv',o.rv,D.r,1);
  if(ex)h+='<h3>'+(L?'روابط إضافية':'More links')+'</h3><div class="gp-l">'+ex+'</div>';
  if(o.nt)h+='<div style="font-size:13px;color:var(--mu);white-space:pre-wrap;margin-top:8px">'+D.nt+': '+esc(o.nt)+'</div>';
  if(o.pw)h+='<div style="font-size:13px;color:var(--mu);margin-top:8px">'+D.p+'</div><div class="r2"><input readonly dir="ltr" value="'+esc(o.pw)+'"><button class="btn g" onclick="copyPw('+k+')">'+D.cp+'</button></div>';
