@@ -21,6 +21,9 @@
 <meta property="og:url" content="https://zero3p.github.io/">
 <meta property="og:image" content="https://zero3p.github.io/logo.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://nnzfzmpvmnromnaumujg.supabase.co" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a0612;--bar:#110a1c;--card:#170f26;--bd:#2a1d40;--tx:#f3ecfb;--mu:#9a8fb0;--ac:#d946ef;--grad:linear-gradient(135deg,#ec4899,#a855f7 55%,#f97316);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1987,7 +1990,7 @@ function zeCard(i,k,t){
  var pg=plgImgs(i)||'<svg class="pgi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.500 1.600L15.500 14h-7l-1 1.600A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4z" fill="currentColor"/></svg>';
  var dl=+(counts[ckey(i.n)]||0),dlPill=dl>0?'<span class="dl-count">⬇ '+dl.toLocaleString(lang=='ar'?'ar':'en')+'</span>':'';
  var hasImg=typeof i.img==='string'&&i.img.trim()!=='';
- var coverImg=hasImg?'<img class="cover-art" src="'+esc(i.img)+'" alt="'+nm+'" loading="'+(k<2?'eager':'lazy')+'" decoding="async"'+(k<2?' fetchpriority="high"':'')+' onerror="this.hidden=true;var p=this.parentNode;if(p){p.classList.add(\'cover-failed\');var fb=p.querySelector(\'.cover-fallback\');if(fb)fb.style.display=\'flex\'}" onload="var p=this.parentNode;if(p)p.classList.remove(\'cover-failed\')">':'';
+ var coverImg=hasImg?'<img class="cover-art" src="'+esc(i.img)+'" alt="'+nm+'" loading="'+(k<2?'eager':'lazy')+'" decoding="async"'+(k===0?' fetchpriority="high"':'')+' onerror="this.hidden=true;var p=this.parentNode;if(p){p.classList.add(\'cover-failed\');var fb=p.querySelector(\'.cover-fallback\');if(fb)fb.style.display=\'flex\'}" onload="var p=this.parentNode;if(p)p.classList.remove(\'cover-failed\')">':'';
  return '<div class="card"><div class="cover'+(hasImg?'':' cover-no-image')+'" onclick="gpGo('+k+')" style="cursor:pointer;background:linear-gradient(135deg,'+c[0]+','+c[1]+')">'+coverImg+cnt(i)+rtb(i)+'<button class="fav'+(favs[i.n]?' on':'')+'" onclick="event.stopPropagation();fav(\''+encodeURIComponent(i.n).replace(/'/g,'%27')+'\')">'+(favs[i.n]?'♥':'♡')+'</button><strong class="cover-fallback"'+(hasImg?' style="display:none"':'')+'>'+nm+'</strong></div><div class="info"><a class="nm" href="'+gpUrl(k)+'" onclick="return gpGo('+k+')">'+nm+'</a><div class="pills">'+yr+'<span class="pl">'+pg+esc(t)+'</span>'+dlPill+'</div></div></div>'}
 function znScroll(id){var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
 function znReset(){if(location.hash&&location.hash!='#')location.hash='';q='';var s=$('q');if(s)s.value='';sub='all';genreFilter='all'}
