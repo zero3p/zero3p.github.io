@@ -1550,8 +1550,8 @@ function dvFill(){
  $('dvSkip').checked=!!DV.skip_premium;$('dvProt').checked=!!DV.protect}
 function dvLoad(){
  if(!SB_URL)return Promise.resolve(false);
- return fetch(SB_URL+'/rest/v1/site_settings?select=value&key=eq.dl_verify',{headers:sbH()}).then(function(r){if(!r.ok)throw new Error('settings_http_'+r.status);return r.json()}).then(function(rows){
-  var v=rows&&rows[0]&&rows[0].value;
+ return fetch(SB_URL+'/functions/v1/get-links',{method:'POST',headers:sbH(),body:JSON.stringify({action:'config'})}).then(function(r){if(!r.ok)throw new Error('config_http_'+r.status);return r.json()}).then(function(j){
+  var v=j&&j.config;
   if(!v||['off','countdown','turnstile'].indexOf(v.mode)<0)return false;
   DV.mode=v.mode;
   if(v.seconds!=null)DV.seconds=v.seconds;
