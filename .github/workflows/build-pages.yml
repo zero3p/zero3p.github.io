@@ -1,5 +1,9 @@
 name: Build Game Pages
 
+concurrency:
+  group: ze-zero-game-pages
+  cancel-in-progress: false
+
 on:
   workflow_dispatch:
   push:
@@ -35,4 +39,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add game sitemap-games.xml
           git diff --cached --quiet || git commit -m "Build game pages"
+          git pull --rebase origin main
           git push
