@@ -875,11 +875,14 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
 #homeSections .home-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:0 2px 11px;border-bottom:1px solid var(--bd)}
 #homeSections .home-section-head h3{margin:0;font-size:clamp(17px,2vw,23px);font-weight:900;color:var(--tx)}
 #homeSections .home-section-head button{flex:none;background:transparent;border:1px solid var(--bd);border-radius:12px;padding:7px 13px;color:var(--tx);font:inherit;font-size:12px;font-weight:800}
-#homeSections .home-section .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-/* Homepage game covers: keep the same portrait size and crop as the existing game cards. */
-#homeSections .home-section .card .cover{aspect-ratio:3/4!important;background-position:center!important;background-size:cover!important}
-#homeSections .home-section .card .cover .cover-art{width:100%;height:100%;object-fit:cover;object-position:center}
-#homeSections .home-empty{text-align:center;padding:35px 12px;color:var(--mu)}
+#homeSections .home-section .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+ /* Homepage only: match the existing game-card count and portrait cover sizing at every screen width. */
+ #homeSections .home-section .card .cover{aspect-ratio:3/4!important;background-position:center!important;background-size:cover!important}
+ #homeSections .home-section .card .cover .cover-art{width:100%;height:100%;object-fit:cover;object-position:center}
+ #homeSections .home-empty{text-align:center;padding:35px 12px;color:var(--mu)}
+ @media(min-width:640px){#homeSections .home-section .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+ @media(min-width:900px){#homeSections .home-section .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+ @media(min-width:1180px){#homeSections .home-section .grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:699px){
  #homeSections{padding:8px 10px 18px}
  #homeSections .home-section{margin:14px 0 22px}
