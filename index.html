@@ -1626,7 +1626,7 @@ function dvOpen(k,f,cb){
  var allLinks=null;
  function take(j,tk){
   if(run!==DVRUN)return;
-  if(j&&j.links){allLinks=j.links;got=j.links[f]||'';dvCdMsg('');if(!got){dvCdMsg(L?'الرابط غير متاح':'Link unavailable',1);return}n=dvSecs();if(n>0){$('cdn').style.display='';$('cdn').textContent=n;clearInterval(cdTimer);cdTimer=setInterval(function(){if(run!==DVRUN){clearInterval(cdTimer);return}n--;$('cdn').textContent=n;if(n<=0){clearInterval(cdTimer);st.t=true;fin()}},1000)}else{st.t=true;fin()}return}
+  if(j&&j.links){allLinks=j.links;got=j.links[f]||'';dvCdMsg('');if(!got){dvCdMsg(L?'الرابط غير متاح':'Link unavailable',1);return}n=need?dvSecs():0;if(n>0){$('cdn').style.display='';$('cdn').textContent=n;clearInterval(cdTimer);cdTimer=setInterval(function(){if(run!==DVRUN){clearInterval(cdTimer);return}n--;$('cdn').textContent=n;if(n<=0){clearInterval(cdTimer);st.t=true;fin()}},1000)}else{st.t=true;fin()}return}
   if(j&&j.ticket){var w=Math.max(1,j.wait|0),tt=j.ticket;n=w;$('cdn').style.display='';$('cdn').textContent=n;dvCdMsg('');clearInterval(cdTimer);
    cdTimer=setInterval(function(){n--;$('cdn').textContent=n;if(n<=0){clearInterval(cdTimer);redeem(tt)}},1000);return}
   dvCdMsg(errMsg('fail'),1)}
