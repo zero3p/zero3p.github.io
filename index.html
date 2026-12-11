@@ -869,29 +869,43 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
 </style>
 
 <style id="ze-home-sections">
-#homeSections{max-width:1500px;margin:0 auto;padding:12px clamp(12px,2.5vw,34px) 24px}
+/* PSPKG-inspired homepage layout — scoped to homepage sections only */
+#homeSections{width:100%;max-width:1320px;margin:0 auto;padding:10px clamp(12px,2.2vw,30px) 36px}
 #homeSections[hidden]{display:none!important}
-#homeSections .home-section{margin:20px 0 30px}
-#homeSections .home-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:0 2px 11px;border-bottom:1px solid var(--bd)}
-#homeSections .home-section-head h3{margin:0;font-size:clamp(17px,2vw,23px);font-weight:900;color:var(--tx)}
-#homeSections .home-section-head button{flex:none;background:transparent;border:1px solid var(--bd);border-radius:12px;padding:7px 13px;color:var(--tx);font:inherit;font-size:12px;font-weight:800}
-#homeSections .home-section .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
- /* Homepage only: match the existing game-card count and portrait cover sizing at every screen width. */
- #homeSections .home-section .card .cover{aspect-ratio:3/4!important;background-position:center!important;background-size:cover!important}
- #homeSections .home-section .card .cover .cover-art{width:100%;height:100%;object-fit:cover;object-position:center}
- #homeSections .home-empty{text-align:center;padding:35px 12px;color:var(--mu)}
- @media(min-width:640px){#homeSections .home-section .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
- @media(min-width:900px){#homeSections .home-section .grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
- @media(min-width:1180px){#homeSections .home-section .grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+#homeSections .home-section{margin:24px 0 34px}
+#homeSections .home-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:0 2px 10px;border-bottom:1px solid var(--bd);position:relative}
+#homeSections .home-section-head:after{content:"";position:absolute;bottom:-1px;right:0;width:74px;height:2px;background:var(--grad);border-radius:4px}
+#homeSections .home-section-head h3{margin:0;font-size:clamp(17px,1.7vw,22px);font-weight:900;color:var(--tx);line-height:1.5}
+#homeSections .home-section-head button{flex:none;background:var(--card);border:1px solid var(--bd);border-radius:7px;padding:6px 13px;color:var(--tx);font:inherit;font-size:12px;font-weight:800;transition:.2s}
+#homeSections .home-section-head button:hover{border-color:var(--ac);color:var(--ac);transform:translateY(-1px)}
+#homeSections .home-section .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#homeSections .home-section .card{min-width:0;border-radius:9px;transition:transform .2s,border-color .2s,box-shadow .2s}
+#homeSections .home-section .card:hover{transform:translateY(-3px);border-color:var(--ac);box-shadow:0 8px 24px #0003}
+#homeSections .home-section .card .cover{aspect-ratio:3/4!important;position:relative;overflow:hidden;padding:0;background-position:center!important;background-size:cover!important}
+#homeSections .home-section .card .cover .cover-art{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+#homeSections .home-section .card .info{padding:8px 9px;min-height:48px;gap:6px}
+#homeSections .home-section .card .info .nm{font-size:12px;line-height:1.45}
+#homeSections .home-section .card .info .dl{font-size:11px;padding:4px 8px}
+#homeSections .home-empty{text-align:center;padding:35px 12px;color:var(--mu)}
+#homeSections .home-most-viewed .card{position:relative}
+#homeSections .home-most-viewed .card:before{content:counter(home-rank);counter-increment:home-rank;position:absolute;z-index:3;top:7px;inset-inline-start:7px;min-width:25px;height:25px;padding:0 5px;display:grid;place-items:center;border-radius:6px;background:var(--grad);color:#fff;font-size:12px;font-weight:900;box-shadow:0 2px 8px #0005}
+#homeSections .home-most-viewed .grid{counter-reset:home-rank}
+@media(min-width:600px){#homeSections .home-section .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media(min-width:820px){#homeSections .home-section .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+@media(min-width:1100px){#homeSections .home-section .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}}
+@media(min-width:1380px){#homeSections .home-section .grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}}
 @media(max-width:699px){
- #homeSections{padding:8px 10px 18px}
- #homeSections .home-section{margin:14px 0 22px}
- #homeSections .home-section-head{margin-bottom:10px}
+ #homeSections{padding:6px 10px 24px}
+ #homeSections .home-section{margin:17px 0 25px}
+ #homeSections .home-section-head{margin-bottom:11px;padding-bottom:8px}
  #homeSections .home-section-head h3{font-size:16px}
- #homeSections .home-section-head button{font-size:11px;padding:6px 9px}
- #homeSections .home-section .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ #homeSections .home-section-head button{font-size:11px;padding:5px 9px}
+ #homeSections .home-section .grid{gap:9px}
+ #homeSections .home-section .card{border-radius:8px}
+ #homeSections .home-section .card .info{padding:7px;min-height:43px}
+ #homeSections .home-section .card .info .nm{font-size:11px}
+ #homeSections .home-section .card .info .dl{font-size:10px;padding:3px 6px}
 }
-@media(min-width:700px) and (max-width:1050px){#homeSections .home-section .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head> 
 <body>
@@ -1350,27 +1364,35 @@ function render(){
   if(homeMode){
    hs.hidden=false;if(mainHome)mainHome.style.display='none';
    var homePool=ITEMS.filter(function(i){return i&&!i.archived&&i.c!=='theme'});
-   function homeSection(title,items,target,label){
+   function homeSection(title,items,target,label,extraClass){
     var clean=[],seen={};
-    (items||[]).forEach(function(i){if(i&&!seen[i.n]&&clean.length<8){seen[i.n]=1;clean.push(i)}});
+    (items||[]).forEach(function(i){if(i&&!seen[i.n]&&clean.length<12){seen[i.n]=1;clean.push(i)}});
     if(!clean.length)return '';
     var action=target?'<button type="button" onclick="'+target+'">'+(label|| (lang=='ar'?'عرض الكل':'View all'))+' ←</button>':'';
-    return '<section class="home-section"><div class="home-section-head"><h3>'+title+'</h3>'+action+'</div><div class="grid">'+clean.map(gameCard).join('')+'</div></section>';
+    return '<section class="home-section '+(extraClass||'')+'"><div class="home-section-head"><h3>'+title+'</h3>'+action+'</div><div class="grid">'+clean.map(gameCard).join('')+'</div></section>';
    }
-   var newest=homePool.filter(function(i){return !!i.new});
-   if(newest.length<8){homePool.slice().reverse().forEach(function(i){if(newest.indexOf(i)<0&&newest.length<8)newest.push(i)})}
-   var popular=homePool.slice().sort(function(a,b){return (counts[ckey(b.n)]||0)-(counts[ckey(a.n)]||0)});
+   var byDownloads=homePool.slice().sort(function(a,b){return (counts[ckey(b.n)]||0)-(counts[ckey(a.n)]||0)});
    var rated=homePool.filter(function(i){return STATS[i.n]&&STATS[i.n].n>0}).sort(function(a,b){var x=STATS[a.n]||{avg:0},y=STATS[b.n]||{avg:0};return (y.avg-x.avg)||((y.n||0)-(x.n||0))});
    var html='';
-   html+=homeSection(lang=='ar'?'🆕 أحدث الألعاب':'🆕 Latest games',newest,"setTab('new')");
-   html+=homeSection(lang=='ar'?'🔥 الأكثر تحميلاً':'🔥 Most downloaded',popular,"homeBrowse('dl')");
-   html+=homeSection(lang=='ar'?'⭐ الأعلى تقييماً':'⭐ Top rated',rated,"homeBrowse('top')");
+   html+=homeSection(lang=='ar'?'🔥 الأكثر تحميلاً':'🔥 Most downloaded',byDownloads,"homeBrowse('dl')",null,'home-most-viewed');
    var arabicGames=homePool.filter(function(i){return i.l==='ar'});
-   html+=homeSection(lang=='ar'?'🌐 الألعاب العربية':'🌐 Arabic games',arabicGames,"homeBrowse('def','ar')");
-   ['ps5','ps4','ps3','ps2','psp','pc','xbox','x360'].forEach(function(id){
+   ['ps5','ps4','ps3'].forEach(function(id){
+    var cat=TABS.filter(function(x){return x.id===id})[0]||CAT_ROWS.filter(function(x){return x.slug===id})[0];
+    var catName=cat?(cat[lang]||cat.ar||cat.en):id.toUpperCase();
+    var games=homePool.filter(function(i){return i.c===id});
+    var arGames=games.filter(function(i){return i.l==='ar'});
+    html+=homeSection((lang=='ar'?'ألعاب ':'')+catName+(lang=='ar'?' جديدة':' New'),games,"setTab('"+id+"')");
+    html+=homeSection((lang=='ar'?catName+' عربي':'Arabic '+catName),arGames,"homeBrowse('def','ar')");
+   });
+   var ps2Arabic=homePool.filter(function(i){return i.c==='ps2'&&i.l==='ar'});
+   html+=homeSection(lang=='ar'?'PS2 عربي':'Arabic PS2',ps2Arabic,"setTab('ps2')");
+   html+=homeSection(lang=='ar'?'الألعاب المعربة جديدة':'New Arabic games',arabicGames.slice().sort(function(a,b){return ITEMS.indexOf(b)-ITEMS.indexOf(a)}),"homeBrowse('def','ar')");
+   html+=homeSection(lang=='ar'?'الألعاب المعربة الأكثر تحميلاً':'Popular Arabic games',arabicGames.slice().sort(function(a,b){return (counts[ckey(b.n)]||0)-(counts[ckey(a.n)]||0)}),"homeBrowse('dl','ar')");
+   html+=homeSection(lang=='ar'?'⭐ الأعلى تقييماً':'⭐ Top rated',rated,"homeBrowse('top')");
+   ['psp','pc','xbox','x360','emu','app','theme'].forEach(function(id){
     var cat=TABS.filter(function(x){return x.id===id})[0]||CAT_ROWS.filter(function(x){return x.slug===id})[0];
     var games=homePool.filter(function(i){return i.c===id});
-    if(games.length)html+=homeSection((cat?(cat[lang]||cat.ar||cat.en):id),games,"setTab('"+id+"')");
+    if(games.length)html+=homeSection(cat?(cat[lang]||cat.ar||cat.en):id.toUpperCase(),games,"setTab('"+id+"')");
    });
    hs.innerHTML=html||'<div class="home-empty">'+(lang=='ar'?'لا توجد ألعاب لعرضها حالياً.':'No games to show yet.')+'</div>';
   }else{
