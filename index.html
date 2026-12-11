@@ -867,6 +867,26 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
 @media (prefers-reduced-motion:reduce){.as.on{animation:none}.atile,.ati,.ata,.aback{transition:none}}
 
 </style>
+
+<style id="ze-home-sections">
+#homeSections{max-width:1500px;margin:0 auto;padding:12px clamp(12px,2.5vw,34px) 24px}
+#homeSections[hidden]{display:none!important}
+#homeSections .home-section{margin:20px 0 30px}
+#homeSections .home-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:0 2px 11px;border-bottom:1px solid var(--bd)}
+#homeSections .home-section-head h3{margin:0;font-size:clamp(17px,2vw,23px);font-weight:900;color:var(--tx)}
+#homeSections .home-section-head button{flex:none;background:transparent;border:1px solid var(--bd);border-radius:12px;padding:7px 13px;color:var(--tx);font:inherit;font-size:12px;font-weight:800}
+#homeSections .home-section .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#homeSections .home-empty{text-align:center;padding:35px 12px;color:var(--mu)}
+@media(max-width:699px){
+ #homeSections{padding:8px 10px 18px}
+ #homeSections .home-section{margin:14px 0 22px}
+ #homeSections .home-section-head{margin-bottom:10px}
+ #homeSections .home-section-head h3{font-size:16px}
+ #homeSections .home-section-head button{font-size:11px;padding:6px 9px}
+ #homeSections .home-section .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+}
+@media(min-width:700px) and (max-width:1050px){#homeSections .home-section .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
 </head> 
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d946ef"/><stop offset=".35" stop-color="#ec4899"/><stop offset=".7" stop-color="#f97316"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><symbol id="zi-home" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.500 2.500 11H5v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9h2.500z"/></symbol><symbol id="zi-grid" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></g></symbol><symbol id="zi-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21.500 10.500 20.100C5.400 15.500 2 12.400 2 8.600 2 5.500 4.400 3 7.500 3c1.700 0 3.400.8 4.500 2.100C13.100 3.800 14.800 3 16.500 3 19.600 3 22 5.500 22 8.600c0 3.800-3.400 6.900-8.500 11.500z"/></symbol><symbol id="zi-flame" viewBox="0 0 24 24"><path fill="currentColor" d="M19.48 12.35c-1.57-4.08-7.16-4.3-5.81-10.23.1-.44-.37-.78-.75-.55C9.29 3.71 6.68 8 8.87 13.62c.18.46-.36.89-.75.59-1.81-1.37-2-3.34-1.84-4.75.06-.52-.62-.77-.91-.34C4.69 10.16 4 11.84 4 14.37c.38 5.6 5.11 7.32 6.81 7.54 2.43.31 5.06-.14 6.95-1.87 2.08-1.93 2.84-5.01 1.72-7.69zm-9.28 5.03c1.44-.35 2.18-1.39 2.38-2.31.33-1.43-.96-2.83-.09-5.09.33 1.87 3.27 3.04 3.27 5.08.08 2.53-2.66 4.7-5.56 2.32z"/></symbol><symbol id="zi-mail" viewBox="0 0 24 24"><path fill="currentColor" d="M3 4.500h18A1.500 1.500 0 0 1 22.500 6v.4L12 13 1.500 6.400V6A1.500 1.500 0 0 1 3 4.500zM22.500 9v9A1.500 1.500 0 0 1 21 19.500H3A1.500 1.500 0 0 1 1.500 18V9L12 15.500z"/></symbol><symbol id="zi-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M16 16l5 5"/></g></symbol></defs></svg>
@@ -881,6 +901,7 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
  <span class="hero-orbit orbit-a">＋</span><span class="hero-orbit orbit-b">◯</span>
 </section>
 <div class="tabs" id="tabs"></div>
+<div id="homeSections" class="home-sections" hidden></div>
 <div class="adslot" id="ad-top"><!-- كود الإعلان هنا / ad code here --></div>
 <div class="w" id="main">
 <div class="head">
@@ -1316,7 +1337,42 @@ function render(){
   var c=COL[i.c]||['#17314b','#0b1728'],cat=TABS.filter(function(x){return x.id==i.c})[0]||CAT_ROWS.filter(function(x){return x.slug==i.c})[0]||{ar:i.c,en:i.c},t=cat[lang]||cat.ar||cat.en,k=ITEMS.indexOf(i);
   return zeCard(i,k,t);
  }
- var homeMode=tab=='all'&&!q&&genreFilter=='all'&&sub=='all';
+
+ var homeMode=tab=='all'&&!q&&genreFilter=='all'&&sub=='all'&&srt=='def';
+ var hs=$('homeSections'),mainHome=$('main');
+ if(hs){
+  if(homeMode){
+   hs.hidden=false;if(mainHome)mainHome.style.display='none';
+   var homePool=ITEMS.filter(function(i){return i&&!i.archived&&i.c!=='theme'});
+   function homeSection(title,items,target,label){
+    var clean=[],seen={};
+    (items||[]).forEach(function(i){if(i&&!seen[i.n]&&clean.length<8){seen[i.n]=1;clean.push(i)}});
+    if(!clean.length)return '';
+    var action=target?'<button type="button" onclick="'+target+'">'+(label|| (lang=='ar'?'عرض الكل':'View all'))+' ←</button>':'';
+    return '<section class="home-section"><div class="home-section-head"><h3>'+title+'</h3>'+action+'</div><div class="grid">'+clean.map(gameCard).join('')+'</div></section>';
+   }
+   var newest=homePool.filter(function(i){return !!i.new});
+   if(newest.length<8){homePool.slice().reverse().forEach(function(i){if(newest.indexOf(i)<0&&newest.length<8)newest.push(i)})}
+   var popular=homePool.slice().sort(function(a,b){return (counts[ckey(b.n)]||0)-(counts[ckey(a.n)]||0)});
+   var rated=homePool.filter(function(i){return STATS[i.n]&&STATS[i.n].n>0}).sort(function(a,b){var x=STATS[a.n]||{avg:0},y=STATS[b.n]||{avg:0};return (y.avg-x.avg)||((y.n||0)-(x.n||0))});
+   var html='';
+   html+=homeSection(lang=='ar'?'🆕 أحدث الألعاب':'🆕 Latest games',newest,"setTab('new')");
+   html+=homeSection(lang=='ar'?'🔥 الأكثر تحميلاً':'🔥 Most downloaded',popular,"homeBrowse('dl')");
+   html+=homeSection(lang=='ar'?'⭐ الأعلى تقييماً':'⭐ Top rated',rated,"homeBrowse('top')");
+   var arabicGames=homePool.filter(function(i){return i.l==='ar'});
+   html+=homeSection(lang=='ar'?'🌐 الألعاب العربية':'🌐 Arabic games',arabicGames,"homeBrowse('def','ar')");
+   ['ps5','ps4','ps3','ps2','psp','pc','xbox','x360'].forEach(function(id){
+    var cat=TABS.filter(function(x){return x.id===id})[0]||CAT_ROWS.filter(function(x){return x.slug===id})[0];
+    var games=homePool.filter(function(i){return i.c===id});
+    if(games.length)html+=homeSection((cat?(cat[lang]||cat.ar||cat.en):id),games,"setTab('"+id+"')");
+   });
+   hs.innerHTML=html||'<div class="home-empty">'+(lang=='ar'?'لا توجد ألعاب لعرضها حالياً.':'No games to show yet.')+'</div>';
+  }else{
+   hs.hidden=true;hs.innerHTML='';if(mainHome)mainHome.style.display='';
+  }
+ }
+ window.homeBrowse=function(sort,language){tab='all';srt=sort||'def';sub=language||'all';render();if(mainHome)mainHome.scrollIntoView({behavior:'smooth',block:'start'})};
+
  var fkey=[tab,q,sub,genreFilter,srt].join('|');if(fkey!==PG_KEY){PG_KEY=fkey;PG_N=1}
  var pages=Math.max(1,Math.ceil(out.length/PG_SIZE));if(PG_N>pages)PG_N=pages;if(PG_N<1)PG_N=1;
  var from=(PG_N-1)*PG_SIZE,slice=out.slice(from,from+PG_SIZE);
