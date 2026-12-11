@@ -2316,6 +2316,9 @@ function myBuild(){
  var st=document.createElement('style');st.id='myCss';
  st.textContent='#myPanel{display:none;position:fixed;z-index:400;left:50%;transform:translateX(-50%);bottom:0;width:min(460px,100vw);max-height:82vh;overflow:auto;box-sizing:border-box;background:#14103a;color:#f4f0ff;border:1px solid rgba(139,92,246,.65);border-radius:18px 18px 0 0;padding:14px 14px 18px;box-shadow:0 -10px 40px rgba(0,0,0,.55);direction:rtl;font-family:inherit}'
  +'#myPanel.on{display:block}'
+ +'#myLaunch{position:fixed;z-index:390;inset-inline-start:16px;bottom:22px;border:1px solid rgba(139,92,246,.75);border-radius:999px;background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;padding:11px 16px;font:800 13px inherit;box-shadow:0 6px 24px rgba(79,70,229,.4);cursor:pointer}'
+ +'#myLaunch:focus-visible{outline:3px solid #fff;outline-offset:3px}'
+ +'@media(max-width:699px){#myLaunch{bottom:86px;inset-inline-start:12px;padding:10px 13px;font-size:12px}}'
  +'#myPanel .myh{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:17px;font-weight:800;margin-bottom:6px}'
  +'#myPanel .mys{font-size:12px;color:#b9aee6;margin-bottom:10px}'
  +'#myPanel .myp{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}'
@@ -2346,9 +2349,13 @@ function myBuild(){
 function myOpen(){myBuild();myFill();myMsg('');document.getElementById('myPanel').classList.add('on')}
 function myClose(){var p=document.getElementById('myPanel');if(p)p.classList.remove('on')}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')myClose()});
-document.addEventListener('click',function(e){var p=document.getElementById('myPanel');if(!p||!p.classList.contains('on'))return;if(p.contains(e.target)||false)return;myClose()});
+document.addEventListener('click',function(e){var p=document.getElementById('myPanel');if(!p||!p.classList.contains('on'))return;if(p.contains(e.target)||(e.target.closest&&e.target.closest('#myLaunch')))return;myClose()});
 MYC.cur=myRead();myApply();
-function zeEnsureColorButton(){myBuild()}
+function zeEnsureColorButton(){
+ myBuild();
+ if(document.getElementById('myLaunch'))return;
+ var b=document.createElement('button');b.type='button';b.id='myLaunch';b.textContent='🎨 ألواني';b.setAttribute('aria-label','تخصيص ألوان الموقع');b.title='اختر ألوان الموقع الخاصة بك';b.addEventListener('click',myOpen);document.body.appendChild(b);
+}
 document.addEventListener('DOMContentLoaded',zeEnsureColorButton);setTimeout(zeEnsureColorButton,0);
 var _rmy=render;render=function(){var r=_rmy.apply(this,arguments);try{myLbl()}catch(e){}return r};
 myLbl();
