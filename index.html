@@ -2375,7 +2375,47 @@ function sess(){try{var s=JSON.parse(localStorage.getItem('zsb')||'null');return
 function setSess(d){try{if(d)localStorage.setItem('zsb',JSON.stringify({a:d.access_token,r:d.refresh_token,e:Date.now()+(d.expires_in||3600)*1000}));else{localStorage.removeItem('zsb');ROLE=''}}catch(e){}}
 function sbH(t){var h={apikey:SB_KEY,'Content-Type':'application/json'};if(t)h.Authorization='Bearer '+t;return h}
 function sbTok(){var s=sess();if(!s)return Promise.reject('no');if(s.e-Date.now()>60000)return Promise.resolve(s.a);return fetch(SB_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:sbH(),body:JSON.stringify({refresh_token:s.r})}).then(function(r){if(!r.ok)throw 'exp';return r.json()}).then(function(d){setSess(d);return d.access_token}).catch(function(e){if(e==='exp'){setSess(null);try{applyAdm()}catch(x){}}throw e})}
-function sbLoad(){if(!SB_URL)return;fetch(SB_URL+'/rest/v1/items?select=id,data&order=id.desc',{headers:sbH()}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){ITEMS=rows.map(function(x){var o=x.data||{};o._id=x.id;return o});LOADING=false;render();if(isAdm())drawList();openFromHash()}).catch(function(){LOADING=false;try{var z=JSON.parse(localStorage.getItem('zi')||'null');ITEMS=(z&&z.length)?z:JSON.parse(ORIG)}catch(e){ITEMS=JSON.parse(ORIG)}render();toast('تعذر الاتصال بقاعدة البيانات')})}
+var SB_ITEMS_CACHE='ze_items_cache_v1',SB_LOAD_SEQ=0;
+function sbLoad(){
+ if(!SB_URL)return;
+ var seq=++SB_LOAD_SEQ;
+ function showCached(){
+  if(seq!==SB_LOAD_SEQ)return;
+  var cached=null;
+  try{cached=JSON.parse(localStorage.getItem(SB_ITEMS_CACHE)||'null')}catch(e){}
+  if(Array.isArray(cached)&&cached.length){
+   ITEMS=cached.filter(function(x){return x&&typeof x==='object'&&x.n}).map(function(x){return x});
+   LOADING=false;render();if(isAdm())drawList();openFromHash();
+  }else{
+   LOADING=false;render();
+  }
+  toast('تعذر الاتصال بقاعدة البيانات؛ '+(ITEMS.length?'تم عرض آخر نسخة محفوظة':'أعد المحاولة عند عودة الاتصال'));
+ }
+ function attempt(n){
+  if(seq!==SB_LOAD_SEQ)return;
+  var ctl=typeof AbortController!=='undefined'?new AbortController():null;
+  var timer=ctl?setTimeout(function(){ctl.abort()},18000):null;
+  fetch(SB_URL+'/rest/v1/items?select=id,data&order=id.desc',{headers:sbH(),cache:'no-store',signal:ctl?ctl.signal:undefined})
+   .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+   .then(function(rows){
+    if(seq!==SB_LOAD_SEQ)return;
+    if(!Array.isArray(rows)||!rows.length)throw new Error('empty items response');
+    var next=rows.map(function(x){var o=x&&x.data&&typeof x.data==='object'?x.data:{};o._id=x.id;return o}).filter(function(o){return o&&o.n});
+    if(!next.length)throw new Error('invalid items response');
+    ITEMS=next;
+    try{localStorage.setItem(SB_ITEMS_CACHE,JSON.stringify(next))}catch(e){}
+    LOADING=false;render();if(isAdm())drawList();openFromHash();
+   })
+   .catch(function(){
+    if(timer)clearTimeout(timer);
+    if(seq!==SB_LOAD_SEQ)return;
+    if(n<2){setTimeout(function(){attempt(n+1)},n===0?900:1800);return}
+    showCached();
+   })
+   .then(function(){if(timer)clearTimeout(timer)});
+ }
+ attempt(0);
+}
 function sbLogin(){var e=$('lem').value.trim(),p=$('pw').value;fetch(SB_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:sbH(),body:JSON.stringify({email:e,password:p})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){setSess(d);return loadRole().then(function(r){if(!r){setSess(null);applyAdm();$('pw').value='';toast('هذا الحساب ليس أدمن ولا مشرفاً');return}$('pw').value='';applyAdm();openAdm()})}).catch(function(){toast('البريد أو كلمة السر غلط')})}
 function sbErrText(t){try{var j=JSON.parse(t);return j.message||j.error_description||j.error||j.msg||t}catch(e){return t||'لا توجد تفاصيل من الخادم'}}
 function sbSave(o,id){
