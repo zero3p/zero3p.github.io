@@ -34,21 +34,12 @@ button,select,input,textarea{font-family:inherit}
   border:1px solid #35465b!important;border-radius:8px!important;
   background:#0b1420!important;color:#edf2f8!important;font-size:14px!important;box-shadow:none!important
 }
-.tabs{
-  max-width:1440px!important;margin:0 auto!important;padding:10px clamp(14px,3vw,42px)!important;
-  display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:7px!important;
-  overflow-x:auto!important;background:#101a28!important;border-bottom:1px solid #2a394b!important;
-  scrollbar-width:thin!important;scrollbar-color:#52647a transparent!important
-}
-.tabs:before{content:"الأقسام"!important;flex:0 0 auto!important;order:-1!important;padding:0 12px!important;border:0!important;color:#cbd5e1!important;font-size:13px!important}
-.tab{
-  flex:0 0 auto!important;min-width:0!important;min-height:0!important;padding:8px 13px!important;
-  border-radius:7px!important;background:#182638!important;border:1px solid #35465b!important;
-  color:#d8e1ec!important;font-size:13px!important;font-weight:650!important;box-shadow:none!important
-}
-.tab:before{display:none!important}
-.tab .platform-icon{display:none!important}
-.tab.on{background:#6d28d9!important;border-color:#8b5cf6!important;color:#fff!important;box-shadow:none!important}
+
+
+
+
+
+
 .zero-hero{ /* intentionally preserved: "مقترح لك" and its gameplay video remain unchanged */ }
 .w{max-width:1440px!important;padding:22px clamp(14px,3vw,42px) 90px!important}
 #homeSections{max-width:1440px!important;margin:0 auto!important;padding:0 clamp(14px,3vw,42px)!important}
@@ -125,9 +116,9 @@ footer{max-width:1440px!important;margin:26px auto 0!important;padding:22px clam
   .top>.gear{display:none!important}.top>#thm{display:none!important}
   .top>#accb,.top>#lang{min-height:36px!important;padding:5px 8px!important;font-size:11px!important}
   .top .search{min-height:41px!important;font-size:13px!important}
-  .tabs{padding:9px 10px!important;gap:6px!important}
-  .tabs:before{font-size:11px!important;padding:0 6px!important}
-  .tab{padding:7px 10px!important;font-size:11px!important}
+  
+  
+  
   .w{padding:16px 10px 90px!important}
   #homeSections{padding:0 10px!important}
   .home-section{margin:18px 0 23px!important}
