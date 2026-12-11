@@ -174,3 +174,25 @@ footer{max-width:1440px!important;margin:26px auto 0!important;padding:22px clam
  .top>#zn button{min-height:32px!important;padding:5px 8px!important;font-size:11px!important}
  .top>.sbox>.search{min-height:40px!important;font-size:13px!important}
 }
+
+
+/* Restore the original category names and platform brand logos */
+.tabs .tab{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  white-space:normal!important;
+  color:#e4edf9!important;
+}
+.tabs .tab .platform-icon{
+  display:grid!important;
+  visibility:visible!important;
+  opacity:1!important;
+  flex:none!important;
+}
+.tabs .tab:before{
+  content:none!important;
+  display:none!important;
+}
+.tabs .tab.on{color:#fff!important}
