@@ -4,7 +4,7 @@ var Z={players:[],cur:null,hl:false},YT='https://www.youtube-nocookie.com',D=doc
 function AR(){try{return lang=='ar'}catch(e){return true}}
 function el(t,c){var e=D.createElement(t);if(c)e.className=c;return e}
 function btn(c,txt,label,fn){var b=el('button',c);b.type='button';b.textContent=txt;b.setAttribute('aria-label',label);b.onclick=function(e){e.stopPropagation();fn(e)};return b}
-function auto(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return false}catch(e){}try{var c=navigator.connection;if(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')))return false}catch(e){}return true}
+function auto(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(pointer: coarse)').matches||matchMedia('(max-width: 820px)').matches)return false}catch(e){}try{var c=navigator.connection;if(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')))return false}catch(e){}return true}
 function poster(id){var i=el('img');i.alt='';i.loading='lazy';i.referrerPolicy='no-referrer';i.src='https://i.ytimg.com/vi/'+id+'/maxresdefault.jpg';i.onload=function(){if(i.naturalWidth<200)i.src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg'};i.onerror=function(){i.onerror=null;i.src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg'};return i}
 function post(f,o){try{f.contentWindow.postMessage(JSON.stringify(o),YT)}catch(e){}}
 function cmd(f,fn,a){post(f,{event:'command',func:fn,args:a||[]})}
