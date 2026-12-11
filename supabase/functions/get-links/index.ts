@@ -75,6 +75,8 @@ type Settings = {
   mode: string;
   seconds: number;
   skip_premium: boolean;
+  sitekey: string;
+  protect: boolean;
 };
 
 async function loadSettings(): Promise<Settings | null> {
@@ -107,6 +109,8 @@ async function loadSettings(): Promise<Settings | null> {
       mode: v.mode,
       seconds: sec,
       skip_premium: v.skip_premium !== false,
+      sitekey: typeof v.sitekey === "string" ? v.sitekey : "",
+      protect: v.protect === true,
     };
   } catch (_e) {
     return null;
@@ -245,21 +249,24 @@ async function verifyTurnstile(
       body: form,
     });
 
-    if (!r.ok) return false;
-
-    const j = await r.json();
-
-    if (!j || j.success !== true) return false;
-
-    if (ALLOWED) {
-      const expectedHost = new URL(ALLOWED).hostname.toLowerCase();
-      const actualHost = String(j.hostname || "").toLowerCase();
-
-      if (actualHost !== expectedHost) return false;
-    }
-
+    const j = await r.json().catch(() => ({}));
+    const actualHost = String(j.hostname || "").toLowerCase();
+    const expectedHost = ALLOWED ? new URL(ALLOWED).hostname.toLowerCase() : "";
+    const hostMatch = !ALLOWED || actualHost === expectedHost;
+    console.log("turnstile_siteverify", {
+      http_ok: r.ok,
+      success: j && j.success === true,
+      hostname: actualHost,
+      expected_host: expectedHost,
+      host_match: hostMatch,
+      error_codes: Array.isArray(j && j["error-codes"]) ? j["error-codes"] : [],
+      token_length: token.length,
+      has_secret: !!TS_SECRET
+    });
+    if (!r.ok || !j || j.success !== true || !hostMatch) return false;
     return true;
-  } catch (_e) {
+  } catch (e) {
+    console.log("turnstile_siteverify_exception", String(e));
     return false;
   }
 }
@@ -303,6 +310,12 @@ Deno.serve(async (req: Request): Promise<Response> => {
     body = JSON.parse(await req.text());
   } catch (_e) {
     return reply({ error: "bad_request" }, 400);
+  }
+
+  if (body.action === "config") {
+    const config = await loadSettings();
+    if (!config) return reply({ error: "config" }, 503);
+    return reply({ config });
   }
 
   const id = Number(body.id);
