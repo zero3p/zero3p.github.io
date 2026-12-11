@@ -49,6 +49,24 @@ if (!/manifest\.webmanifest/.test(indexHtml)) fail("index.html is missing the PW
 if (!/logo\.png/.test(indexHtml)) fail("index.html is missing the site logo reference.");
 checkInlineScripts(indexHtml, "index.html");
 
+const homepageIds = [...indexHtml.matchAll(/\s+id=["']([^"']+)["']/gi)].map(match => match[1]);
+const homepageIdSet = new Set(homepageIds);
+if (homepageIdSet.size !== homepageIds.length) {
+  const seenIds = new Set();
+  const duplicates = homepageIds.filter(id => seenIds.has(id) || !seenIds.add(id));
+  fail("index.html contains duplicate element IDs: " + [...new Set(duplicates)].join(", "));
+}
+
+// These are client-rendered pages selected by the URL hash, not DOM anchors.
+const virtualPages = new Set(["home", "about", "privacy", "contact"]);
+const hashLinks = [...indexHtml.matchAll(/\shref=["']#([^"' ]+)["']/gi)].map(match => match[1]);
+for (const target of hashLinks) {
+  if (!homepageIdSet.has(target) && !virtualPages.has(target)) {
+    fail("index.html contains a broken in-page link: #" + target);
+  }
+}
+
+
 const manifestText = read("manifest.webmanifest");
 let manifest;
 try {
