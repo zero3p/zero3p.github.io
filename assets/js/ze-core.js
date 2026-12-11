@@ -1649,7 +1649,7 @@ function gmLightbox(src){
 }
 var GH={ifr:null,st:0,t:0,d:0,muted:true,hold:null,vis:true,cur:null,io:null};
 function gmAuto(){
- try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return false}catch(e){}
+ try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||window.matchMedia('(pointer: coarse)').matches||window.matchMedia('(max-width: 820px)').matches)return false}catch(e){}
  try{var c=navigator.connection;if(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')))return false}catch(e){}
  return true;
 }
@@ -1765,10 +1765,13 @@ window.gmedDet=function(o){
  });
 };
 function gmPrefetch(list){
- try{var c=navigator.connection;if(c&&c.saveData)return}catch(e){}
- var q=list.slice();
- var run=function(){var o=q.shift();if(!o)return;gmGet(o,function(){setTimeout(run,150)})};
- setTimeout(function(){run();run()},1200);
+ try{
+  var c=navigator.connection;
+  if((c&&c.saveData)||window.matchMedia('(pointer: coarse)').matches||window.matchMedia('(max-width: 820px)').matches)return;
+ }catch(e){}
+ var q=list.slice(0,3);
+ var run=function(){var o=q.shift();if(!o)return;gmGet(o,function(){setTimeout(run,900)})};
+ setTimeout(run,2500);
 }
 var PLG={rows:[],by:{},ok:false,sel:[],sig:'',busy:false};
 function plgUrl(u){return typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/.test(u)}
