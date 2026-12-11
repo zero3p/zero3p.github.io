@@ -53,10 +53,11 @@ function slugify(value) {
     .normalize("NFKD")
     .toLowerCase()
     .trim()
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^\p{L}\p{N}]+/gu, "-")
+    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
-    .slice(0, 100);
+    .slice(0, 60)
+    .replace(/-+$/g, "");
 }
 
 function getSlug(item) {
@@ -223,13 +224,17 @@ async function main() {
   const sitemapUrls = [];
 
   for (const item of games) {
-    const slug = getSlug(item);
-
-    if (!slug || activeSlugs.has(slug)) {
-      console.warn(
-        `Skipping duplicate or invalid slug: ${slug}`
-      );
+    const baseSlug = getSlug(item);
+    if (!baseSlug) {
+      console.warn(`Skipping item with invalid slug: ${item?.id}`);
       continue;
+    }
+
+    // Match frontend gpSlugs(): keep every game and suffix duplicate slugs.
+    let slug = baseSlug;
+    let suffix = 2;
+    while (activeSlugs.has(slug)) {
+      slug = `${baseSlug}-${suffix++}`;
     }
 
     activeSlugs.add(slug);
