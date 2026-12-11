@@ -93,6 +93,27 @@ for (const relativePath of ["scripts/build-pages.mjs", "service-worker.js"]) {
   }
 }
 
+const buildScript = fs.readFileSync(path.join(ROOT, "scripts/build-pages.mjs"), "utf8");
+const slugifyMatch = buildScript.match(/function slugify\\(value\\)\\s*\\{[\\s\\S]*?\\n\\}/);
+if (!slugifyMatch) {
+  fail("scripts/build-pages.mjs is missing its slugify function.");
+} else {
+  try {
+    const slugify = new Function(slugifyMatch[0] + "\\nreturn slugify;")();
+    for (const [input, expected] of [
+      ["The Last of Us", "the-last-of-us"],
+      ["Pokémon Café", "pokemon-cafe"],
+      ["Assassin's Creed Unity", "assassin-s-creed-unity"]
+    ]) {
+      if (slugify(input) !== expected) {
+        fail("Game slug generation failed for " + input + ": expected " + expected + ", got " + slugify(input));
+      }
+    }
+  } catch (error) {
+    fail("Unable to test game slug generation: " + error.message);
+  }
+}
+
 const gameRoot = path.join(ROOT, "game");
 if (!fs.existsSync(gameRoot)) fail("Missing game/ directory.");
 
