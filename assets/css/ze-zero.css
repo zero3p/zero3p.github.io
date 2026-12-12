@@ -21,8 +21,6 @@ select{background:var(--card);border:1px solid var(--bd);border-radius:8px;paddi
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
 .dcv{max-width:280px;width:100%;margin:0 auto}
-.stb{background:none;border:0;font-size:30px;line-height:1;color:var(--bd);padding:0 2px}
-.stb.on{color:#fbbf24}
 .btn.g.sel{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
 .cm{border:1px solid var(--bd);border-radius:10px;padding:8px 10px;font-size:13px}
 .cm p{margin:4px 0 6px;white-space:pre-wrap;word-break:break-word}
@@ -32,7 +30,6 @@ select{background:var(--card);border:1px solid var(--bd);border-radius:8px;paddi
 .av{width:28px;height:28px;border-radius:50%;object-fit:cover;vertical-align:middle}
 .av.big{width:84px;height:84px}
 .lang .av{width:22px;height:22px}
-.rt{position:absolute;bottom:8px;inset-inline-end:8px;background:rgba(0,0,0,.6);border-radius:6px;padding:1px 8px;font-size:12px;color:#fbbf24}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden}
 .cover{position:relative;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px}
 .cover strong{font-size:clamp(18px,3.4vw,28px);font-weight:800;line-height:1.2;text-shadow:0 3px 12px rgba(0,0,0,.7);color:#fff}
@@ -537,7 +534,6 @@ body{background:radial-gradient(1200px 500px at 80% -5%,rgba(124,58,237,.18),tra
 .card .fav{top:8px!important;bottom:auto!important;inset-inline-end:8px!important;width:34px!important;height:34px!important;line-height:32px!important;font-size:18px!important;background:rgba(14,8,44,.78)!important;border:1px solid rgba(192,132,252,.55)!important;color:#fff;transition:transform .15s,background .15s}
 .card .fav:hover{transform:scale(1.12);background:rgba(124,58,237,.8)!important}
 .card .fav.on{color:#ff6b9a}
-.card .rt{position:absolute;top:8px;inset-inline-start:8px;background:rgba(14,8,44,.78);border:1px solid rgba(192,132,252,.5);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:800;color:#fde68a}
 .card .info{position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important;margin-top:-76px;padding:44px 10px 12px!important;background:linear-gradient(180deg,rgba(11,7,34,0) 0,rgba(11,7,34,.9) 48%,#0b0722 100%)!important}
 .card .info .nm{all:unset;box-sizing:border-box;cursor:pointer;max-width:100%;text-align:center;font-size:clamp(14px,1.35vw,18px);font-weight:800;color:#fff;line-height:1.25;text-shadow:0 2px 10px rgba(0,0,0,.8);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;transition:color .15s}
 .card .info .nm:hover{color:#d8b4fe}
@@ -604,7 +600,7 @@ body{background:radial-gradient(1200px 500px at 80% -5%,rgba(124,58,237,.18),tra
 .card .cover .cover-art{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;opacity:1;transition:opacity .18s ease}
 .card .cover .cover-art[hidden]{display:none!important}
 .card .cover .cover-fallback{position:absolute;z-index:1;inset:0;display:flex;align-items:center;justify-content:center;padding:14px;text-align:center;color:#fff;text-shadow:0 2px 12px #000;font-weight:800}
-.card .cover .pl,.card .cover .rt,.card .cover .fav{z-index:2}
+.card .cover .pl,.card .cover .fav{z-index:2}
 .card .cover.cover-failed{background:linear-gradient(145deg,#192847,#101326)!important}
 
 /* Upload game workspace — spacious, grouped, mobile friendly */
@@ -911,7 +907,6 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
 #homeSections .home-section .card .pills{display:flex;justify-content:center;align-items:center;gap:5px;flex-wrap:wrap}
 #homeSections .home-section .card .pills .pl,#homeSections .home-section .card .pills .yr{font-size:10px!important;padding:4px 8px!important;border-radius:5px!important;background:rgba(88,60,200,.38)!important;border:1px solid rgba(167,139,250,.45)!important}
 #homeSections .home-section .card .pills img.plg{width:14px;height:14px}
-#homeSections .home-section .card .rt{top:8px!important;bottom:auto!important;inset-inline-start:8px!important;inset-inline-end:auto!important;z-index:4}
 #homeSections .home-section .card .fav{z-index:5}
 #homeSections .home-section .card .ze-home-cover-meta{position:absolute;z-index:4;top:8px;inset-inline-start:8px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;pointer-events:none}
 #homeSections .home-section .card .ze-home-tag,#homeSections .home-section .card .ze-home-downloads{display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:5px;background:rgba(10,7,30,.82);border:1px solid rgba(192,132,252,.5);color:#fff;font-size:10px;font-weight:900;line-height:1.3;backdrop-filter:blur(6px)}
