@@ -937,20 +937,20 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
 #vsBox .ve-l{padding:7px;border:1px dashed var(--bd);border-radius:9px;background:var(--bg)}
 
 
-/* PSPKG-inspired game cards for category and search listings.
-   Scoped to #main so the existing homepage sections and category tabs stay unchanged. */
-#main .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-#main .card{min-width:0;position:relative;overflow:hidden;border:1px solid rgba(139,92,246,.38);border-radius:11px;background:#100b29;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-#main .card:active{transform:scale(.985)}
-#main .card .cover{aspect-ratio:3/4!important;min-width:0;overflow:hidden;padding:0;background-position:center!important;background-size:cover!important}
-#main .card .cover .cover-art{width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.001)}
-#main .card .info{min-height:82px;margin-top:-82px!important;padding:45px 7px 10px!important;gap:7px!important}
-#main .card .info .nm{width:100%;font-size:clamp(11px,2.8vw,15px)!important;line-height:1.35!important;text-align:center;white-space:normal;overflow-wrap:anywhere}
-#main .card .pills{gap:5px!important}
-#main .card .pills .pl,#main .card .pills .yr,#main .card .pills .dl-count{font-size:10px!important;padding:3px 7px!important;border-radius:6px!important}
-#main .card .fav{z-index:5}
-@media(min-width:560px){#main .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}#main .card .info{min-height:86px;margin-top:-86px!important;padding:48px 9px 11px!important}}
-@media(min-width:820px){#main .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}}
-@media(min-width:1180px){#main .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}}
-@media(hover:hover) and (pointer:fine){#main .card:hover{transform:translateY(-3px);border-color:var(--ac);box-shadow:0 9px 24px #0004}}
-@media(max-width:360px){#main .grid{gap:8px}#main .card .info{min-height:76px;margin-top:-76px!important;padding:41px 5px 8px!important}#main .card .info .nm{font-size:10px!important}}
+/* PSPKG-style covers: apply to the visible default homepage AND category/search results.
+   Keep platform tabs, section order, and navigation untouched. */
+#main .grid,#homeSections .home-section .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+#main .card,#homeSections .home-section .card{min-width:0;position:relative;overflow:hidden;border:1px solid rgba(139,92,246,.48);border-radius:11px;background:#100b29;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+#main .card:active,#homeSections .home-section .card:active{transform:scale(.985)}
+#main .card .cover,#homeSections .home-section .card .cover{aspect-ratio:3/4!important;min-width:0;overflow:hidden;padding:0;background-position:center!important;background-size:cover!important}
+#main .card .cover .cover-art,#homeSections .home-section .card .cover .cover-art{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+#main .card .info,#homeSections .home-section .card .info{min-height:82px;margin-top:-82px!important;padding:45px 7px 10px!important;gap:7px!important;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:linear-gradient(180deg,rgba(10,6,30,0) 0%,rgba(10,6,30,.88) 38%,#100a2b 100%)!important}
+#main .card .info .nm,#homeSections .home-section .card .info .nm{width:100%;font-size:clamp(11px,2.8vw,15px)!important;line-height:1.35!important;text-align:center;white-space:normal;overflow-wrap:anywhere;color:#fff}
+#main .card .pills,#homeSections .home-section .card .pills{display:flex;justify-content:center;align-items:center;gap:5px!important;flex-wrap:wrap}
+#main .card .pills .pl,#main .card .pills .yr,#main .card .pills .dl-count,#homeSections .home-section .card .pills .pl,#homeSections .home-section .card .pills .yr,#homeSections .home-section .card .pills .dl-count{font-size:10px!important;padding:3px 7px!important;border-radius:6px!important}
+#main .card .fav,#homeSections .home-section .card .fav{z-index:5}
+@media(min-width:560px){#main .grid,#homeSections .home-section .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}}
+@media(min-width:820px){#main .grid,#homeSections .home-section .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}}
+@media(min-width:1180px){#main .grid,#homeSections .home-section .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}}
+@media(hover:hover) and (pointer:fine){#main .card:hover,#homeSections .home-section .card:hover{transform:translateY(-3px);border-color:var(--ac);box-shadow:0 9px 24px #0004}}
+@media(max-width:360px){#main .grid,#homeSections .home-section .grid{gap:8px}#main .card .info,#homeSections .home-section .card .info{min-height:76px;margin-top:-76px!important;padding:41px 5px 8px!important}#main .card .info .nm,#homeSections .home-section .card .info .nm{font-size:10px!important}}
