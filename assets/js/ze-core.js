@@ -1657,7 +1657,8 @@ function gmLightbox(src){
 }
 var GH={ifr:null,st:0,t:0,d:0,muted:true,hold:null,vis:true,cur:null,io:null};
 function gmAuto(){
- try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||window.matchMedia('(pointer: coarse)').matches||window.matchMedia('(max-width: 820px)').matches)return false}catch(e){}
+ /* Play the recommendation background video on phones, tablets and desktops. */
+ try{if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return false}catch(e){}
  try{var c=navigator.connection;if(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')))return false}catch(e){}
  return true;
 }
