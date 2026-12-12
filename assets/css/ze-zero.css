@@ -954,3 +954,6 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
 @media(min-width:1180px){#main .grid,#homeSections .home-section .grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}}
 @media(hover:hover) and (pointer:fine){#main .card:hover,#homeSections .home-section .card:hover{transform:translateY(-3px);border-color:var(--ac);box-shadow:0 9px 24px #0004}}
 @media(max-width:360px){#main .grid,#homeSections .home-section .grid{gap:8px}#main .card .info,#homeSections .home-section .card .info{min-height:76px;margin-top:-76px!important;padding:41px 5px 8px!important}#main .card .info .nm,#homeSections .home-section .card .info .nm{font-size:10px!important}}
+
+/* reserve space while data loads (layout shift) */
+.home-loading{min-height:100vh}

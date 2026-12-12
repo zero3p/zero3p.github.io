@@ -61,7 +61,7 @@
       var result=originalShowDet.apply(this,arguments);
       try{
         var item=window.ITEMS&&window.ITEMS[k];
-        var gameKey=item&&item.id!=null?String(item.id):String(k);
+        var gameKey=(typeof window.gpSlugs==='function'&&window.gpSlugs()[k])||String(k);
         send('view',{type:'game',key:gameKey.slice(0,120)});
       }catch(e){}
       return result;

@@ -1,0 +1,11 @@
+# GitHub Pages: keep these in the repository but do not publish them on the website.
+exclude:
+  - backups
+  - snapshot.json
+  - protect_links.sql
+  - protect_links_migrate.sql
+  - protect_links_undo.sql
+  - supabase
+  - scripts
+  - package.json
+  - package-lock.json

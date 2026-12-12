@@ -76,7 +76,7 @@ function draw(cn){
  h2+='<div class="zs-foot"><div class="zs-row2"><button type="button" class="zs-chip" data-a="lang">'+ic('globe')+'<span class="t">'+h(T[lg]&&T[lg].sw||'')+'</span></button>';
  h2+='<button type="button" class="zs-chip" data-a="theme" role="switch" aria-checked="'+dark+'">'+ic('moon')+'<span class="t">'+t.dark+'</span><span class="zs-sw'+(dark?' on':'')+'" aria-hidden="true"></span></button></div>';
  if(fn('myOpen'))h2+='<button type="button" class="zs-chip" data-a="colors">'+ic('palette')+'<span class="t">'+t.colors+'</span></button>';
- h2+='<div class="zs-links">'+['about','privacy','contact'].filter(function(k){return PG[k]}).map(function(k){return '<a href="#'+k+'" data-a="link">'+h(PG[k][lg]||PG[k].ar)+'</a>'}).join('')+'</div>';
+ h2+='<div class="zs-links">'+['about','privacy','contact','terms'].filter(function(k){return PG[k]}).map(function(k){return '<a href="#'+k+'" data-a="link">'+h(PG[k][lg]||PG[k].ar)+'</a>'}).join('')+'</div>';
  if(/^https?:\/\//.test(tgl))h2+='<div class="zs-social"><a href="'+h(tgl)+'" target="_blank" rel="noopener" aria-label="Telegram">'+ic('tg')+'</a></div>';
  h2+='<div class="zs-copy">'+h(T[lg]&&T[lg].f||'')+'</div></div>';
  var scr=panel.querySelector('.zs-scroll'),top=scr?scr.scrollTop:0;

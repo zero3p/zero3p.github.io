@@ -87,7 +87,7 @@ if (homepageIdSet.size !== homepageIds.length) {
 }
 
 // These are client-rendered pages selected by the URL hash, not DOM anchors.
-const virtualPages = new Set(["home", "about", "privacy", "contact"]);
+const virtualPages = new Set(["home", "about", "privacy", "contact", "terms"]);
 const hashLinks = [...indexHtml.matchAll(/\shref=["']#([^"' ]+)["']/gi)].map(match => match[1]);
 for (const target of hashLinks) {
   if (!homepageIdSet.has(target) && !virtualPages.has(target)) {
