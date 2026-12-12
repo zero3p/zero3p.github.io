@@ -20,7 +20,7 @@
  function setAction(action){if(!isStaffSafe())return;call('presence',{session_id:staffSessionId,mode:'ping',current_action:action||'يتصفح الموقع'}).catch(function(){});}
  function startPresence(){
   if(!isStaffSafe())return;
-  if(!staffSessionId){try{staffSessionId=sessionStorage.getItem('ze_staff_session')||'';if(!staffSessionId){staffSessionId=uid();sessionStorage.setItem('ze_staff_session',staffSessionId)}}catch(e){staffSessionId=uid()}}
+  if(!staffSessionId){try{staffSessionId=sessionStorage.getItem('ze_staff_session')||'';if(!/^[a-zA-Z0-9_-]{12,100}$/.test(staffSessionId)){staffSessionId=uid();sessionStorage.setItem('ze_staff_session',staffSessionId)}}catch(e){staffSessionId=uid()}}
   call('presence',{session_id:staffSessionId,mode:'ping',current_action:'داخل الموقع'}).catch(function(){});
   if(presenceTimer)clearInterval(presenceTimer);
   presenceTimer=setInterval(function(){if(!isStaffSafe())return;if(document.visibilityState==='visible')setAction(document.getElementById('as-upload')&&document.getElementById('as-upload').classList.contains('on')?(typeof editing!=='undefined'&&editing>-1?'يعدّل لعبة':'يرفع لعبة'):'يتصفح الموقع')},30000);
