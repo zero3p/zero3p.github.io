@@ -21,15 +21,15 @@ function read(relativePath) {
 }
 
 function checkExternalAssets(html) {
-  const scriptPattern = /<script\\b[^>]*\\bsrc=["']([^"']+)["'][^>]*>/gi;
+  const scriptPattern = /<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi;
   let match;
   while ((match = scriptPattern.exec(html))) {
     const src = match[1];
-    if (/^(?:https?:)?\\/\\//i.test(src)) continue;
-    const relative = src.split(/[?#]/, 1)[0].replace(/^\\//, "");
+    if (/^(?:https?:)?\/\//i.test(src)) continue;
+    const relative = src.split(/[?#]/, 1)[0].replace(/^\//, "");
     if (!relative) continue;
     const source = read(relative);
-    if (!/\\.m?js$/i.test(relative) || !source) continue;
+    if (!/\.m?js$/i.test(relative) || !source) continue;
     const checked = spawnSync(process.execPath, ["--check", relative], {
       cwd: ROOT,
       encoding: "utf8"
@@ -39,11 +39,11 @@ function checkExternalAssets(html) {
     }
   }
 
-  const stylePattern = /<link\\b[^>]*\\bhref=["']([^"']+\\.css(?:[?#][^"']*)?)["'][^>]*>/gi;
+  const stylePattern = /<link\b[^>]*\bhref=["']([^"']+\.css(?:[?#][^"']*)?)["'][^>]*>/gi;
   while ((match = stylePattern.exec(html))) {
     const href = match[1];
-    if (/^(?:https?:)?\\/\\//i.test(href)) continue;
-    const relative = href.split(/[?#]/, 1)[0].replace(/^\\//, "");
+    if (/^(?:https?:)?\/\//i.test(href)) continue;
+    const relative = href.split(/[?#]/, 1)[0].replace(/^\//, "");
     read(relative);
   }
 }
