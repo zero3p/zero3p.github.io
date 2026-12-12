@@ -1226,6 +1226,14 @@ var SB_ITEMS_CACHE='ze_items_cache_v1',SB_LOAD_SEQ=0;
 function sbLoad(){
  if(!SB_URL)return;
  var seq=++SB_LOAD_SEQ;
+ /* Show the last successful library snapshot immediately while Supabase refreshes. */
+ try{
+  var early=JSON.parse(localStorage.getItem(SB_ITEMS_CACHE)||'null');
+  if(Array.isArray(early)&&early.length){
+   var ready=early.filter(function(x){return x&&typeof x==='object'&&x.n});
+   if(ready.length){ITEMS=ready;LOADING=false;render();if(isAdm())drawList();openFromHash()}
+  }
+ }catch(e){}
  function showCached(){
   if(seq!==SB_LOAD_SEQ)return;
   var cached=null;
