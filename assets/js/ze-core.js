@@ -1711,6 +1711,8 @@ window.gmedHero=function(o,el,hold){
  var p=el.querySelector('.hs-panel');if(!p)return;
  var card=p.querySelector('#hsCard'),hero=document.querySelector('.zero-hero');
  if(!card)return;
+ /* Keep the current background stream while recommendation cards rotate. */
+ if(GH.ifr&&GH.st===1&&GH.cur&&GH.cur.w&&GH.cur.w.isConnected){GH.hold=hold||GH.hold;if(hold)hold(10000);return;}
  gmHeroStop();GH.cur=null;GH.hold=hold||null;
  var old=el.querySelector('.hs-vid');if(old)old.parentNode.removeChild(old);
  if(!GH.io&&hero&&'IntersectionObserver' in window){
