@@ -20,6 +20,34 @@ function read(relativePath) {
   return fs.readFileSync(fullPath, "utf8");
 }
 
+function checkExternalAssets(html) {
+  const scriptPattern = /<script\\b[^>]*\\bsrc=["']([^"']+)["'][^>]*>/gi;
+  let match;
+  while ((match = scriptPattern.exec(html))) {
+    const src = match[1];
+    if (/^(?:https?:)?\\/\\//i.test(src)) continue;
+    const relative = src.split(/[?#]/, 1)[0].replace(/^\\//, "");
+    if (!relative) continue;
+    const source = read(relative);
+    if (!/\\.m?js$/i.test(relative) || !source) continue;
+    const checked = spawnSync(process.execPath, ["--check", relative], {
+      cwd: ROOT,
+      encoding: "utf8"
+    });
+    if (checked.status !== 0) {
+      fail("JavaScript syntax error in " + relative + ": " + (checked.stderr || checked.stdout || "node --check failed").trim());
+    }
+  }
+
+  const stylePattern = /<link\\b[^>]*\\bhref=["']([^"']+\\.css(?:[?#][^"']*)?)["'][^>]*>/gi;
+  while ((match = stylePattern.exec(html))) {
+    const href = match[1];
+    if (/^(?:https?:)?\\/\\//i.test(href)) continue;
+    const relative = href.split(/[?#]/, 1)[0].replace(/^\\//, "");
+    read(relative);
+  }
+}
+
 function checkInlineScripts(html, label) {
   const pattern = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
   let match;
@@ -42,6 +70,7 @@ function checkInlineScripts(html, label) {
 }
 
 const indexHtml = read("index.html");
+checkExternalAssets(indexHtml);
 if (!/^\s*<!doctype html>/i.test(indexHtml)) fail("index.html must start with a doctype.");
 if (!/<meta\s+name=["']viewport["']/i.test(indexHtml)) fail("index.html is missing its viewport meta tag.");
 if (!/<title>[^<]+<\/title>/i.test(indexHtml)) fail("index.html is missing its page title.");
