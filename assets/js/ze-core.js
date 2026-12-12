@@ -299,7 +299,7 @@ function render(){
    html+=homeSection(lang=='ar'?'PS2 عربي':'Arabic PS2',ps2Arabic,"setTab('ps2')");
    html+=homeSection(lang=='ar'?'الألعاب المعربة جديدة':'New Arabic games',arabicGames.slice().sort(function(a,b){return ITEMS.indexOf(b)-ITEMS.indexOf(a)}),"homeBrowse('def','ar')");
    html+=homeSection(lang=='ar'?'الألعاب المعربة الأكثر تحميلاً':'Popular Arabic games',arabicGames.slice().sort(function(a,b){return (counts[ckey(b.n)]||0)-(counts[ckey(a.n)]||0)}),"homeBrowse('dl','ar')");
-   html+=homeSection(lang=='ar'?'⭐ الأعلى تقييماً':'⭐ Top rated',rated,"homeBrowse('top')");
+
    ['psp','pc','xbox','x360','emu','app','theme'].forEach(function(id){
     var cat=TABS.filter(function(x){return x.id===id})[0]||CAT_ROWS.filter(function(x){return x.slug===id})[0];
     var games=homePool.filter(function(i){return i.c===id});
@@ -1452,7 +1452,7 @@ try{(function(){
   add(ok,8-out.length>0?8-out.length:0,'sug');
   return out.slice(0,10).map(function(o){return {o:o,w:why[o.n]}});
  }
- function badge(w,o){var a=lang=='ar';return w=='new'?(a?'جديد':'New'):w=='dl'?(a?'الأكثر تحميلاً':'Popular'):w=='top'?'★ '+(STATS[o.n]?STATS[o.n].avg.toFixed(1):''):(a?'مقترح':'Suggested')}
+ function badge(w,o){var a=lang=='ar';return w=='new'?(a?'جديد':'New'):w=='dl'?(a?'الأكثر تحميلاً':'Popular'):(a?'مقترح':'Suggested')}
  function box(){return document.getElementById('heroSuggest')}
  function build(){
   var el=box(),hero=document.querySelector('.zero-hero');if(!el||!hero)return;
