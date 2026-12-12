@@ -1482,7 +1482,7 @@ try{(function(){
   var nn=im.cloneNode(false);nn.src=o.img;nn.alt=ar?(o.a||o.n):o.n;card.replaceChild(nn,im);
   card.querySelector('.hs-badge').textContent=badge(it.w,o);
   card.querySelector('.hs-name').textContent=ar?(o.a||o.n):o.n;
-  el.querySelector('.hs-lbl').textContent=ar?'✦ مقترح لك':'✦ Suggested';try{gmedHero(o,el,function(ms){HS.hold=Math.max(HS.hold,Date.now()+ms)})}catch(e){}
+  el.querySelector('.hs-lbl').textContent=ar?'✦ مقترح لك':'✦ Suggested';if(gmAuto())try{gmedHero(o,el,function(ms){HS.hold=Math.max(HS.hold,Date.now()+ms)})}catch(e){}
   el.querySelectorAll('.hs-dot').forEach(function(d,k){d.classList.toggle('on',k==n)});
  }
  function go(n,user){var L=HS.list.length;if(!L)return;HS.i=((n%L)+L)%L;show(HS.i);if(user){HS.hold=Date.now()+9000}}
