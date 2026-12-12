@@ -1336,7 +1336,7 @@ function subscribe(){var e=$('sem').value.trim().toLowerCase(),a=lang=='ar';
 function loadSubs(){var el=$('subn');if(!FB_URL){el.textContent='اربط Firebase أولاً';return}fetch(FB_URL+'/subCount.json').then(function(r){return r.json()}).then(function(n){el.textContent='👥 المشتركون: '+(n||0)}).catch(function(){el.textContent='تعذر الجلب'})}
 loadCounts();loadStats();if(usSess())loadProf();
 var STATS={},MY={},CMT=[],curK=-1,lastCm=0;
-try{MY=JSON.parse(localStorage.getItem('zv')||'{}')}catch(e){}
+try{MY=JSON.parse(localStorage.getItem('zv')||'{}');Object.keys(MY).forEach(function(k){if(MY[k])delete MY[k].s})}catch(e){}
 function saveMY(){try{localStorage.setItem('zv',JSON.stringify(MY))}catch(e){}}
 function uid(){var u='';try{u=localStorage.getItem('zu')||''}catch(e){}if(!u){u=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2,12));try{localStorage.setItem('zu',u)}catch(e){}}return u}
 function cmName(){try{return localStorage.getItem('zcn')||''}catch(e){return ''}}
