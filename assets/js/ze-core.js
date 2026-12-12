@@ -1634,11 +1634,26 @@ function gmClean(j){
 }
 function gmGet(o,cb){
  if(!SB_URL||!o||!o.n){cb(null);return}
- var k=o.n,c=GM.mem[k];
+ var k=o.n,c=GM.mem[k],storeKey='ze_gm_media_v1:'+k;
  if(c&&c.q){c.q.push(cb);return}
  if(c){cb(c);return}
+ /* Reuse previously fetched game media across page visits; tolerate blocked storage. */
+ try{
+  var saved=JSON.parse(localStorage.getItem(storeKey)||'null');
+  if(saved&&saved.m&&Array.isArray(saved.m.shots)&&Array.isArray(saved.m.videos)){
+   var ttl=(saved.m.shots.length||saved.m.videos.length)?14*86400000:2*86400000;
+   if(Date.now()-saved.t<ttl){GM.mem[k]=saved.m;cb(saved.m);return}
+   localStorage.removeItem(storeKey);
+  }
+ }catch(e){}
  var rec={q:[cb]};GM.mem[k]=rec;
- var fin=function(v,keep){if(keep)GM.mem[k]=v;else delete GM.mem[k];rec.q.forEach(function(f){try{f(v)}catch(e){}})};
+ var fin=function(v,keep){
+  if(keep){
+   GM.mem[k]=v;
+   try{localStorage.setItem(storeKey,JSON.stringify({t:Date.now(),m:v}))}catch(e){}
+  }else delete GM.mem[k];
+  rec.q.forEach(function(f){try{f(v)}catch(e){}});
+ };
  try{
   fetch(SB_URL+'/functions/v1/game-media',{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({name:o.n,year:o.yr||''})})
    .then(function(r){return r.ok?r.json():null},function(){return null})
