@@ -15,8 +15,11 @@
       v=makeId();store.setItem(key,v);return v;
     }catch(e){return makeId()}
   }
-  var visitor=getId(window.localStorage,VISITOR_KEY);
-  var session=getId(window.sessionStorage,SESSION_KEY);
+  var localStore=null, sessionStore=null;
+  try{localStore=window.localStorage}catch(e){}
+  try{sessionStore=window.sessionStorage}catch(e){}
+  var visitor=getId(localStore,VISITOR_KEY);
+  var session=getId(sessionStore,SESSION_KEY);
   var lastView='', busy=false;
   function currentPage(){
     var path=location.pathname.replace(/^\/+|\/+$/g,'');
