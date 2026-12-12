@@ -149,12 +149,12 @@ var COL={ps5:['#1d4ed8','#0b1b4d'],ps4:['#0e7490','#082f3d'],ps3:['#475569','#11
 var G=['ps5','ps4','ps3','ps2','ps1','psp','pc','x360'];
 var TC={all:'#ef4444',fav:'#ec4899',new:'#22c55e',top:'#fbbf24',recent:'#38bdf8',ps5:'#3b82f6',ps4:'#06b6d4',ps3:'#94a3b8',ps2:'#818cf8',ps1:'#d4d4d8',psp:'#14b8a6',pc:'#f59e0b',x360:'#4ade80',xbox:'#22c55e',emu:'#d946ef',app:'#fb7185',theme:'#fb923c'};
 var TABS=[
-{id:'all',ar:'كل الألعاب',en:'All games'},{id:'fav',ar:'المفضلة',en:'Favorites'},{id:'new',ar:'جديد',en:'New'},{id:'top',ar:'الأعلى تقييماً',en:'Top rated'},{id:'recent',ar:'شوهدت مؤخراً',en:'Recently viewed'},
+{id:'all',ar:'كل الألعاب',en:'All games'},{id:'fav',ar:'المفضلة',en:'Favorites'},{id:'new',ar:'جديد',en:'New'},{id:'recent',ar:'شوهدت مؤخراً',en:'Recently viewed'},
 {id:'ps5',ar:'PS5',en:'PS5'},{id:'ps4',ar:'PS4',en:'PS4'},{id:'ps3',ar:'PS3',en:'PS3'},{id:'ps2',ar:'PS2',en:'PS2'},{id:'ps1',ar:'PS1',en:'PS1'},{id:'psp',ar:'PSP',en:'PSP'},{id:'pc',ar:'PC',en:'PC'},{id:'xbox',ar:'Xbox',en:'Xbox'},{id:'x360',ar:'Xbox 360',en:'Xbox 360'},
 {id:'emu',ar:'محاكيات',en:'Emulators'},{id:'app',ar:'برامج',en:'Programs'},{id:'theme',ar:'ثيمات',en:'Themes'}
 ];
-var BASE_TABS=TABS.slice(0,5),CAT_ROWS=[];
-var SRT=[{id:'def',ar:'الأحدث',en:'Latest'},{id:'top',ar:'الأعلى تقييماً',en:'Top rated'},{id:'dl',ar:'الأكثر تحميلاً',en:'Most downloaded'},{id:'likes',ar:'الأكثر إعجاباً',en:'Most liked'},{id:'az',ar:'الاسم: أ إلى ي',en:'Name: A to Z'}];
+var BASE_TABS=TABS.slice(0,4),CAT_ROWS=[];
+var SRT=[{id:'def',ar:'الأحدث',en:'Latest'},{id:'dl',ar:'الأكثر تحميلاً',en:'Most downloaded'},{id:'likes',ar:'الأكثر إعجاباً',en:'Most liked'},{id:'az',ar:'الاسم: أ إلى ي',en:'Name: A to Z'}];
 var SEL=[{id:'all',ar:'كل اللغات',en:'All languages'},{id:'en',ar:'إنجليزي',en:'English'},{id:'ar',ar:'عربي',en:'Arabic'}];
 var T={ar:{s:'ابحث عن لعبة...',t:'أحدث الملفات',none:'لا توجد ملفات بعد.',dl:'تحميل',sw:'English',f:'زيرو © 2026',n:'ملف'},en:{s:'Search for a game...',t:'Latest files',none:'No files yet.',dl:'Download',sw:'العربية',f:'Zero © 2026',n:'files'}};
 var lang='ar',tab='all',sub='all',q='',favs={},srt='def',RECENT=[],genreFilter='all';
@@ -236,7 +236,7 @@ function render(){
  var d=document.documentElement;d.lang=lang;d.dir=lang=='ar'?'rtl':'ltr';
  var L=T[lang];
  $('lang').textContent=L.sw;$('q').placeholder=L.s;$('ttl').textContent=L.t;$('fcp').textContent=L.f;footUI();pageUI();thUI();tgUI();accUI();
- $('tabs').innerHTML=TABS.filter(function(x){return ['fav','new','top','recent','theme'].indexOf(x.id)<0}).map(function(x){return '<button data-id="'+x.id+'" class="tab'+(x.id==tab?' on':'')+'" style="--tc:'+(TC[x.id]||'#a855f7')+'" onclick="setTab(\''+x.id+'\')"><span class="platform-icon">'+(plgTabImg(x.id)||platformIcon(x.id))+'</span><span>'+esc(x[lang])+'</span></button>'}).join('');
+ $('tabs').innerHTML=TABS.filter(function(x){return ['fav','new','recent','theme'].indexOf(x.id)<0}).map(function(x){return '<button data-id="'+x.id+'" class="tab'+(x.id==tab?' on':'')+'" style="--tc:'+(TC[x.id]||'#a855f7')+'" onclick="setTab(\''+x.id+'\')"><span class="platform-icon">'+(plgTabImg(x.id)||platformIcon(x.id))+'</span><span>'+esc(x[lang])+'</span></button>'}).join('');
  var mn=['mn-home','mn-games','mn-fav','mn-recent','mn-settings'];mn.forEach(function(id){var el=$(id);if(el)el.classList.remove('on')});var activeNav=tab=='fav'?'mn-fav':srt=='dl'?'mn-recent':tab=='all'?'mn-games':'mn-games';if($(activeNav))$(activeNav).classList.add('on');
  $('sel').innerHTML=SEL.map(function(x){return '<option value="'+x.id+'"'+(x.id==sub?' selected':'')+'>'+x[lang]+'</option>'}).join('');
  var gf=$('genreFilter');if(gf){var gs=['all','أكشن','مغامرات','رعب','رياضة','سباق','قتال','عالم مفتوح','RPG','ألغاز','محاكاة','Action','Adventure','Horror','Sports','Racing','Fighting','Open World','Puzzle','Simulation'];gf.innerHTML=gs.map(function(x){return '<option value="'+esc(x)+'"'+(x==genreFilter?' selected':'')+'>'+(x=='all'?(lang=='ar'?'كل الأنواع':'All genres'):x)+'</option>'}).join('')} 
@@ -247,15 +247,14 @@ function render(){
   if(genreFilter!='all'&&(i.genres||[]).indexOf(genreFilter)<0)return false;
   if(tab=='fav'&&!favs[i.n])return false;
   if(tab=='new'&&!i.new)return false;
-  if(tab=='top'&&!(STATS[i.n]&&STATS[i.n].n>0))return false;
   if(tab=='recent'&&RECENT.indexOf(i.n)<0)return false;
-  if(tab!='all'&&tab!='fav'&&tab!='new'&&tab!='top'&&tab!='recent'&&i.c!=tab)return false;
+  if(tab!='all'&&tab!='fav'&&tab!='new'&&tab!='recent'&&i.c!=tab)return false;
   if(sub!='all'&&i.l&&i.l!=sub)return false;
   var cat=TABS.filter(function(x){return x.id==i.c})[0]||CAT_ROWS.filter(function(x){return x.slug==i.c})[0];
   var searchable=[i.n,i.a,i.d,i.cn,i.yr,i.gv,i.rg,i.fm,i.s,cat?cat.ar:'',cat?cat.en:''].join(' ').toLowerCase();
   return !q||searchable.indexOf(q)>-1;
  });
- var by=tab=='top'?'top':srt;if(by=='top')out.sort(function(x,y){var p=STATS[x.n]||{avg:0,n:0},r=STATS[y.n]||{avg:0,n:0};return (r.avg-p.avg)||(r.n-p.n)});else if(by=='dl')out.sort(function(x,y){return (counts[ckey(y.n)]||0)-(counts[ckey(x.n)]||0)});else if(by=='likes')out.sort(function(x,y){var a=STATS[x.n]||{l:0},b=STATS[y.n]||{l:0};return (b.l||0)-(a.l||0)});else if(by=='az')out.sort(function(x,y){return String(lang=='ar'?x.a:x.n).localeCompare(String(lang=='ar'?y.a:y.n),lang=='ar'?'ar':'en')});
+ var by=srt;if(by=='dl')out.sort(function(x,y){return (counts[ckey(y.n)]||0)-(counts[ckey(x.n)]||0)});else if(by=='likes')out.sort(function(x,y){var a=STATS[x.n]||{l:0},b=STATS[y.n]||{l:0};return (b.l||0)-(a.l||0)});else if(by=='az')out.sort(function(x,y){return String(lang=='ar'?x.a:x.n).localeCompare(String(lang=='ar'?y.a:y.n),lang=='ar'?'ar':'en')});
  $('cnt').textContent=out.length+' '+L.n;subUI();
  function gameCard(i){
   var c=COL[i.c]||['#17314b','#0b1728'],cat=TABS.filter(function(x){return x.id==i.c})[0]||CAT_ROWS.filter(function(x){return x.slug==i.c})[0]||{ar:i.c,en:i.c},t=cat[lang]||cat.ar||cat.en,k=ITEMS.indexOf(i);
@@ -283,7 +282,6 @@ function render(){
     return '<section class="home-section '+(extraClass||'')+'"><div class="home-section-head"><h3>'+title+'</h3>'+action+'</div><div class="grid">'+cards+'</div></section>';
    }
    var byDownloads=homePool.slice().sort(function(a,b){return (counts[ckey(b.n)]||0)-(counts[ckey(a.n)]||0)});
-   var rated=homePool.filter(function(i){return STATS[i.n]&&STATS[i.n].n>0}).sort(function(a,b){var x=STATS[a.n]||{avg:0},y=STATS[b.n]||{avg:0};return (y.avg-x.avg)||((y.n||0)-(x.n||0))});
    var html='';
    html+=homeSection(lang=='ar'?'🔥 الأكثر تحميلاً':'🔥 Most downloaded',byDownloads,"homeBrowse('dl')",null,'home-most-viewed');
    var arabicGames=homePool.filter(function(i){return i.l==='ar'});
@@ -384,7 +382,7 @@ function archiveItem(k){if(!isAdmin())return toast(NOPERM);var o=Object.assign({
 
 function resetAll(){if(!isAdmin())return toast(NOPERM);if(SB_URL)return toast('غير متاح مع قاعدة البيانات');ITEMS=JSON.parse(ORIG);try{localStorage.removeItem('zi')}catch(e){}resetForm();render();drawList();toast('رجعت الملفات الأصلية')}
 function drawList(){drawAdminStats();var term=$('adminQ')?$('adminQ').value.trim().toLowerCase():'';$('lst').innerHTML=ITEMS.map(function(o,k){return {o:o,k:k}}).filter(function(x){return !term||[x.o.n,x.o.a,x.o.c,(x.o.genres||[]).join(' ')].join(' ').toLowerCase().indexOf(term)>-1}).map(function(x){var o=x.o,k=x.k,t=TABS.filter(function(x){return x.id==o.c})[0]||{ar:o.c};return '<div class="li"><span>'+esc(o.a||o.n)+' · '+esc(t.ar)+(o.archived?' · (مؤرشفة)':'')+'</span><button class="btn g" onclick="editItem('+k+')">تعديل</button><button class="btn g" title="فحص روابط هذه اللعبة" onclick="lcOne('+k+')">🔗</button>'+(isAdmin()?'<button class="btn '+(o.archived?'g':'d')+'" onclick="archiveItem('+k+')">'+(o.archived?'استرجاع':'أرشفة')+'</button><button class="btn d" title="حذف اللعبة نهائياً (أدمن فقط)" onclick="zeDel('+k+')">🗑️ حذف اللعبة</button>':'')+'</div>'}).join('')||'<div style="font-size:13px;color:var(--mu)">لا توجد نتائج</div>';drawCategoryList()}
-function drawAdminStats(){var el=$('adstats');if(!el)return;var total=Object.keys(counts||{}).reduce(function(n,k){return n+(+counts[k]||0)},0),ratings=Object.keys(STATS||{}).reduce(function(n,k){return n+((STATS[k]&&+STATS[k].n)||0)},0),likes=Object.keys(STATS||{}).reduce(function(n,k){return n+((STATS[k]&&+STATS[k].l)||0)},0);el.innerHTML=[['🎮','الألعاب',ITEMS.filter(function(x){return !x.archived}).length],['🗄️','المؤرشفة',ITEMS.filter(function(x){return !!x.archived}).length],['⬇️','التحميلات',total],['⭐','التقييمات',ratings],['👍','الإعجابات',likes]].map(function(x){return '<div style="flex:1;min-width:105px;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px;text-align:center"><div style="font-size:19px">'+x[0]+'</div><b>'+x[2]+'</b><div style="font-size:11px;color:var(--mu)">'+x[1]+'</div></div>'}).join('')} 
+function drawAdminStats(){var el=$('adstats');if(!el)return;var total=Object.keys(counts||{}).reduce(function(n,k){return n+(+counts[k]||0)},0),likes=Object.keys(STATS||{}).reduce(function(n,k){return n+((STATS[k]&&+STATS[k].l)||0)},0);el.innerHTML=[['🎮','الألعاب',ITEMS.filter(function(x){return !x.archived}).length],['🗄️','المؤرشفة',ITEMS.filter(function(x){return !!x.archived}).length],['⬇️','التحميلات',total],['👍','الإعجابات',likes]].map(function(x){return '<div style="flex:1;min-width:105px;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px;text-align:center"><div style="font-size:19px">'+x[0]+'</div><b>'+x[2]+'</b><div style="font-size:11px;color:var(--mu)">'+x[1]+'</div></div>'}).join('')} 
 function upCoverSet(src){var p=$('upCoverPreview');if(!p)return;if(src){p.style.backgroundImage='url("'+src+'")';p.innerHTML=''}else{p.style.backgroundImage='';p.innerHTML='<span>ZERO</span><small>معاينة الغلاف</small>'}}
 $('fi').onchange=function(){var f=this.files[0];if(!f)return;if(!/^image\//i.test(f.type))return toast('اختَر ملف صورة');var r=new FileReader();r.onload=function(){var m=new Image();m.onload=function(){var k=Math.min(1,1000/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=Math.round(m.width*k);c.height=Math.round(m.height*k);c.getContext('2d').drawImage(m,0,0,c.width,c.height);img=c.toDataURL('image/jpeg',.86);upCoverSet(img);c.toBlob(function(b){imgBlob=b},'image/jpeg',.86);toast('تم تجهيز الغلاف ومعاينته ✅');gfPrevSync()};m.onerror=function(){toast('تعذر قراءة الصورة')};m.src=r.result};r.readAsDataURL(f)};
 function exportSite(pub){
@@ -1343,9 +1341,7 @@ function saveMY(){try{localStorage.setItem('zv',JSON.stringify(MY))}catch(e){}}
 function uid(){var u='';try{u=localStorage.getItem('zu')||''}catch(e){}if(!u){u=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2,12));try{localStorage.setItem('zu',u)}catch(e){}}return u}
 function cmName(){try{return localStorage.getItem('zcn')||''}catch(e){return ''}}
 function rpc(fn,body,tk){return (tk?Promise.resolve(tk):utk()).then(function(tok){return fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:sbH(tok),body:JSON.stringify(body)})}).then(function(r){if(r.ok)return;return r.text().then(function(t){throw t||'err'})})}
-function rtb(i){var t=STATS[i.n];return t&&t.n>0?'<span class="rt">★ '+t.avg.toFixed(1)+'</span>':''}
-function loadStats(cb){if(!SB_URL)return;fetch(SB_URL+'/rest/v1/game_stats?select=game,avg,n,likes,dislikes',{headers:sbH()}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){STATS={};rows.forEach(function(x){STATS[x.game]={avg:+x.avg,n:+x.n,l:+x.likes,d:+x.dislikes}});render();drawAdminStats();if(typeof curK!=='undefined'&&curK>=0&&$('soc'))socUI(curK);if(cb)cb()}).catch(function(){})}
-function rate(k,v){var o=ITEMS[k],a=lang=='ar';rpc('rate_game',{p_game:o.n,p_uid:uid(),p_stars:v,p_reaction:null}).then(function(){MY[o.n]=MY[o.n]||{};MY[o.n].s=v;saveMY();loadStats(function(){socUI(k)});socUI(k);toast(a?'تم التقييم ⭐':'Rated ⭐')}).catch(function(){toast(a?'تعذر الحفظ':'Could not save')})}
+function loadStats(cb){if(!SB_URL)return;fetch(SB_URL+'/rest/v1/game_stats?select=game,likes,dislikes',{headers:sbH()}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){STATS={};rows.forEach(function(x){STATS[x.game]={l:+x.likes,d:+x.dislikes}});render();drawAdminStats();if(typeof curK!=='undefined'&&curK>=0&&$('soc'))socUI(curK);if(cb)cb()}).catch(function(){})}
 function react(k,v){var o=ITEMS[k],a=lang=='ar',m=MY[o.n]=MY[o.n]||{};if(m.r==v)v=0;rpc('rate_game',{p_game:o.n,p_uid:uid(),p_stars:null,p_reaction:v}).then(function(){m.r=v;saveMY();loadStats(function(){socUI(k)});socUI(k)}).catch(function(){toast(a?'تعذر الحفظ':'Could not save')})}
 var cmRequest=0,cmLoading=false,cmError='';
 function loadComments(k){
@@ -1374,12 +1370,9 @@ function shareGame(k){var o=ITEMS[k],u=location.origin+gpUrl(k),a=lang=='ar';
  if(navigator.share){navigator.share({title:(a?o.a:o.n)+' | ZERO',url:u}).catch(function(){});return}
  try{navigator.clipboard.writeText(u).then(function(){toast(a?'تم نسخ رابط اللعبة ✅':'Link copied ✅')},function(){toast(u)})}catch(e){toast(u)}}
 function openFromHash(){var m=/^#g=(.+)$/.exec(location.hash||'');if(!m)return;var n;try{n=decodeURIComponent(m[1])}catch(e){return}for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].n==n){history.replaceState(null,'',location.pathname+location.search);showDet(i);return}}
-function socUI(k){var el=$('soc');if(!el||k!=curK)return;var o=ITEMS[k],a=lang=='ar',st=STATS[o.n]||{avg:0,n:0,l:0,d:0},my=MY[o.n]||{},i,h='',tb=$('cmb'),tv=tb?tb.value:'',nb=$('cmn'),nv=nb?nb.value:cmName();
+function socUI(k){var el=$('soc');if(!el||k!=curK)return;var o=ITEMS[k],a=lang=='ar',st=STATS[o.n]||{l:0,d:0},my=MY[o.n]||{},h='',tb=$('cmb'),tv=tb?tb.value:'',nb=$('cmn'),nv=nb?nb.value:cmName();
  h+='<div style="border-top:1px solid var(--bd);padding-top:10px;display:flex;flex-direction:column;gap:10px">';
- h+='<div style="font-weight:800;font-size:15px">'+(a?'التقييم':'Rating')+'</div>';
  h+='<div class="r2" style="justify-content:space-between"><div dir="ltr">';
- for(i=1;i<=5;i++)h+='<button class="stb'+(my.s>=i?' on':'')+'" onclick="rate('+k+','+i+')">★</button>';
- h+='</div><div style="font-size:13px;color:var(--mu)">'+(st.n?('★ '+st.avg.toFixed(1)+' · '+st.n+' '+(a?'تقييم':'ratings')):(a?'لا توجد تقييمات بعد':'No ratings yet'))+'</div></div>';
  h+='<div class="r2"><button class="btn g'+(my.r==1?' sel':'')+'" onclick="react('+k+',1)">👍 '+st.l+'</button><button class="btn g'+(my.r==-1?' sel':'')+'" onclick="react('+k+',-1)">👎 '+st.d+'</button><button class="btn g" style="margin-inline-start:auto" onclick="shareGame('+k+')">'+(a?'مشاركة':'Share')+' 🔗</button></div>';
  h+='<div style="font-weight:800;font-size:15px">'+(a?'المراجعات والتعليقات':'Reviews & comments')+'</div>';
  h+='<input id="cmn" maxlength="30" placeholder="'+(a?'اسمك':'Your name')+'">';
@@ -1456,7 +1449,6 @@ try{(function(){
   function add(arr,n,tag){var c=0;for(var x=0;x<arr.length&&c<n;x++){var o=arr[x];if(seen[o.n])continue;seen[o.n]=1;why[o.n]=tag;out.push(o);c++}}
   add(ok.filter(function(o){return o.new}),4,'new');
   add(ok.slice().sort(function(a,b){return dlOf(b)-dlOf(a)}).filter(function(o){return dlOf(o)>0}),3,'dl');
-  add(ok.filter(function(o){var t=STATS&&STATS[o.n];return t&&t.n>0&&t.avg>=4}).sort(function(a,b){return STATS[b.n].avg-STATS[a.n].avg}),3,'top');
   add(ok,8-out.length>0?8-out.length:0,'sug');
   return out.slice(0,10).map(function(o){return {o:o,w:why[o.n]}});
  }
