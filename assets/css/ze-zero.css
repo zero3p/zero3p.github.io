@@ -959,15 +959,15 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
 .home-loading{min-height:100vh}
 
 /* ===== PSPKG-style navy portal pass (2026-12-13) — presentation only ===== */
-:root{--bg:#050d1f;--bar:#07132a;--card:#0b1830;--bd:#1a2d54;--tx:#f1f6ff;--mu:#8fa3c7;--ac:#3b82f6;--grad:linear-gradient(135deg,#3b82f6,#1d4ed8 70%)}
+:root{--zg:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 62%,#000));--bg:#050d1f;--bar:#07132a;--card:#0b1830;--bd:#1a2d54;--tx:#f1f6ff;--mu:#8fa3c7;--ac:#3b82f6;--grad:linear-gradient(135deg,#3b82f6,#1d4ed8 70%)}
 [data-theme=light]{--bg:#eef3fb;--bar:#fff;--card:#fff;--bd:#d5e0f2;--tx:#0d1b33;--mu:#566a8c;--ac:#2563eb}
 body{background:var(--bg)}
 .top{background:var(--bar);border-bottom:1px solid var(--bd)}
 .tab.on{box-shadow:0 0 0 1px var(--tc) inset}
-.hero-cta{background:var(--grad)!important;box-shadow:0 8px 22px rgba(37,99,235,.35)!important}
+.hero-cta{background:var(--zg)!important;box-shadow:0 8px 22px rgba(37,99,235,.35)!important}
 #homeSections .home-section-head{border-bottom:1px solid var(--bd)}
-#homeSections .home-section-head:after{background:var(--grad)}
-#homeSections .home-section-head h3:before{content:"";display:inline-block;width:4px;height:1.05em;margin-inline-end:9px;vertical-align:-.15em;border-radius:3px;background:var(--grad)}
+#homeSections .home-section-head:after{background:var(--zg)}
+#homeSections .home-section-head h3:before{content:"";display:inline-block;width:4px;height:1.05em;margin-inline-end:9px;vertical-align:-.15em;border-radius:3px;background:var(--zg)}
 #homeSections .home-section-head button{background:var(--card);border-color:var(--bd)}
 #homeSections .home-section-head button:hover{border-color:var(--ac);color:var(--ac)}
 #homeSections .home-section .card{background:var(--card);border-color:var(--bd)}
@@ -998,3 +998,51 @@ body:has(#homeSections:not([hidden])) #tabs{display:none}
 .zero-hero:before{background:linear-gradient(90deg,rgba(3,10,26,.1),rgba(3,10,26,.05) 42%,rgba(3,10,26,.6)),linear-gradient(0deg,var(--bg) 0,transparent 38%,rgba(0,0,0,.15))}
 .zero-hero.has-hs{background-color:var(--bg)}
 .zero-benefits b,.zero-benefits span b{color:var(--ac)}
+
+/* ===== part 2: header, banner, buttons, section details ===== */
+/* nav row: text tabs with underline (PSPKG) */
+.zn a,.zn button{border-radius:0!important;background:none!important;box-shadow:none!important;font-weight:800}
+.zn .on{box-shadow:inset 0 -3px 0 var(--ac)!important;color:var(--ac)!important;background:none!important}
+.zn a:hover,.zn button:hover{transform:none;box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--ac) 55%,transparent)!important}
+@media(max-width:999px){
+ .top{row-gap:6px!important}
+ .zn{display:flex!important;order:5!important;flex:1 1 100%!important;overflow-x:auto;scrollbar-width:none;justify-content:flex-start!important;gap:4px!important;margin:0 -12px;padding:0 12px;border-top:1px solid var(--bd)}
+ .zn::-webkit-scrollbar{display:none}
+ .zn a,.zn button{padding:10px 12px!important;font-size:14px!important;flex:none}
+ .zn svg{display:none!important}
+ .top>.sbox{order:3!important}
+}
+/* search pill + icon buttons */
+.top .search,.top>.sbox>.search{border-radius:999px!important}
+.top>.gear,.top>#accb,.top>#thm,.top>#lang{border-radius:50%!important;min-width:40px;min-height:40px;display:inline-grid;place-items:center}
+.top>#lang{border-radius:999px!important}
+/* hero banner */
+@media(min-width:900px){.zero-hero{max-width:1320px;margin:14px auto 0;border-radius:16px;border:1px solid var(--bd)}}
+@media(max-width:899px){.zero-hero{border-radius:0}}
+.hero-kicker{background:color-mix(in srgb,var(--ac) 22%,transparent);border:1px solid color-mix(in srgb,var(--ac) 55%,transparent);border-radius:999px;padding:3px 12px;display:inline-block}
+.hero-cta{border-radius:999px!important;padding:11px 24px!important;font-weight:800!important}
+.hero-cta b{margin-inline-start:6px}
+/* section heads: pill "more" button */
+#homeSections .home-section-head button{border-radius:999px!important;padding:7px 16px!important;background:var(--zg)!important;color:#fff!important;border:0!important}
+#homeSections .home-section-head button:hover{filter:brightness(1.1);transform:none;color:#fff}
+#homeSections .home-section-head{padding-bottom:12px}
+#homeSections .home-section-head h3{display:flex;align-items:center}
+/* most downloaded: trophy banner */
+#homeSections .home-most-viewed .home-section-head{position:relative;min-height:74px;padding:14px 16px;border:1px solid var(--bd);border-radius:14px;margin-bottom:14px;background:linear-gradient(270deg,rgba(251,191,36,.22),color-mix(in srgb,var(--card) 90%,transparent) 55%)}
+#homeSections .home-most-viewed .home-section-head:after{display:none}
+#homeSections .home-most-viewed .home-section-head:before{content:"🏆";position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);font-size:46px;filter:drop-shadow(0 6px 14px rgba(251,191,36,.5));opacity:.95}
+#homeSections .home-most-viewed .home-section-head h3{margin-inline-end:64px;font-size:clamp(20px,2.4vw,28px)}
+#homeSections .home-most-viewed .home-section-head h3:before{display:none}
+/* carousel controls */
+.ze-car{position:relative}
+.ze-car-btn{position:absolute;top:42%;z-index:6;width:38px;height:38px;border-radius:50%;border:1px solid var(--bd);background:color-mix(in srgb,var(--bar) 88%,transparent);color:var(--tx);font-size:22px;line-height:1;display:none;place-items:center;cursor:pointer;backdrop-filter:blur(6px)}
+.ze-car-btn:disabled{opacity:.35;cursor:default}
+.ze-prev{inset-inline-end:-6px}.ze-next{inset-inline-start:-6px}
+@media(hover:hover) and (min-width:900px){.ze-car-btn:not([hidden]){display:grid}}
+.ze-dots{display:flex;justify-content:center;gap:7px;margin:2px 0 4px}
+.ze-dots i{width:7px;height:7px;border-radius:50%;background:var(--bd);transition:.2s}
+.ze-dots i.on{width:20px;border-radius:5px;background:var(--ac)}
+#homeSections .home-most-viewed .home-section-head{padding-inline-end:82px}
+#homeSections .home-most-viewed .home-section-head h3{margin-inline-end:0}
+@media(max-width:699px){#homeSections .home-most-viewed .home-section-head{padding-inline-end:70px}#homeSections .home-most-viewed .home-section-head:before{font-size:38px}}
+#homeSections .home-most-viewed .card:before{background:var(--zg)!important;border:0!important;color:#fff!important}

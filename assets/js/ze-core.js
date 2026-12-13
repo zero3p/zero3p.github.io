@@ -271,7 +271,7 @@ function render(){
     var clean=[],seen={};
     (items||[]).forEach(function(i){if(i&&!seen[i.n]&&clean.length<12){seen[i.n]=1;clean.push(i)}});
     if(!clean.length)return '';
-    var action=target?'<button type="button" onclick="'+target+'">'+(label|| (lang=='ar'?'عرض الكل':'View all'))+' ←</button>':'';
+    var action=target?'<button type="button" onclick="'+target+'">'+(label|| (lang=='ar'?'المزيد':'More'))+' ←</button>':'';
     var cards=clean.map(function(i){
      var card=gameCard(i),coverAt=card.indexOf('>',card.indexOf('<div class="cover'));
      var marks='';
@@ -306,6 +306,7 @@ function render(){
     if(games.length)html+=homeSection(cat?(cat[lang]||cat.ar||cat.en):id.toUpperCase(),games,"setTab('"+id+"')");
    });
    hs.innerHTML=html||(LOADING?'<div class="home-loading" aria-busy="true"></div>':'<div class="home-empty">'+(lang=='ar'?'لا توجد ألعاب لعرضها حالياً.':'No games to show yet.')+'</div>');
+   try{zeCarousels(hs)}catch(e){console.error('ZE carousel',e)}
   }else{
    hs.hidden=true;hs.innerHTML='';if(mainHome)mainHome.style.display=curPg()?'none':'';
   }
@@ -319,6 +320,28 @@ function render(){
  drawPager(out.length,from,slice.length,pages);
  var rs=document.getElementById('recentlyVisited');if(rs)rs.remove();
  if(homeMode){var seen=RECENT.map(function(n){return ITEMS.filter(function(i){return i.n===n&&!i.archived&&i.c!=='theme'})[0]}).filter(Boolean).slice(0,8);if(seen.length){var box=document.createElement('section');box.id='recentlyVisited';box.className='recently-visited';box.innerHTML='<div class="home-section-head"><h3>◷ '+(lang=='ar'?'شوهدت مؤخراً':'Recently Visited')+'</h3><button type="button" onclick="clearRecent()">'+(lang=='ar'?'مسح الكل':'Clear')+'</button></div><div class="grid">'+seen.map(gameCard).join('')+'</div>';var pgr=$('pager');pgr.parentNode.insertBefore(box,pgr.nextSibling)}}
+}
+function zeCarousels(root){
+ root.querySelectorAll('.home-section:not(.ze-platforms)').forEach(function(sec){
+  var g=sec.querySelector('.grid');if(!g||g.dataset.zc)return;g.dataset.zc=1;
+  var wrap=document.createElement('div');wrap.className='ze-car';g.parentNode.insertBefore(wrap,g);wrap.appendChild(g);
+  var dots=document.createElement('div');dots.className='ze-dots';
+  var prev=document.createElement('button'),next=document.createElement('button');
+  prev.type=next.type='button';prev.className='ze-car-btn ze-prev';next.className='ze-car-btn ze-next';
+  prev.setAttribute('aria-label','prev');next.setAttribute('aria-label','next');prev.textContent='›';next.textContent='‹';
+  wrap.appendChild(prev);wrap.appendChild(next);wrap.parentNode.insertBefore(dots,wrap.nextSibling);
+  function pages(){return Math.max(1,Math.ceil((g.scrollWidth-4)/Math.max(1,g.clientWidth)))}
+  function pos(){return Math.abs(g.scrollLeft)}
+  function max(){return g.scrollWidth-g.clientWidth}
+  function draw(){var n=Math.min(pages(),8),cur=max()>0?Math.round(pos()/max()*(n-1)):0,h='';
+   if(n<2){dots.innerHTML='';prev.hidden=next.hidden=true;return}
+   for(var k=0;k<n;k++)h+='<i'+(k===cur?' class="on"':'')+'></i>';dots.innerHTML=h;prev.hidden=next.hidden=false;
+   next.disabled=pos()>=max()-2;prev.disabled=pos()<=2}
+  function by(dir){var d=Math.max(160,g.clientWidth*.85);g.scrollBy({left:(document.dir=='rtl'||getComputedStyle(g).direction=='rtl'?-1:1)*dir*d,behavior:'smooth'})}
+  prev.onclick=function(){by(-1)};next.onclick=function(){by(1)};
+  g.addEventListener('scroll',function(){window.requestAnimationFrame(draw)},{passive:true});
+  setTimeout(draw,60);setTimeout(draw,600);
+ });
 }
 function setTab(t){HOME_VIEW=false;tab=t;render()}
 function fav(n){n=decodeURIComponent(n);if(favs[n])delete favs[n];else favs[n]=1;try{localStorage.setItem('zf',JSON.stringify(favs))}catch(e){}render()}
