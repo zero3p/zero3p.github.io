@@ -1014,7 +1014,10 @@ body:has(#homeSections:not([hidden])) #tabs{display:none}
 }
 /* search pill + icon buttons */
 .top .search,.top>.sbox>.search{border-radius:999px!important}
-.top>.gear,.top>#accb,.top>#thm,.top>#lang{border-radius:50%!important;min-width:40px;min-height:40px;display:inline-grid;place-items:center}
+.top>#accb,.top>#thm{border-radius:50%!important;min-width:40px;min-height:40px;display:inline-grid;place-items:center}
+/* file management (gear): original behaviour — hidden for visitors, shown to staff */
+.top>.gear{display:none!important}
+.adm .top>.gear{display:block!important}
 .top>#lang{border-radius:999px!important}
 /* hero banner */
 @media(min-width:900px){.zero-hero{max-width:1320px;margin:14px auto 0;border-radius:16px;border:1px solid var(--bd)}}
@@ -1046,3 +1049,5 @@ body:has(#homeSections:not([hidden])) #tabs{display:none}
 #homeSections .home-most-viewed .home-section-head h3{margin-inline-end:0}
 @media(max-width:699px){#homeSections .home-most-viewed .home-section-head{padding-inline-end:70px}#homeSections .home-most-viewed .home-section-head:before{font-size:38px}}
 #homeSections .home-most-viewed .card:before{background:var(--zg)!important;border:0!important;color:#fff!important}
+/* the header text nav row replaces the floating bottom bar (same destinations) */
+@media(max-width:999px){#mobileNav{display:none!important}}
