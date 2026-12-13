@@ -957,3 +957,44 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
 
 /* reserve space while data loads (layout shift) */
 .home-loading{min-height:100vh}
+
+/* ===== PSPKG-style navy portal pass (2026-12-13) — presentation only ===== */
+:root{--bg:#050d1f;--bar:#07132a;--card:#0b1830;--bd:#1a2d54;--tx:#f1f6ff;--mu:#8fa3c7;--ac:#3b82f6;--grad:linear-gradient(135deg,#3b82f6,#1d4ed8 70%)}
+[data-theme=light]{--bg:#eef3fb;--bar:#fff;--card:#fff;--bd:#d5e0f2;--tx:#0d1b33;--mu:#566a8c;--ac:#2563eb}
+body{background:var(--bg)}
+.top{background:var(--bar);border-bottom:1px solid var(--bd)}
+.tab.on{box-shadow:0 0 0 1px var(--tc) inset}
+.hero-cta{background:var(--grad)!important;box-shadow:0 8px 22px rgba(37,99,235,.35)!important}
+#homeSections .home-section-head{border-bottom:1px solid var(--bd)}
+#homeSections .home-section-head:after{background:var(--grad)}
+#homeSections .home-section-head h3:before{content:"";display:inline-block;width:4px;height:1.05em;margin-inline-end:9px;vertical-align:-.15em;border-radius:3px;background:var(--grad)}
+#homeSections .home-section-head button{background:var(--card);border-color:var(--bd)}
+#homeSections .home-section-head button:hover{border-color:var(--ac);color:var(--ac)}
+#homeSections .home-section .card{background:var(--card);border-color:var(--bd)}
+#homeSections .home-section .card:hover{border-color:var(--ac);box-shadow:0 10px 26px rgba(37,99,235,.25)}
+#homeSections .home-section .card .pills .pl,#homeSections .home-section .card .pills .yr{background:rgba(37,99,235,.28)!important;border-color:rgba(96,165,250,.5)!important}
+#homeSections .home-section .card .ze-home-tag,#homeSections .home-section .card .ze-home-downloads{border-color:rgba(96,165,250,.5)}
+
+/* horizontal carousels (swipe) like PSPKG */
+#homeSections .home-section:not(.ze-platforms) .grid{display:flex!important;grid-template-columns:none!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;gap:12px;padding:4px 2px 10px;-webkit-overflow-scrolling:touch}
+#homeSections .home-section:not(.ze-platforms) .grid::-webkit-scrollbar{display:none}
+#homeSections .home-section:not(.ze-platforms) .grid>.card{flex:0 0 clamp(138px,41vw,176px);scroll-snap-align:start}
+@media(min-width:700px){#homeSections .home-section:not(.ze-platforms) .grid>.card{flex-basis:clamp(170px,18vw,210px)}}
+@media(min-width:1100px){#homeSections .home-section:not(.ze-platforms) .grid{gap:18px}#homeSections .home-section:not(.ze-platforms) .grid>.card{flex-basis:calc((100% - 90px)/6)}}
+#homeSections .home-most-viewed .home-section-head{background:linear-gradient(270deg,rgba(251,191,36,.16),transparent 60%);border-radius:10px 10px 0 0;padding:10px 12px}
+
+/* main categories tile grid */
+.ze-ptiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ze-ptile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:84px;padding:12px 6px;border:1px solid var(--bd);border-radius:10px;background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 22%,var(--card)),var(--card));color:var(--tx);font:inherit;transition:.2s}
+.ze-ptile:hover,.ze-ptile:focus-visible{border-color:var(--tc);transform:translateY(-2px);box-shadow:0 8px 20px color-mix(in srgb,var(--tc) 28%,transparent)}
+.ze-ptile b{font-size:13px;font-weight:800}
+.ze-pt-ic{display:grid;place-items:center;height:30px}
+.ze-pt-ic img,.ze-pt-ic svg{max-height:30px;max-width:64px;width:auto;height:auto;object-fit:contain}
+@media(min-width:700px){.ze-ptiles{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}.ze-ptile{min-height:96px}}
+body:has(#homeSections:not([hidden])) #tabs{display:none}
+.ze-pt-ic.platform-icon{width:auto;height:34px;color:#eaf2ff;filter:none}
+.ze-pt-ic.platform-icon svg{stroke:currentColor}
+.zero-hero{border-bottom-color:var(--bd);box-shadow:0 12px 36px rgba(37,99,235,.12)}
+.zero-hero:before{background:linear-gradient(90deg,rgba(3,10,26,.1),rgba(3,10,26,.05) 42%,rgba(3,10,26,.6)),linear-gradient(0deg,var(--bg) 0,transparent 38%,rgba(0,0,0,.15))}
+.zero-hero.has-hs{background-color:var(--bg)}
+.zero-benefits b,.zero-benefits span b{color:var(--ac)}

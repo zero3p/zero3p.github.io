@@ -283,6 +283,8 @@ function render(){
    }
    var byDownloads=homePool.slice().sort(function(a,b){return (counts[ckey(b.n)]||0)-(counts[ckey(a.n)]||0)});
    var html='';
+   var platTiles=TABS.filter(function(x){return ['all','fav','new','recent','theme'].indexOf(x.id)<0}).map(function(x){return '<button type="button" class="ze-ptile" data-id="'+x.id+'" style="--tc:'+(TC[x.id]||'#3b82f6')+'" onclick="setTab(\''+x.id+'\')"><span class="ze-pt-ic platform-icon">'+(plgTabImg(x.id)||platformIcon(x.id))+'</span><b>'+esc(x[lang]||x.ar)+'</b></button>'}).join('');
+   if(platTiles)html+='<section class="home-section ze-platforms"><div class="home-section-head"><h3>'+(lang=='ar'?'الأقسام الرئيسية':'Main categories')+'</h3></div><div class="ze-ptiles">'+platTiles+'</div></section>';
    html+=homeSection(lang=='ar'?'🔥 الأكثر تحميلاً':'🔥 Most downloaded',byDownloads,"homeBrowse('dl')",null,'home-most-viewed');
    var arabicGames=homePool.filter(function(i){return i.l==='ar'});
    ['ps5','ps4','ps3'].forEach(function(id){
