@@ -1,7 +1,7 @@
 /* ZE ZERO Service Worker */
 'use strict';
 
-const CACHE_NAME = 'ze-zero-pwa-v10';
+const CACHE_NAME = 'ze-zero-pwa-v11';
 const APP_SHELL = ['/', '/index.html', '/logo.png', '/assets/hero-art2.webp', '/assets/hero-art.webp', '/assets/sample-app.jpg'];
 
 self.addEventListener('install', event => {

@@ -357,6 +357,35 @@ function zeBannerDraw(pool,byDl){
  mark();
  window.__zbT=setInterval(function(){if(hold||el.hidden||document.hidden)return;go(cur+1)},5500);
 }
+/* Image resilience (front-end only): retry a failed image a couple of times, then show the existing fallback. Never edits the stored image URL. */
+var ZE_IMG_RETRIES=2;
+function zeImgFail(im){
+ if(!im||im.dataset.zdone)return;
+ var n=+im.dataset.zr||0,orig=im.dataset.zo||im.getAttribute('src')||'';
+ if(!orig||/^data:/i.test(orig)){zeImgGiveUp(im);return}
+ if(!im.dataset.zo)im.dataset.zo=orig;
+ if(n>=ZE_IMG_RETRIES){zeImgGiveUp(im);return}
+ zeImgShowFb(im);
+ im.dataset.zr=n+1;
+ setTimeout(function(){
+  if(!im.isConnected||im.dataset.zdone)return;
+  im.hidden=false;
+  im.src=orig+(orig.indexOf('?')>-1?'&':'?')+'zr='+(n+1);
+ },900*(n+1)+Math.floor(Math.random()*300));
+}
+function zeImgShowFb(im){
+ im.hidden=true;var p=im.parentNode;
+ if(p&&im.classList.contains('cover-art')){p.classList.add('cover-failed');var fb=p.querySelector('.cover-fallback');if(fb)fb.style.display='flex'}
+}
+function zeImgGiveUp(im){im.dataset.zdone='1';im.dataset.zfail='1';zeImgShowFb(im)}
+function zeImgOk(im){
+ if(!im)return;if(im.dataset)delete im.dataset.zfail;
+ var p=im.parentNode;if(p&&p.classList){p.classList.remove('cover-failed');var fb=p.querySelector('.cover-fallback');if(fb&&im.dataset&&im.dataset.zr)fb.style.display=''}
+}
+/* other site images (platform logos, banner covers, game page images): same bounded retry */
+document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&!t.hasAttribute('onerror')&&(t.classList.contains('plg')||t.classList.contains('zb-cover')||t.classList.contains('gp-img')))zeImgFail(t)},true);
+/* when the connection comes back, give images that gave up one more chance */
+window.addEventListener('online',function(){[].forEach.call(document.querySelectorAll('img[data-zfail]'),function(im){delete im.dataset.zdone;delete im.dataset.zfail;im.dataset.zr='0';im.hidden=false;zeImgFail(im);})});
 function zeCarousels(root){
  root.querySelectorAll('.home-section:not(.ze-platforms)').forEach(function(sec){
   var g=sec.querySelector('.grid');if(!g||g.dataset.zc)return;g.dataset.zc=1;
@@ -895,7 +924,7 @@ function zeCard(i,k,t){
  var pg=plgImgs(i)||'<svg class="pgi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.500 1.600L15.500 14h-7l-1 1.600A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4z" fill="currentColor"/></svg>';
  var dl=+(counts[ckey(i.n)]||0),dlPill=dl>0?'<span class="dl-count">⬇ '+dl.toLocaleString(lang=='ar'?'ar':'en')+'</span>':'';
  var hasImg=typeof i.img==='string'&&i.img.trim()!=='';
- var coverImg=hasImg?'<img class="cover-art" src="'+esc(i.img)+'" alt="'+nm+'" loading="'+(k<2?'eager':'lazy')+'" decoding="async"'+(k===0?' fetchpriority="high"':'')+' onerror="this.hidden=true;var p=this.parentNode;if(p){p.classList.add(\'cover-failed\');var fb=p.querySelector(\'.cover-fallback\');if(fb)fb.style.display=\'flex\'}" onload="var p=this.parentNode;if(p)p.classList.remove(\'cover-failed\')">':'';
+ var coverImg=hasImg?'<img class="cover-art" src="'+esc(i.img)+'" alt="'+nm+'" loading="'+(k<2?'eager':'lazy')+'" decoding="async"'+(k===0?' fetchpriority="high"':'')+' onerror="zeImgFail(this)" onload="zeImgOk(this)">':'';
  return '<div class="card"><div class="cover'+(hasImg?'':' cover-no-image')+'" onclick="gpGo('+k+')" style="cursor:pointer;background:linear-gradient(135deg,'+c[0]+','+c[1]+')">'+coverImg+cnt(i)+'<button class="fav'+(favs[i.n]?' on':'')+'" onclick="event.stopPropagation();fav(\''+encodeURIComponent(i.n).replace(/'/g,'%27')+'\')">'+(favs[i.n]?'♥':'♡')+'</button><strong class="cover-fallback"'+(hasImg?' style="display:none"':'')+'>'+nm+'</strong></div><div class="info"><a class="nm" href="'+gpUrl(k)+'" onclick="return gpGo('+k+')">'+nm+'</a><div class="pills">'+yr+'<span class="pl">'+pg+esc(t)+'</span>'+dlPill+'</div></div></div>'}
 function znScroll(id){var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
 function znReset(){gpLeave();if(location.hash&&location.hash!='#')location.hash='';q='';var s=$('q');if(s)s.value='';sub='all';genreFilter='all'}
