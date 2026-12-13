@@ -1099,3 +1099,7 @@ body:has(#homeSections:not([hidden])) #tabs{display:none}
 @media(max-width:699px){.zero-benefits{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.zero-benefits>div{padding:10px;gap:9px}.zero-benefits>div>b{width:34px;height:34px}.zero-benefits>div>span{font-size:12px}.zero-benefits small{font-size:10.5px}}
 footer#foot{border-top:1px solid var(--bd);background:var(--bar);margin-top:8px}
 #fnav a{color:var(--mu)}#fnav a:hover{color:var(--ac)}
+/* wide screenshot slides */
+.zb-wide:before{filter:none;transform:none;inset:0}
+.zb-wide:after{background:linear-gradient(270deg,color-mix(in srgb,var(--bg) 8%,transparent) 30%,color-mix(in srgb,var(--bg) 88%,transparent))}
+@media(min-width:700px){.zb-slide{min-height:clamp(240px,26vw,340px)}}

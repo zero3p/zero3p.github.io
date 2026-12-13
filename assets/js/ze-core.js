@@ -339,8 +339,11 @@ function zeBannerDraw(pool,byDl){
  list.forEach(function(i){
   var k=ITEMS.indexOf(i);if(k<0)return;
   var cat=TABS.filter(function(x){return x.id==i.c})[0]||CAT_ROWS.filter(function(x){return x.slug==i.c})[0]||{ar:i.c,en:i.c},ct=cat[lang]||cat.ar||cat.en||'';
-  slides+='<div class="zb-slide zb-game" style="--zb-bg:url(\''+esc(i.img)+'\')"><img class="zb-cover" loading="lazy" alt="" src="'+esc(i.img)+'"><div class="zb-txt"><span class="zb-kick">'+esc(ct)+(i.yr?' • '+esc(i.yr):'')+'</span><h2 dir="auto">'+esc(L?(i.a||i.n):i.n)+'</h2>'+(i.s?'<p dir="ltr">'+esc(i.s)+'</p>':'')+'<a class="zb-cta" href="'+gpUrl(k)+'" onclick="return gpGo('+k+')">'+(L?'تفاصيل وتحميل':'Details & download')+' <b>←</b></a></div></div>'});
+  slides+='<div class="zb-slide zb-game" data-k="'+k+'" style="--zb-bg:url(\''+esc(i.img)+'\')"><img class="zb-cover" loading="lazy" alt="" src="'+esc(i.img)+'"><div class="zb-txt"><span class="zb-kick">'+esc(ct)+(i.yr?' • '+esc(i.yr):'')+'</span><h2 dir="auto">'+esc(L?(i.a||i.n):i.n)+'</h2>'+(i.s?'<p dir="ltr">'+esc(i.s)+'</p>':'')+'<a class="zb-cta" href="'+gpUrl(k)+'" onclick="return gpGo('+k+')">'+(L?'تفاصيل وتحميل':'Details & download')+' <b>←</b></a></div></div>'});
  el.innerHTML='<div class="zb-track" tabindex="0">'+slides+'</div><button type="button" class="zb-arr zb-prev" aria-label="prev">›</button><button type="button" class="zb-arr zb-next" aria-label="next">‹</button><div class="zb-dots"></div>';
+ /* upgrade to wide IGDB screenshots when the game has them (existing game-media cache/function) */
+ [].forEach.call(el.querySelectorAll('.zb-game'),function(sl){var o=ITEMS[+sl.dataset.k];if(!o||typeof gmGet!=='function')return;
+  gmGet(o,function(m){var id=m&&m.shots&&m.shots[0];if(!id)return;var u=gmImg(id,'t_1080p'),im=new Image();im.referrerPolicy='no-referrer';im.onload=function(){sl.style.setProperty('--zb-bg',"url('"+u+"')");sl.classList.add('zb-wide')};im.src=u})});
  var tr=el.querySelector('.zb-track'),n=tr.children.length,dots=el.querySelector('.zb-dots'),cur=0,hold=false;
  dots.innerHTML=new Array(n+1).join('<i></i>');
  function sgn(){return getComputedStyle(tr).direction=='rtl'?-1:1}
