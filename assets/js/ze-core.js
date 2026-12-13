@@ -263,6 +263,7 @@ function render(){
 
  var homeMode=HOME_VIEW&&tab=='all'&&!q&&genreFilter=='all'&&sub=='all'&&srt=='def'&&!curPg();
  var hs=$('homeSections'),mainHome=$('main');
+ var zb0=$('zeBanner');if(zb0&&!homeMode)zb0.hidden=true;
  if(hs){
   if(homeMode){
    hs.hidden=false;if(mainHome)mainHome.style.display='none';
@@ -307,6 +308,7 @@ function render(){
    });
    hs.innerHTML=html||(LOADING?'<div class="home-loading" aria-busy="true"></div>':'<div class="home-empty">'+(lang=='ar'?'لا توجد ألعاب لعرضها حالياً.':'No games to show yet.')+'</div>');
    try{zeCarousels(hs)}catch(e){console.error('ZE carousel',e)}
+   try{zeBannerDraw(homePool,byDownloads)}catch(e){console.error('ZE banner',e)}
   }else{
    hs.hidden=true;hs.innerHTML='';if(mainHome)mainHome.style.display=curPg()?'none':'';
   }
@@ -320,6 +322,37 @@ function render(){
  drawPager(out.length,from,slice.length,pages);
  var rs=document.getElementById('recentlyVisited');if(rs)rs.remove();
  if(homeMode){var seen=RECENT.map(function(n){return ITEMS.filter(function(i){return i.n===n&&!i.archived&&i.c!=='theme'})[0]}).filter(Boolean).slice(0,8);if(seen.length){var box=document.createElement('section');box.id='recentlyVisited';box.className='recently-visited';box.innerHTML='<div class="home-section-head"><h3>◷ '+(lang=='ar'?'شوهدت مؤخراً':'Recently Visited')+'</h3><button type="button" onclick="clearRecent()">'+(lang=='ar'?'مسح الكل':'Clear')+'</button></div><div class="grid">'+seen.map(gameCard).join('')+'</div>';var pgr=$('pager');pgr.parentNode.insertBefore(box,pgr.nextSibling)}}
+}
+function zeBannerDraw(pool,byDl){
+ var el=$('zeBanner');if(!el)return;
+ var L=lang=='ar',seen={},list=[];
+ function add(i){if(i&&i.img&&!seen[i.n]&&list.length<6){seen[i.n]=1;list.push(i)}}
+ pool.filter(function(i){return i.featured}).forEach(add);
+ byDl.slice(0,8).forEach(add);
+ pool.slice(0,6).forEach(add);
+ var sig=(L?'a':'e')+'|'+list.map(function(i){return i.n}).join('|');
+ el.hidden=false;
+ if(el.dataset.sig===sig&&el.firstChild)return;
+ el.dataset.sig=sig;
+ if(window.__zbT){clearInterval(window.__zbT);window.__zbT=0}
+ var slides='<div class="zb-slide zb-art" style="--zb-bg:url(\'/assets/hero-art.webp\')"><div class="zb-txt"><span class="zb-kick">ZE ZERO</span><h2>'+(L?'جميع أقسام الألعاب':'All game categories')+'</h2><p>'+(L?'اختر منصتك المفضلة':'Pick your favourite platform')+'</p><button type="button" class="zb-cta" onclick="var t=document.querySelector(\'.ze-platforms\');if(t)t.scrollIntoView({behavior:\'smooth\'})">'+(L?'تصفح الأقسام':'Browse')+' <b>↓</b></button></div></div>';
+ list.forEach(function(i){
+  var k=ITEMS.indexOf(i);if(k<0)return;
+  var cat=TABS.filter(function(x){return x.id==i.c})[0]||CAT_ROWS.filter(function(x){return x.slug==i.c})[0]||{ar:i.c,en:i.c},ct=cat[lang]||cat.ar||cat.en||'';
+  slides+='<div class="zb-slide zb-game" style="--zb-bg:url(\''+esc(i.img)+'\')"><img class="zb-cover" loading="lazy" alt="" src="'+esc(i.img)+'"><div class="zb-txt"><span class="zb-kick">'+esc(ct)+(i.yr?' • '+esc(i.yr):'')+'</span><h2 dir="auto">'+esc(L?(i.a||i.n):i.n)+'</h2>'+(i.s?'<p dir="ltr">'+esc(i.s)+'</p>':'')+'<a class="zb-cta" href="'+gpUrl(k)+'" onclick="return gpGo('+k+')">'+(L?'تفاصيل وتحميل':'Details & download')+' <b>←</b></a></div></div>'});
+ el.innerHTML='<div class="zb-track" tabindex="0">'+slides+'</div><button type="button" class="zb-arr zb-prev" aria-label="prev">›</button><button type="button" class="zb-arr zb-next" aria-label="next">‹</button><div class="zb-dots"></div>';
+ var tr=el.querySelector('.zb-track'),n=tr.children.length,dots=el.querySelector('.zb-dots'),cur=0,hold=false;
+ dots.innerHTML=new Array(n+1).join('<i></i>');
+ function sgn(){return getComputedStyle(tr).direction=='rtl'?-1:1}
+ function go(i){i=(i+n)%n;tr.scrollTo({left:sgn()*i*tr.clientWidth,behavior:'smooth'})}
+ function mark(){cur=Math.round(Math.abs(tr.scrollLeft)/Math.max(1,tr.clientWidth));[].forEach.call(dots.children,function(d,x){d.className=x===cur?'on':''})}
+ tr.addEventListener('scroll',function(){window.requestAnimationFrame(mark)},{passive:true});
+ el.querySelector('.zb-prev').onclick=function(){go(cur-1)};el.querySelector('.zb-next').onclick=function(){go(cur+1)};
+ [].forEach.call(dots.children,function(d,x){d.onclick=function(){go(x)}});
+ ['mouseenter','touchstart','focusin'].forEach(function(ev){el.addEventListener(ev,function(){hold=true},{passive:true})});
+ ['mouseleave','touchend','focusout'].forEach(function(ev){el.addEventListener(ev,function(){hold=false},{passive:true})});
+ mark();
+ window.__zbT=setInterval(function(){if(hold||el.hidden||document.hidden)return;go(cur+1)},5500);
 }
 function zeCarousels(root){
  root.querySelectorAll('.home-section:not(.ze-platforms)').forEach(function(sec){
