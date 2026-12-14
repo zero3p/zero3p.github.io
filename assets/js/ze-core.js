@@ -926,9 +926,15 @@ function zeLgList(i){var a=lang=='ar',r=[];
  return r}
 function zeLg(i,x){var l=zeLgList(i);
  return l.length?'<div class="lgb'+(x?' lgb-x':'')+'">'+l.map(function(b){return '<span class="lg lg-'+b[0]+'">'+b[1]+'</span>'}).join('')+'</div>':''}
-/* Top platform strip: active categories only (same list as the category tabs). */
+/* Top platform strip: built ONLY from the site_categories rows loaded from Supabase (CAT_ROWS), active ones only,
+   never from the static TABS list. Until the rows are loaded (or if loading fails) only "all" is shown. */
+function zeStripItems(){
+ var all=(TABS||[]).filter(function(x){return x.id=='all'})[0]||{id:'all',ar:'الكل',en:'All'};
+ var rows=(CAT_ROWS||[]).filter(function(x){return x&&x.is_active===true&&x.slug&&['all','fav','new','recent','theme'].indexOf(x.slug)<0})
+  .map(function(x){return {id:x.slug,ar:x.name_ar||x.slug,en:x.name_en||x.name_ar||x.slug}});
+ return [all].concat(rows)}
 function zeStrip(){var el=document.getElementById('zeStrip');if(!el)return;
- var h=TABS.filter(function(x){return ['fav','new','recent','theme'].indexOf(x.id)<0}).map(function(x){
+ var h=zeStripItems().map(function(x){
   return '<button type="button" class="zst'+(x.id==tab&&!curPg()?' on':'')+'" data-id="'+x.id+'" style="--tc:'+(TC[x.id]||'#ef4444')+'" onclick="znReset();setTab(\''+x.id+'\')"><span class="zst-ic platform-icon">'+(plgTabImg(x.id)||platformIcon(x.id))+'</span><span>'+esc(x[lang]||x.ar)+'</span></button>'}).join('');
  if(el.getAttribute('data-h')!==h){el.innerHTML=h;el.setAttribute('data-h',h)}
  var on=el.querySelector('.zst.on');if(on&&on.scrollIntoView&&!el._zs){el._zs=1;try{el.scrollTo({left:on.offsetLeft-el.clientWidth/2+on.offsetWidth/2})}catch(e){}}}
