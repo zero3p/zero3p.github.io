@@ -232,7 +232,7 @@ footer{padding-bottom:100px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.cover{aspect-ratio:1.78/1}#mobileNav{display:none}}
 @media(min-width:1100px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
-/* ===== PSPKG-inspired ZE ZERO portal layout ===== */
+/* ===== reference-inspired ZE ZERO portal layout ===== */
 :root{--bg:#07111f;--bar:#0a1728;--card:#101f32;--bd:#263b53;--tx:#edf4fb;--mu:#9eafc3;--ac:#6916c7;--grad:linear-gradient(115deg,#7119d5,#570eaa)}
 body{background:linear-gradient(180deg,#0b1c30 0,#07111f 360px,var(--bg) 100%);font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
 .top{position:sticky;top:0;z-index:30;grid-template-columns:minmax(150px,1fr) auto auto auto;grid-template-areas:'logo account theme language' 'search search search search';background:rgba(7,17,31,.97);border-bottom:1px solid #263e58;box-shadow:0 8px 26px #0005;backdrop-filter:blur(16px)}
@@ -860,7 +860,7 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
 @media (prefers-reduced-motion:reduce){.as.on{animation:none}.atile,.ati,.ata,.aback{transition:none}}
 
 /* Original inline style block 5 */
-/* PSPKG-inspired homepage layout — scoped to homepage sections only */
+/* reference-inspired homepage layout — scoped to homepage sections only */
 #homeSections{width:100%;max-width:1320px;margin:0 auto;padding:10px clamp(12px,2.2vw,30px) 36px}
 #homeSections[hidden]{display:none!important}
 #homeSections .home-section{margin:24px 0 34px}
@@ -898,7 +898,7 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
  #homeSections .home-section .card .info .dl{font-size:10px;padding:3px 6px}
 }
 
-/* PSPKG-like game tile details, homepage only */
+/* reference-like game tile details, homepage only */
 #homeSections .home-section .card{position:relative;background:#110b2e;border:1px solid rgba(124,78,240,.55);border-radius:10px;overflow:hidden}
 #homeSections .home-section .card .cover{aspect-ratio:3/4!important}
 #homeSections .home-section .card .cover .cover-art{width:100%;height:100%;object-fit:cover}
@@ -937,7 +937,7 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
 #vsBox .ve-l{padding:7px;border:1px dashed var(--bd);border-radius:9px;background:var(--bg)}
 
 
-/* PSPKG-style covers: apply to the visible default homepage AND category/search results.
+/* reference-style covers: apply to the visible default homepage AND category/search results.
    Keep platform tabs, section order, and navigation untouched. */
 #main .grid,#homeSections .home-section .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 #main .card,#homeSections .home-section .card{min-width:0;position:relative;overflow:hidden;border:1px solid rgba(139,92,246,.48);border-radius:11px;background:#100b29;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
@@ -958,7 +958,7 @@ html[dir=rtl] .zs-go{transform:scaleX(-1)}
 /* reserve space while data loads (layout shift) */
 .home-loading{min-height:100vh}
 
-/* ===== PSPKG-style navy portal pass (2026-12-13) — presentation only ===== */
+/* ===== reference-style navy portal pass (2026-12-13) — presentation only ===== */
 :root{--zg:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 62%,#000));--bg:#050d1f;--bar:#07132a;--card:#0b1830;--bd:#1a2d54;--tx:#f1f6ff;--mu:#8fa3c7;--ac:#3b82f6;--grad:linear-gradient(135deg,#3b82f6,#1d4ed8 70%)}
 [data-theme=light]{--bg:#eef3fb;--bar:#fff;--card:#fff;--bd:#d5e0f2;--tx:#0d1b33;--mu:#566a8c;--ac:#2563eb}
 body{background:var(--bg)}
@@ -975,7 +975,7 @@ body{background:var(--bg)}
 #homeSections .home-section .card .pills .pl,#homeSections .home-section .card .pills .yr{background:rgba(37,99,235,.28)!important;border-color:rgba(96,165,250,.5)!important}
 #homeSections .home-section .card .ze-home-tag,#homeSections .home-section .card .ze-home-downloads{border-color:rgba(96,165,250,.5)}
 
-/* horizontal carousels (swipe) like PSPKG */
+/* horizontal carousels (swipe) like the reference */
 #homeSections .home-section:not(.ze-platforms) .grid{display:flex!important;grid-template-columns:none!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;gap:12px;padding:4px 2px 10px;-webkit-overflow-scrolling:touch}
 #homeSections .home-section:not(.ze-platforms) .grid::-webkit-scrollbar{display:none}
 #homeSections .home-section:not(.ze-platforms) .grid>.card{flex:0 0 clamp(138px,41vw,176px);scroll-snap-align:start}
@@ -1000,7 +1000,7 @@ body:has(#homeSections:not([hidden])) #tabs{display:none}
 .zero-benefits b,.zero-benefits span b{color:var(--ac)}
 
 /* ===== part 2: header, banner, buttons, section details ===== */
-/* nav row: text tabs with underline (PSPKG) */
+/* nav row: text tabs with underline (reference) */
 .zn a,.zn button{border-radius:0!important;background:none!important;box-shadow:none!important;font-weight:800}
 .zn .on{box-shadow:inset 0 -3px 0 var(--ac)!important;color:var(--ac)!important;background:none!important}
 .zn a:hover,.zn button:hover{transform:none;box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--ac) 55%,transparent)!important}
@@ -1052,7 +1052,7 @@ body:has(#homeSections:not([hidden])) #tabs{display:none}
 /* the header text nav row replaces the floating bottom bar (same destinations) */
 @media(max-width:999px){#mobileNav{display:none!important}}
 
-/* ===== part 3: main banner carousel (PSPKG-style) ===== */
+/* ===== part 3: main banner carousel (reference-style) ===== */
 .zero-hero[style*="display: none"]+.ze-banner{display:none!important}
 .ze-banner{position:relative;max-width:1320px;margin:14px auto 0;padding:0 clamp(12px,2.2vw,30px)}
 .ze-banner[hidden]{display:none!important}
