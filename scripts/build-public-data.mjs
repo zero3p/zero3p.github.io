@@ -20,6 +20,24 @@ const ENDPOINTS = {
 export function stableStringify(x) { return JSON.stringify(x); }
 export function revOf(body) { return crypto.createHash("sha1").update(stableStringify(body)).digest("hex").slice(0, 16); }
 
+const JWT_RE = /eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{5,}/;
+const SECRET_RE = /(service_role|sb_secret_|\bsk-[A-Za-z0-9]{16,}|-----BEGIN [A-Z ]*PRIVATE KEY)/;
+const PROTECTED_FIELDS = ["u", "tr", "ad", "ad2"]; // download-link fields: only the "@" / "#" placeholders may ever be published
+
+/** Fail closed: returns a list of reasons why this payload must NOT be published. */
+export function leakScan(body) {
+  const bad = [];
+  const text = JSON.stringify(body);
+  if (JWT_RE.test(text)) bad.push("a JWT-looking token is present");
+  if (SECRET_RE.test(text)) bad.push("a secret-looking string is present");
+  for (const r of body.items || []) {
+    const d = r.data || {};
+    for (const f of PROTECTED_FIELDS) if (typeof d[f] === "string" && /^[a-z][a-z0-9+.-]*:/i.test(d[f])) bad.push(`item ${r.id}: protected field "${f}" holds a real link`);
+    if (Array.isArray(d.links)) for (const l of d.links) if (l && typeof l.u === "string" && /^[a-z][a-z0-9+.-]*:/i.test(l.u)) bad.push(`item ${r.id}: a links[].u holds a real link`);
+  }
+  return bad;
+}
+
 /** Throws when the new data looks wrong; the caller then keeps the previous file untouched. */
 export function validate(next, prev) {
   if (!Array.isArray(next.items) || next.items.length < 1) throw new Error("items missing or empty");
@@ -27,6 +45,8 @@ export function validate(next, prev) {
   if (!next.items.some((r) => r.data.n)) throw new Error("no item has a name");
   if (!Array.isArray(next.categories) || next.categories.length < 1) throw new Error("categories missing or empty");
   if (!Array.isArray(next.logos)) throw new Error("logos missing");
+  const leaks = leakScan(next);
+  if (leaks.length) throw new Error("refusing to publish: " + leaks.slice(0, 3).join("; "));
   if (prev && Array.isArray(prev.items) && prev.items.length >= 20 && next.items.length < prev.items.length * 0.5) {
     throw new Error(`items dropped from ${prev.items.length} to ${next.items.length}; refusing to publish`);
   }

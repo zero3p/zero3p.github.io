@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { plan, validate, revOf, collect, HEARTBEAT_MS } from "../scripts/build-public-data.mjs";
+import { plan, validate, revOf, collect, leakScan, HEARTBEAT_MS } from "../scripts/build-public-data.mjs";
 
 const item = (id, n) => ({ id, data: { n, a: n, c: "ps4", img: "https://x.supabase.co/storage/v1/object/public/covers/a.jpg" } });
 const body = (k = 30) => ({
@@ -53,4 +53,17 @@ test("collect() reads items, categories, logos and the theme setting only", asyn
   const out = await collect(async (p) => { seen.push(p.split("?")[0]); return p.includes("site_settings") ? [{ value: { p: "red" } }] : []; });
   assert.deepEqual(seen.sort(), ["/rest/v1/items", "/rest/v1/platform_logos", "/rest/v1/site_categories", "/rest/v1/site_settings"]);
   assert.deepEqual(out.theme, { p: "red" });
+});
+
+test("leak scan: placeholders pass, real links / tokens never get published", () => {
+  const ok = body(); ok.items[0].data.u = "#"; ok.items[0].data.tr = "@"; ok.items[0].data.links = [{ t: "تحميل", u: "@" }];
+  assert.deepEqual(leakScan(ok), []);
+  const l1 = body(); l1.items[0].data.u = "https://mega.nz/file/x"; assert.ok(leakScan(l1).length);
+  const l2 = body(); l2.items[0].data.links = [{ t: "x", u: "https://example.com/f" }]; assert.ok(leakScan(l2).length);
+  const l3 = body(); l3.items[0].data.tr = "ftp://host/file"; assert.ok(leakScan(l3).length);
+  const jwt = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoic2VydmljZV9yb2xlIn0.abcdefghijk";
+  const l4 = body(); l4.items[0].data.d = "note " + jwt; assert.ok(leakScan(l4).length);
+  const l5 = body(); l5.theme = { x: "service_role" }; assert.ok(leakScan(l5).length);
+  assert.throws(() => plan(l1, null, NOW), /refusing to publish/);
+  assert.doesNotThrow(() => plan(ok, null, NOW));
 });

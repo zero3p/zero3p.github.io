@@ -34,6 +34,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/public.json
-          git diff --cached --quiet || git commit -m "Update public data"
-          git pull --rebase origin main
-          git push
+          git diff --cached --quiet && exit 0
+          git commit -m "Update public data"
+          # another workflow (game pages) may push at the same moment: rebase and retry a few times
+          for i in 1 2 3 4; do
+            git pull --rebase origin main && git push && exit 0
+            echo "push attempt $i failed, retrying"; sleep $((i * 7))
+          done
+          echo "could not push after 4 attempts; the next scheduled run will retry" && exit 1
