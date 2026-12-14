@@ -46,7 +46,9 @@ export function createHandler(env: Env, deps: Deps) {
       ? { apikey: env.secretKey }
       : { apikey: env.secretKey, Authorization: `Bearer ${env.secretKey}` };
 
-  let catalog: { keys: Set<string>; at: number } | null = null;
+  // lookup key (trimmed) -> canonical key exactly as the site computes it (ckey of the stored name)
+  let catalog: { keys: Map<string, string>; at: number } | null = null;
+  const inFlight = new Set<string>();
   const sameKey = new Map<string, number>();
   const perIp = new Map<string, number[]>();
 
@@ -61,10 +63,10 @@ export function createHandler(env: Env, deps: Deps) {
     });
   }
 
-  async function validKeys(): Promise<Set<string>> {
+  async function validKeys(): Promise<Map<string, string>> {
     const now = deps.now();
     if (catalog && now - catalog.at < LIMITS.catalogTtlMs) return catalog.keys;
-    const keys = new Set<string>();
+    const keys = new Map<string, string>();
     for (let page = 0; page < LIMITS.catalogMaxPages; page++) {
       const r = await deps.fetch(
         `${env.url}/rest/v1/items?select=n:data->>n,a:data->>archived&order=id.asc&limit=${LIMITS.catalogPage}&offset=${page * LIMITS.catalogPage}`,
@@ -74,7 +76,7 @@ export function createHandler(env: Env, deps: Deps) {
       const rows = await r.json();
       if (!Array.isArray(rows)) throw new Error("catalog_shape");
       for (const row of rows) {
-        if (row && typeof row.n === "string" && row.n && row.a !== "true") keys.add(ckey(row.n));
+        if (row && typeof row.n === "string" && row.n && row.a !== "true") { const k = ckey(row.n.trim()); if (k) keys.set(k, ckey(row.n)); }
       }
       if (rows.length < LIMITS.catalogPage) break;
     }
@@ -82,23 +84,26 @@ export function createHandler(env: Env, deps: Deps) {
     return keys;
   }
 
-  // Returns seconds to wait, or 0 if allowed. Records the hit when allowed.
-  function rateLimit(ip: string, key: string): number {
+  // Seconds to wait before this visitor may count this game again, or 0. Does NOT record anything.
+  function waitFor(ip: string, key: string): number {
     const now = deps.now();
     for (const [k, t] of sameKey) if (now - t > LIMITS.sameKeyMs) sameKey.delete(k);
-    const sk = ip + "|" + key;
-    const last = sameKey.get(sk);
+    const last = sameKey.get(ip + "|" + key);
     if (last !== undefined && now - last < LIMITS.sameKeyMs) return Math.ceil((LIMITS.sameKeyMs - (now - last)) / 1000);
     const hits = (perIp.get(ip) || []).filter((t) => now - t < LIMITS.perIpWindowMs);
-    if (hits.length >= LIMITS.perIpMax) {
-      perIp.set(ip, hits);
-      return Math.ceil((LIMITS.perIpWindowMs - (now - hits[0])) / 1000);
-    }
+    perIp.set(ip, hits);
+    if (hits.length >= LIMITS.perIpMax) return Math.ceil((LIMITS.perIpWindowMs - (now - hits[0])) / 1000);
+    return 0;
+  }
+
+  // Called only after the count was really saved in the database.
+  function record(ip: string, key: string) {
+    const now = deps.now();
+    const hits = (perIp.get(ip) || []).filter((t) => now - t < LIMITS.perIpWindowMs);
     hits.push(now);
     perIp.set(ip, hits);
-    sameKey.set(sk, now);
+    sameKey.set(ip + "|" + key, now);
     if (perIp.size > 5000) for (const [k, v] of perIp) if (!v.some((t) => now - t < LIMITS.perIpWindowMs)) perIp.delete(k);
-    return 0;
   }
 
   return async function handle(req: Request): Promise<Response> {
@@ -132,18 +137,33 @@ export function createHandler(env: Env, deps: Deps) {
 
     let keys: Set<string>;
     try { keys = await validKeys(); } catch (e) { log("download-counts catalog failed:", e instanceof Error ? e.message : "error"); return json({ error: "catalog_unavailable" }, 502); }
-    if (!keys.has(key)) return json({ error: "unknown_game" }, 404);
+    const canonical = keys.get(key);
+    if (!canonical) return json({ error: "unknown_game" }, 404);
 
     const ip = clientIp(req);
-    const wait = rateLimit(ip, key);
-    if (wait > 0) return json({ error: "rate_limited", retry_after: wait }, 429, { "Retry-After": String(wait) });
-
-    const response = await deps.fetch(`${env.url}/rest/v1/rpc/increment_download_count`, {
-      method: "POST",
-      headers: { ...hdr(), "Content-Type": "application/json" },
-      body: JSON.stringify({ p_game_key: key }),
-    });
+    const slot = ip + "|" + canonical;
+    const wait = waitFor(ip, canonical);
+    // A request for the same visitor+game already being saved counts as a repeat (blocks double-clicks racing).
+    if (wait > 0 || inFlight.has(slot)) {
+      const w = wait || 1;
+      return json({ error: "rate_limited", retry_after: w }, 429, { "Retry-After": String(w) });
+    }
+    inFlight.add(slot);
+    let response: Response;
+    try {
+      response = await deps.fetch(`${env.url}/rest/v1/rpc/increment_download_count`, {
+        method: "POST",
+        headers: { ...hdr(), "Content-Type": "application/json" },
+        body: JSON.stringify({ p_game_key: canonical }),
+      });
+    } catch (e) {
+      inFlight.delete(slot);
+      log("download count increment failed:", e instanceof Error ? e.message : "error");
+      return json({ error: "increment_failed" }, 502);
+    }
+    inFlight.delete(slot);
     if (!response.ok) { log("download count increment failed", response.status, safe(await response.text())); return json({ error: "increment_failed" }, 502); }
+    record(ip, canonical); // consume the limits only after a successful save
     return json({ ok: true, count: Number(await response.json()) || 0 });
   };
 }

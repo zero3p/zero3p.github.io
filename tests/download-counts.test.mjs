@@ -6,6 +6,7 @@ const PUB = "pub-key";
 function setup(items, opts = {}) {
   let t = 1_000_000, pages = [], incs = [], catalogCalls = 0, counts = {};
   const fetchMock = async (url, init = {}) => {
+    if (String(url).includes("/rpc/") && opts.failRpc && opts.failRpc.n-- > 0) return new Response("db down", { status: 500 });
     const u = String(url);
     if (u.includes("/rest/v1/items")) {
       catalogCalls++; const q = new URL(u).searchParams;
@@ -131,4 +132,48 @@ test("errors are logged without keys or secrets", async () => {
   assert.equal(r.status, 502);
   const out = logs.join("\n"); assert.ok(out.includes("500")); assert.ok(!out.includes("SUPERSECRET")); assert.ok(!out.includes("eyJhbGci"));
   assert.ok(!(await r.clone().text()).includes("SUPERSECRET"));
+});
+
+test("failed save does not consume the limits; retry right away is counted once", async () => {
+  const opts = { failRpc: { n: 2 } }; const s = setup(items, opts);
+  assert.equal((await s.post("G1")).status, 502);
+  assert.equal((await s.post("G1")).status, 502);
+  assert.equal(s.incs.length, 0);
+  assert.equal((await s.post("G1")).status, 200);       // retry succeeded immediately
+  assert.equal((await s.post("G1")).status, 429);        // now the 30s limit applies
+  assert.equal(s.incs.length, 1);
+});
+test("failed saves do not count toward the per-minute cap", async () => {
+  const opts = { failRpc: { n: 40 } }; const s = setup(items, opts);
+  for (let i = 0; i < 40; i++) assert.equal((await s.post("G" + (i % 40))).status, 502);
+  assert.equal((await s.post("G1")).status, 200);
+});
+test("network error on save also leaves limits untouched", async () => {
+  let boom = true;
+  const h = createHandler({ url: "u", publishableKey: PUB, secretKey: "sb_secret_z" }, { now: () => 1, log: () => {}, fetch: async (u) => {
+    if (String(u).includes("/rpc/")) { if (boom) { boom = false; throw new Error("net"); } return new Response("7"); }
+    return new Response(JSON.stringify([{ n: "G1", a: null }])); } });
+  const p = () => h(new Request("https://f/x", { method: "POST", headers: { origin: SITE_ORIGIN, apikey: PUB, "cf-connecting-ip": "1.2.3.4" }, body: JSON.stringify({ key: "G1" }) }));
+  assert.equal((await p()).status, 502); assert.equal((await p()).status, 200);
+});
+test("two simultaneous requests for the same visitor+game count once", async () => {
+  const s = setup(items); const [a, b] = await Promise.all([s.post("G1"), s.post("G1")]);
+  assert.deepEqual([a.status, b.status].sort(), [200, 429]); assert.equal(s.incs.length, 1);
+});
+const padded = [{ n: "Pad Game ", a: null }, { n: " Lead.Dot", a: null }, { n: "Plain", a: null }];
+test("catalog trims names: padded game is accepted and counted under the site's own key", async () => {
+  const s = setup(padded);
+  assert.equal((await s.post("Pad Game ")).status, 200);          // site sends ckey(name) untrimmed
+  assert.equal((await s.post("Pad Game", { ip: "2.2.2.2" })).status, 200); // trimmed form also valid
+  assert.deepEqual(s.incs, ["Pad Game ", "Pad Game "]);           // stored exactly as site reads it
+  assert.equal((await s.post(" Lead_Dot", { ip: "3.3.3.3" })).status, 200);
+  assert.equal(s.incs[2], " Lead_Dot");
+  assert.equal(ckey(" Lead.Dot"), " Lead_Dot");
+});
+test("trimming does not loosen validation", async () => {
+  const s = setup(padded);
+  assert.equal((await s.post("pad game")).status, 404);
+  assert.equal((await s.post("Pad  Game")).status, 404);
+  assert.equal((await s.post("   ")).status, 400);
+  assert.equal((await s.post("Plain")).status, 200);
 });
