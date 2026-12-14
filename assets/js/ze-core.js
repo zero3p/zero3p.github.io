@@ -1000,7 +1000,7 @@ try{znUI()}catch(e){}
 function plgSrc(p){var u=p&&p.logo_url;if(!u)return '';return p.updated_at?u+(u.indexOf('?')<0?'?':'&')+'v='+encodeURIComponent(p.updated_at):u}
 var PLG_T=0;
 function plgRefresh(){if(!SB_URL)return;PLG_T=Date.now();try{plgLoad()}catch(e){}try{loadCategories()}catch(e){}}
-setInterval(function(){if(!document.hidden)plgRefresh()},180000);
+setInterval(function(){if(!document.hidden)plgRefresh()},300000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-PLG_T>60000)plgRefresh()});
 function plvMsg(h){var o=$('plvOut');if(o)o.innerHTML=h}
 function plgVisitorCheck(){
@@ -1134,7 +1134,7 @@ function thmApply(t){
 }
 function thmLoad(force){
  if(!SB_URL)return;
- fetch(SB_URL+'/rest/v1/site_settings?select=value&key=eq.site_theme',{headers:sbH(),cache:'no-store'}).then(function(r){return r.ok?r.json():[]}).then(function(rows){
+ zePublic().then(function(j){return j?(j.theme==null?[]:[{value:j.theme}]):fetch(SB_URL+'/rest/v1/site_settings?select=value&key=eq.site_theme',{headers:sbH(),cache:'no-store'}).then(function(r){return r.ok?r.json():[]})}).then(function(rows){
   if(THM.dirty&&!force)return;
   var t=thmClean(rows&&rows[0]&&rows[0].value);
   THM.cur=t;THM.saved=t?JSON.stringify(t):'';
@@ -1242,7 +1242,7 @@ function thmImage(inp){
  im.src=u
 }
 setTimeout(function(){thmLoad(false)},0);
-setInterval(function(){if(!document.hidden)thmLoad(false)},180000);
+setInterval(function(){if(!document.hidden)thmLoad(false)},300000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-THM.t>60000){THM.t=Date.now();thmLoad(false)}});
 
 /* ===== ألواني: تخصيص ألوان لكل زائر (localStorage فقط، لا كتابة على الخادم) ===== */
@@ -1337,7 +1337,19 @@ function footUI(){$('fnav').innerHTML=['home','about','privacy','contact','terms
 window.addEventListener('hashchange',function(){render();window.scrollTo(0,0);openFromHash()});
 /* ===== Dynamic categories ===== */
 function catHeaders(tok){var h={apikey:SB_KEY,'Content-Type':'application/json','Prefer':'return=representation'};if(tok)h.Authorization='Bearer '+tok;return h}
-function loadCategories(){if(!SB_URL)return;fetch(SB_URL+'/rest/v1/site_categories?select=slug,name_ar,name_en,color,sort_order,is_active&order=sort_order.asc',{headers:sbH(),cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){CAT_ROWS=rows||[];TABS=BASE_TABS.concat(CAT_ROWS.filter(function(x){return x.is_active}).map(function(x){return {id:x.slug,ar:x.name_ar,en:x.name_en}}));if(!CAT_ROWS.some(function(x){return /^xbox/i.test(x.slug)})){var _xi=TABS.map(function(x){return x.id}).indexOf('x360');TABS.splice(_xi>-1?_xi:TABS.length,0,{id:'xbox',ar:'Xbox',en:'Xbox'})}CAT_ROWS.forEach(function(x){if(x.color)COL[x.slug]=[x.color,'#17112b']});refreshCategorySelect();render();if(isAdmin())drawCategoryList()}).catch(function(){/* Keep built-in tabs if category table has not been installed yet. */})}
+/* Public catalogue copy served by the CDN (data/public.json, built by scripts/build-public-data.mjs). Visitors read it instead of
+   querying the database on every visit; staff sessions and ANY problem (missing, malformed, older than 48 h) fall back to the live queries. */
+var ZP={p:null,t:0,MAX:48*3600*1000};
+function zePublic(){
+ if(!SB_URL||sess())return Promise.resolve(null);
+ if(ZP.p&&Date.now()-ZP.t<45000)return ZP.p;
+ ZP.t=Date.now();
+ ZP.p=fetch('/data/public.json',{cache:'default'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+  var at=j&&Date.parse(j.at);
+  if(!j||j.v!==1||!Array.isArray(j.items)||!j.items.length||!Array.isArray(j.categories)||!j.categories.length||!isFinite(at)||Date.now()-at>ZP.MAX)return null;
+  return j}).catch(function(){return null});
+ return ZP.p}
+function loadCategories(){if(!SB_URL)return;zePublic().then(function(j){return j&&j.categories||fetch(SB_URL+'/rest/v1/site_categories?select=slug,name_ar,name_en,color,sort_order,is_active&order=sort_order.asc',{headers:sbH(),cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}).then(function(rows){CAT_ROWS=rows||[];TABS=BASE_TABS.concat(CAT_ROWS.filter(function(x){return x.is_active}).map(function(x){return {id:x.slug,ar:x.name_ar,en:x.name_en}}));if(!CAT_ROWS.some(function(x){return /^xbox/i.test(x.slug)})){var _xi=TABS.map(function(x){return x.id}).indexOf('x360');TABS.splice(_xi>-1?_xi:TABS.length,0,{id:'xbox',ar:'Xbox',en:'Xbox'})}CAT_ROWS.forEach(function(x){if(x.color)COL[x.slug]=[x.color,'#17112b']});refreshCategorySelect();render();if(isAdmin())drawCategoryList()}).catch(function(){/* Keep built-in tabs if category table has not been installed yet. */})}
 function drawCategoryList(){var el=$('catList');if(!el||!isAdmin())return;el.innerHTML=CAT_ROWS.map(function(c){return '<div class="li"><span>'+esc(c.name_ar)+' · '+esc(c.slug)+(c.is_active?'':' · مؤرشف')+'</span><button class="btn g" onclick="editCategory(\''+esc(c.slug)+'\')">تعديل</button><button class="btn '+(c.is_active?'d':'g')+'" onclick="toggleCategory(\''+esc(c.slug)+'\','+(!c.is_active)+')">'+(c.is_active?'أرشفة':'استرجاع')+'</button></div>'}).join('')||'<small style="color:var(--mu)">شغّل كود إعداد الأقسام في Supabase أولاً</small>'}
 function editCategory(id){if(!isAdmin())return toast(NOPERM);var c=CAT_ROWS.filter(function(x){return x.slug===id})[0];if(!c)return;$('catId').value=c.slug;$('catAr').value=c.name_ar;$('catEn').value=c.name_en;$('catOrder').value=c.sort_order||50}
 function saveCategory(){if(!isAdmin())return toast(NOPERM);var id=$('catId').value.trim().toLowerCase(),ar=$('catAr').value.trim(),en=$('catEn').value.trim(),ord=parseInt($('catOrder').value,10)||50;if(!/^[a-z0-9_-]{2,32}$/.test(id)||['all','fav','new','top','recent'].indexOf(id)>-1||!ar||!en)return toast('اكتب معرّفاً صالحاً واسم القسم باللغتين');if(!SB_URL)return toast('يلزم ربط قاعدة البيانات');guard('admin').then(sbTok).then(function(tok){return fetch(SB_URL+'/rest/v1/site_categories?on_conflict=slug',{method:'POST',headers:Object.assign(catHeaders(tok),{'Prefer':'resolution=merge-duplicates,return=representation'}),body:JSON.stringify({slug:id,name_ar:ar,name_en:en,sort_order:ord,is_active:true})})}).then(function(r){if(!r.ok)return r.text().then(function(t){throw t});var _lg=catLgTake();$('catId').value=$('catAr').value=$('catEn').value='';catLgPvDraw();loadCategories();toast('تم حفظ القسم');catLgApply(id,ar,en,_lg)}).catch(function(e){if(e==='perm')return;toast('فشل حفظ القسم: '+String(e).slice(0,100))})}
@@ -1376,8 +1388,7 @@ function sbLoad(){
   if(seq!==SB_LOAD_SEQ)return;
   var ctl=typeof AbortController!=='undefined'?new AbortController():null;
   var timer=ctl?setTimeout(function(){ctl.abort()},18000):null;
-  fetch(SB_URL+'/rest/v1/items?select=id,data&order=id.desc',{headers:sbH(),cache:'no-store',signal:ctl?ctl.signal:undefined})
-   .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+  (n===0?zePublic().then(function(j){return j&&j.items}):Promise.resolve(null)).then(function(snap){return snap||fetch(SB_URL+'/rest/v1/items?select=id,data&order=id.desc',{headers:sbH(),cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})})
    .then(function(rows){
     if(seq!==SB_LOAD_SEQ)return;
     if(!Array.isArray(rows)||!rows.length)throw new Error('empty items response');
@@ -1938,7 +1949,7 @@ function plgDet(o){
 function plgLoad(cb){
  if(!SB_URL)return;
  var go=function(tok){return fetch(SB_URL+'/rest/v1/platform_logos?select=id,slug,name,name_en,logo_url,logo_path,logo_mime,is_active,sort_order,updated_at&order=sort_order.asc,id.asc',{headers:sbH(tok),cache:'no-store'})};
- var p=sess()?sbTok().then(go,function(){return go()}):go();
+ var p=zePublic().then(function(j){return j&&Array.isArray(j.logos)?{ok:true,json:function(){return Promise.resolve(j.logos)}}:(sess()?sbTok().then(go,function(){return go()}):go())});
  p.then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(rows){
   PLG.rows=Array.isArray(rows)?rows:[];PLG.by={};
   PLG.rows.forEach(function(x){if(x&&typeof x.slug==='string')PLG.by[x.slug]=x});

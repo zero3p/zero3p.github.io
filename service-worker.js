@@ -1,7 +1,7 @@
 /* ZE ZERO Service Worker */
 'use strict';
 
-const CACHE_NAME = 'ze-zero-pwa-v17';
+const CACHE_NAME = 'ze-zero-pwa-v18';
 const APP_SHELL = ['/', '/index.html', '/logo.png', '/assets/hero-art2.webp', '/assets/hero-art.webp', '/assets/sample-app.jpg'];
 
 self.addEventListener('install', event => {
@@ -28,6 +28,8 @@ self.addEventListener('fetch', event => {
 
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/functions/') || url.pathname.startsWith('/rest/')) return;
+  /* public catalogue copy: always let the browser/CDN HTTP cache decide (never serve a frozen copy from the SW cache) */
+  if (url.pathname.startsWith('/data/')) return;
 
   if (request.destination === 'script' || request.destination === 'style') {
     event.respondWith(

@@ -1,0 +1,90 @@
+// Builds data/public.json: a read-only copy of the PUBLIC catalogue data (the same rows the browser already
+// receives anonymously from Supabase) so visitors can load it from the CDN instead of querying the database.
+// No user data, comments, tokens or private settings are included. Never overwrites a good file with a bad one.
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+export const OUT_FILE = path.join(ROOT, "data", "public.json");
+export const HEARTBEAT_MS = 6 * 3600 * 1000; // refresh the timestamp at least every 6 h even if nothing changed
+
+const ENDPOINTS = {
+  items: "/rest/v1/items?select=id,data&order=id.desc",
+  categories: "/rest/v1/site_categories?select=slug,name_ar,name_en,color,sort_order,is_active&order=sort_order.asc",
+  logos: "/rest/v1/platform_logos?select=id,slug,name,name_en,logo_url,logo_path,logo_mime,is_active,sort_order,updated_at&order=sort_order.asc,id.asc",
+  theme: "/rest/v1/site_settings?select=value&key=eq.site_theme",
+};
+
+export function stableStringify(x) { return JSON.stringify(x); }
+export function revOf(body) { return crypto.createHash("sha1").update(stableStringify(body)).digest("hex").slice(0, 16); }
+
+/** Throws when the new data looks wrong; the caller then keeps the previous file untouched. */
+export function validate(next, prev) {
+  if (!Array.isArray(next.items) || next.items.length < 1) throw new Error("items missing or empty");
+  if (!next.items.every((r) => r && Number.isFinite(Number(r.id)) && r.data && typeof r.data === "object")) throw new Error("items have an unexpected shape");
+  if (!next.items.some((r) => r.data.n)) throw new Error("no item has a name");
+  if (!Array.isArray(next.categories) || next.categories.length < 1) throw new Error("categories missing or empty");
+  if (!Array.isArray(next.logos)) throw new Error("logos missing");
+  if (prev && Array.isArray(prev.items) && prev.items.length >= 20 && next.items.length < prev.items.length * 0.5) {
+    throw new Error(`items dropped from ${prev.items.length} to ${next.items.length}; refusing to publish`);
+  }
+}
+
+export async function collect(fetchJson) {
+  const [items, categories, logos, theme] = await Promise.all([
+    fetchJson(ENDPOINTS.items), fetchJson(ENDPOINTS.categories), fetchJson(ENDPOINTS.logos), fetchJson(ENDPOINTS.theme),
+  ]);
+  return {
+    items,
+    categories,
+    logos,
+    theme: Array.isArray(theme) && theme[0] && theme[0].value !== undefined ? theme[0].value : null,
+  };
+}
+
+/** Returns { file, changed } where file is the JSON text to write (or null when nothing must be written). */
+export function plan(body, prev, now = Date.now()) {
+  validate(body, prev);
+  const rev = revOf(body);
+  const prevAt = prev && Date.parse(prev.at);
+  const fresh = prev && prev.rev === rev && Number.isFinite(prevAt) && now - prevAt < HEARTBEAT_MS;
+  if (fresh) return { file: null, changed: false, rev };
+  const out = { v: 1, rev, at: new Date(now).toISOString(), ...body };
+  return { file: JSON.stringify(out), changed: !prev || prev.rev !== rev, rev };
+}
+
+function supabaseOrigin() {
+  const raw = (process.env.SUPABASE_URL || "").trim();
+  const u = new URL(raw);
+  if (u.protocol !== "https:" || !u.hostname.endsWith(".supabase.co")) throw new Error("SUPABASE_URL must be an https *.supabase.co URL");
+  return u.origin;
+}
+
+async function main() {
+  const origin = supabaseOrigin();
+  const key = (process.env.SUPABASE_KEY || "").trim();
+  if (!key) throw new Error("Missing SUPABASE_KEY");
+  try { // a legacy JWT key must be the public "anon" key: a service key would read rows that visitors can not
+    const part = key.split(".")[1];
+    if (part && JSON.parse(Buffer.from(part, "base64url").toString("utf8")).role !== "anon") throw new Error("SUPABASE_KEY is not the public anon key; refusing to build public data");
+  } catch (e) { if (/anon key/.test(e.message)) throw e; }
+  const fetchJson = async (p) => {
+    const r = await fetch(origin + p, { headers: { apikey: key, Authorization: `Bearer ${key}` } });
+    if (!r.ok) throw new Error(`Supabase HTTP ${r.status} for ${p.split("?")[0]}`);
+    return r.json();
+  };
+  let prev = null;
+  try { prev = JSON.parse(fs.readFileSync(OUT_FILE, "utf8")); } catch { /* first run */ }
+  const body = await collect(fetchJson);
+  const res = plan(body, prev);
+  if (!res.file) { console.log(`public data unchanged (rev ${res.rev})`); return; }
+  fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
+  fs.writeFileSync(OUT_FILE, res.file);
+  console.log(`public data written: rev ${res.rev}, ${body.items.length} items, ${body.categories.length} categories, ${body.logos.length} logos, changed=${res.changed}`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((e) => { console.error("build-public-data failed:", e.message); process.exit(1); });
+}

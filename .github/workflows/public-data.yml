@@ -1,0 +1,39 @@
+name: Publish Public Data
+
+# Keeps data/public.json (CDN copy of the public catalogue) in sync with Supabase.
+# It only commits when the content really changed (or once every 6 h as a heartbeat),
+# so it stays far below GitHub Pages' soft limit of 10 builds per hour.
+
+concurrency:
+  group: ze-zero-public-data
+  cancel-in-progress: false
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/10 * * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build public data
+        run: node scripts/build-public-data.mjs
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+      - name: Commit when changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/public.json
+          git diff --cached --quiet || git commit -m "Update public data"
+          git pull --rebase origin main
+          git push
