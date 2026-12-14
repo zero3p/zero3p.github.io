@@ -289,6 +289,7 @@ function render(){
    html+=homeSection(lang=='ar'?'🔥 الأكثر تحميلاً':'🔥 Most downloaded',byDownloads,"homeBrowse('dl')",null,'home-most-viewed');
    var arabicGames=homePool.filter(function(i){return i.l==='ar'});
    ['ps5','ps4','ps3'].forEach(function(id){
+    if(!zeCatOn(id))return;
     var cat=TABS.filter(function(x){return x.id===id})[0]||CAT_ROWS.filter(function(x){return x.slug===id})[0];
     var catName=cat?(cat[lang]||cat.ar||cat.en):id.toUpperCase();
     var games=homePool.filter(function(i){return i.c===id});
@@ -296,14 +297,14 @@ function render(){
     html+=homeSection(esc(catName)+'<span class="ze-tag ze-tag-new">'+(lang=='ar'?'جديدة':'New')+'</span>',games,"setTab('"+id+"')");
     html+=homeSection(esc(catName)+'<span class="ze-tag ze-tag-ar">'+(lang=='ar'?'عربي':'Arabic')+'</span>',arGames,"homeBrowse('def','ar')");
    });
-   var ps2Arabic=homePool.filter(function(i){return i.c==='ps2'&&i.l==='ar'});
+   var ps2Arabic=zeCatOn('ps2')?homePool.filter(function(i){return i.c==='ps2'&&i.l==='ar'}):[];
    html+=homeSection('PS2<span class="ze-tag ze-tag-ar">'+(lang=='ar'?'عربي':'Arabic')+'</span>',ps2Arabic,"setTab('ps2')");
    html+=homeSection(lang=='ar'?'الألعاب المعربة جديدة':'New Arabic games',arabicGames.slice().sort(function(a,b){return ITEMS.indexOf(b)-ITEMS.indexOf(a)}),"homeBrowse('def','ar')");
    html+=homeSection(lang=='ar'?'الألعاب المعربة الأكثر تحميلاً':'Popular Arabic games',arabicGames.slice().sort(function(a,b){return (counts[ckey(b.n)]||0)-(counts[ckey(a.n)]||0)}),"homeBrowse('dl','ar')");
 
    ['psp','pc','xbox','x360','emu','app','theme'].forEach(function(id){
     var cat=TABS.filter(function(x){return x.id===id})[0]||CAT_ROWS.filter(function(x){return x.slug===id})[0];
-    var games=homePool.filter(function(i){return i.c===id});
+    var games=zeCatOn(id)?homePool.filter(function(i){return i.c===id}):[];
     if(games.length)html+=homeSection(cat?(cat[lang]||cat.ar||cat.en):id.toUpperCase(),games,"setTab('"+id+"')");
    });
    html=html||(LOADING?'<div class="home-loading" aria-busy="true"></div>':'<div class="home-empty">'+(lang=='ar'?'لا توجد ألعاب لعرضها حالياً.':'No games to show yet.')+'</div>');
@@ -313,14 +314,14 @@ function render(){
     /* identical content: keep the existing DOM, carousels and banner as they are */
    }else if(hs._zeH&&hs.children.length&&Date.now()-(hs._zeT||0)<250){
     /* a burst of data-load renders: rebuild once, shortly after the last one */
-    clearTimeout(hs._zeQ);hs._zeQ=setTimeout(function(){try{render()}catch(e){console.error(e)}},260);
+    if(!hs._zeQ)hs._zeQ=setTimeout(function(){hs._zeQ=0;try{render()}catch(e){console.error(e)}},260);
    }else{
-    hs.innerHTML=html;hs._zeH=html;hs._zeT=Date.now();
+    clearTimeout(hs._zeQ);hs._zeQ=0;hs.innerHTML=html;hs._zeH=html;hs._zeT=Date.now();
     try{zeCarousels(hs)}catch(e){console.error('ZE carousel',e)}
     try{zeBannerDraw(homePool,byDownloads)}catch(e){console.error('ZE banner',e)}
    }
   }else{
-   hs.hidden=true;hs.innerHTML='';hs._zeH='';clearTimeout(hs._zeQ);if(mainHome)mainHome.style.display=curPg()?'none':'';
+   hs.hidden=true;hs.innerHTML='';hs._zeH='';clearTimeout(hs._zeQ);hs._zeQ=0;if(mainHome)mainHome.style.display=curPg()?'none':'';
   }
  }
  window.homeBrowse=function(sort,language){HOME_VIEW=false;tab='all';srt=sort||'def';sub=language||'all';render();if(mainHome)mainHome.scrollIntoView({behavior:'smooth',block:'start'})};
@@ -926,6 +927,11 @@ veDraw();
 
 
 var ZN_L={ar:['الرئيسية','الأقسام','المفضلة','الأكثر تحميلاً','اتصل بنا','بحث'],en:['Home','Categories','Favorites','Top downloads','Contact','Search']};
+/* Is a platform enabled in site_categories? Used so the home never shows a section/button of a disabled category.
+   Before the categories load (or if the request failed) only the platforms that are enabled by default are assumed. */
+function zeCatOn(id){
+ if(CAT_ROWS&&CAT_ROWS.length)return CAT_ROWS.some(function(x){return x&&x.slug===id&&x.is_active===true});
+ return ['ps5','ps4','ps3','emu','app','theme'].indexOf(id)>-1}
 function zeCatOf(i){var cat=TABS.filter(function(x){return x.id==i.c})[0]||CAT_ROWS.filter(function(x){return x.slug==i.c})[0]||{ar:i.c,en:i.c};return cat[lang]||cat.ar||cat.en}
 /* Language badges — taken only from real item data: l=ar, l=en, and an existing translation link (tr). */
 function zeLgList(i){var a=lang=='ar',r=[];

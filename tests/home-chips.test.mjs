@@ -54,3 +54,24 @@ test("chips navigate with setTab and respect the language", () => {
   assert.ok(en.html.includes("PS5 EN") && en.html.includes(">Arabic<"));
   assert.ok(run({ rows: ROWS }).html.includes(">المعربة<"));
 });
+
+// zeCatOn(): home sections (PS2 عربي, PSP, PC, ...) must follow site_categories.is_active.
+const ca = src.indexOf("function zeCatOn(id){");
+const cb = src.indexOf("function zeCatOf(i){");
+assert.ok(ca > 0 && cb > ca, "zeCatOn source not found");
+const catOn = (rows, id) => { const ctx = { CAT_ROWS: rows }; vm.createContext(ctx); return vm.runInContext(src.slice(ca, cb) + `\nzeCatOn(${JSON.stringify(id)});`, ctx); };
+
+test("home sections follow the activation state in site_categories", () => {
+  assert.equal(catOn(ROWS, "ps2"), false);
+  assert.equal(catOn(ROWS, "psp"), false);
+  assert.equal(catOn(ROWS, "ps4"), true);
+  assert.equal(catOn(ROWS.map((r) => r.slug === "ps2" ? { ...r, is_active: true } : r), "ps2"), true);
+  assert.equal(catOn(ROWS.map((r) => r.slug === "ps4" ? { ...r, is_active: "true" } : r), "ps4"), false, "only a real true enables");
+  assert.equal(catOn(ROWS.filter((r) => r.slug !== "emu"), "emu"), false, "missing row means off once categories are loaded");
+});
+
+test("before categories load only the default-enabled platforms are assumed", () => {
+  assert.equal(catOn([], "ps2"), false);
+  assert.equal(catOn([], "psp"), false);
+  assert.equal(catOn([], "ps4"), true);
+});
