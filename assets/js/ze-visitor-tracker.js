@@ -69,7 +69,30 @@
   }
   window.addEventListener('hashchange',trackCurrent);
   window.addEventListener('popstate',trackCurrent);
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)ping()});
+  /* Presence heartbeat. The admin "online now" counter counts sessions seen in the last 5 minutes, so a ping every ~2 minutes keeps
+     it exact (one missed ping still stays inside the window) while sending about half the requests of the old 60 s interval.
+     Pings are jittered (no synchronized bursts), skipped while the tab is hidden, and stop after 20 minutes without any user
+     interaction; the next interaction resumes them immediately. */
+  var PING_MS=120000, JITTER_MS=15000, IDLE_MS=20*60000, MIN_GAP_MS=60000;
+  var lastPing=0, lastActive=Date.now(), pingTimer=0;
+  function sendPing(){
+    if(document.hidden)return;
+    if(Date.now()-lastActive>IDLE_MS)return;
+    if(Date.now()-lastPing<MIN_GAP_MS)return;
+    lastPing=Date.now();ping();
+  }
+  function schedule(){
+    clearTimeout(pingTimer);
+    pingTimer=setTimeout(function(){sendPing();schedule()},PING_MS+Math.round((Math.random()*2-1)*JITTER_MS));
+  }
+  function active(){
+    var idle=Date.now()-lastActive>IDLE_MS;
+    lastActive=Date.now();
+    if(idle)sendPing();
+  }
+  ['pointerdown','keydown','touchstart','scroll'].forEach(function(t){window.addEventListener(t,active,{passive:true})});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){lastActive=Date.now();sendPing()}});
   trackCurrent();
-  window.setInterval(function(){if(!document.hidden)ping()},60000);
+  lastPing=Date.now();
+  schedule();
 })();
