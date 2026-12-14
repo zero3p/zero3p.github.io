@@ -237,6 +237,7 @@ function render(){
  var L=T[lang];
  $('lang').textContent=L.sw;$('q').placeholder=L.s;$('ttl').textContent=L.t;$('fcp').textContent=L.f;footUI();pageUI();thUI();tgUI();accUI();
  $('tabs').innerHTML=TABS.filter(function(x){return ['fav','new','recent','theme'].indexOf(x.id)<0}).map(function(x){return '<button data-id="'+x.id+'" class="tab'+(x.id==tab?' on':'')+'" style="--tc:'+(TC[x.id]||'#a855f7')+'" onclick="setTab(\''+x.id+'\')"><span class="platform-icon">'+(plgTabImg(x.id)||platformIcon(x.id))+'</span><span>'+esc(x[lang])+'</span></button>'}).join('');
+ try{zeStrip()}catch(e){console.error('ZE strip',e)}
  var mn=['mn-home','mn-games','mn-fav','mn-recent','mn-settings'];mn.forEach(function(id){var el=$(id);if(el)el.classList.remove('on')});var activeNav=tab=='fav'?'mn-fav':srt=='dl'?'mn-recent':tab=='all'?'mn-games':'mn-games';if($(activeNav))$(activeNav).classList.add('on');
  $('sel').innerHTML=SEL.map(function(x){return '<option value="'+x.id+'"'+(x.id==sub?' selected':'')+'>'+x[lang]+'</option>'}).join('');
  var gf=$('genreFilter');if(gf){var gs=['all','أكشن','مغامرات','رعب','رياضة','سباق','قتال','عالم مفتوح','RPG','ألغاز','محاكاة','Action','Adventure','Horror','Sports','Racing','Fighting','Open World','Puzzle','Simulation'];gf.innerHTML=gs.map(function(x){return '<option value="'+esc(x)+'"'+(x==genreFilter?' selected':'')+'>'+(x=='all'?(lang=='ar'?'كل الأنواع':'All genres'):x)+'</option>'}).join('')} 
@@ -923,8 +924,14 @@ function zeLgList(i){var a=lang=='ar',r=[];
  if(i&&i.l==='en')r.push(['en',a?'إنكليزية':'English']);
  if(i&&i.tr&&i.tr!=='#')r.push(['tr',a?'مترجمة':'Translated']);
  return r}
-function zeLg(i,x){var l=zeLgList(i);if(i&&i.up&&i.up!=='#'&&!x)l.push(['up',lang=='ar'?'محدّثة':'Updated']);
+function zeLg(i,x){var l=zeLgList(i);
  return l.length?'<div class="lgb'+(x?' lgb-x':'')+'">'+l.map(function(b){return '<span class="lg lg-'+b[0]+'">'+b[1]+'</span>'}).join('')+'</div>':''}
+/* Top platform strip: active categories only (same list as the category tabs). */
+function zeStrip(){var el=document.getElementById('zeStrip');if(!el)return;
+ var h=TABS.filter(function(x){return ['fav','new','recent','theme'].indexOf(x.id)<0}).map(function(x){
+  return '<button type="button" class="zst'+(x.id==tab&&!curPg()?' on':'')+'" data-id="'+x.id+'" style="--tc:'+(TC[x.id]||'#ef4444')+'" onclick="znReset();setTab(\''+x.id+'\')"><span class="zst-ic platform-icon">'+(plgTabImg(x.id)||platformIcon(x.id))+'</span><span>'+esc(x[lang]||x.ar)+'</span></button>'}).join('');
+ if(el.getAttribute('data-h')!==h){el.innerHTML=h;el.setAttribute('data-h',h)}
+ var on=el.querySelector('.zst.on');if(on&&on.scrollIntoView&&!el._zs){el._zs=1;try{el.scrollTo({left:on.offsetLeft-el.clientWidth/2+on.offsetWidth/2})}catch(e){}}}
 function zeCard(i,k,t){
  var c=COL[i.c]||['#17314b','#0b1728'],nm=esc(lang=='ar'?i.a:i.n);
  if(t==null)t=zeCatOf(i);
