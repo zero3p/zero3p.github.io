@@ -1103,3 +1103,25 @@ footer#foot{border-top:1px solid var(--bd);background:var(--bar);margin-top:8px}
 .zb-wide:before{filter:none;transform:none;inset:0}
 .zb-wide:after{background:linear-gradient(270deg,color-mix(in srgb,var(--bg) 8%,transparent) 30%,color-mix(in srgb,var(--bg) 88%,transparent))}
 @media(min-width:700px){.zb-slide{min-height:clamp(240px,26vw,340px)}}
+
+/* ===== video-2 pass (2026-12-14): language badges, ranked carousel, game info grid. Colors follow the saved theme (--ac). ===== */
+.card .lgb{position:absolute;inset-inline-start:7px;top:8px;max-width:calc(100% - 58px);display:flex;flex-direction:column;align-items:flex-start;gap:4px;z-index:2;pointer-events:none}
+.home-most-viewed .card .lgb{top:40px}
+.card .lg{font-size:11px;font-weight:800;line-height:1;padding:4px 8px;border-radius:7px;color:#fff;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(3px)}
+.lg-ar{background:linear-gradient(135deg,#0f9d58,#0b6b3b)!important;border-color:#2bd37f66!important}
+.lg-en{background:linear-gradient(135deg,#2563eb,#1e3a8a)!important;border-color:#60a5fa66!important}
+.lg-tr{background:linear-gradient(135deg,#f59e0b,#b45309)!important;border-color:#fcd34d66!important}
+.lg-up{background:var(--zg,var(--ac))!important;border-color:rgba(255,255,255,.3)!important}
+@media(max-width:560px){.card .lg{font-size:10px;padding:3px 6px}.card .lgb{gap:3px;inset-inline-start:6px;top:7px}.home-most-viewed .card .lgb{top:36px}}
+/* game page: info as a grid of cells */
+.gp-in{display:grid!important;grid-template-columns:1fr 1fr;gap:8px 8px}
+.gp-in>*{grid-column:1/-1}
+.gp-in>.gp-r{grid-column:auto;flex-direction:column;justify-content:flex-start;gap:3px;padding:9px 11px;background:var(--bar);border:1px solid var(--bd);border-radius:12px}
+.gp-in>.gp-r span{font-size:11px;opacity:.8}
+.gp-in>.gp-r b{font-size:14px;overflow-wrap:anywhere}
+.gp-in .lgb{display:flex;flex-wrap:wrap;gap:6px}
+.gp-in .lg{font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;color:#fff;border:1px solid rgba(255,255,255,.2)}
+.gp-ih{margin:6px 0 0;font-size:15px}
+.gp-n{padding:2px 0}
+.gp-v{border-radius:16px}
+.gp-l .btn{border-radius:999px}
