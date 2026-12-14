@@ -267,7 +267,8 @@ function render(){
  if(hs){
   if(homeMode){
    hs.hidden=false;if(mainHome)mainHome.style.display='none';
-   var homePool=ITEMS.filter(function(i){return i&&!i.archived&&i.c!=='theme'});
+   /* games of disabled categories stay out of every home section (incl. the Arabic / most-downloaded rollups) */
+   var homePool=ITEMS.filter(function(i){return i&&!i.archived&&i.c!=='theme'&&zeCatOn(i.c)});
    function homeSection(title,items,target,label,extraClass){
     var clean=[],seen={};
     (items||[]).forEach(function(i){if(i&&!seen[i.n]&&clean.length<12){seen[i.n]=1;clean.push(i)}});
