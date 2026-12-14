@@ -237,7 +237,6 @@ function render(){
  var L=T[lang];
  $('lang').textContent=L.sw;$('q').placeholder=L.s;$('ttl').textContent=L.t;$('fcp').textContent=L.f;footUI();pageUI();thUI();tgUI();accUI();
  $('tabs').innerHTML=TABS.filter(function(x){return ['fav','new','recent','theme'].indexOf(x.id)<0}).map(function(x){return '<button data-id="'+x.id+'" class="tab'+(x.id==tab?' on':'')+'" style="--tc:'+(TC[x.id]||'#a855f7')+'" onclick="setTab(\''+x.id+'\')"><span class="platform-icon">'+(plgTabImg(x.id)||platformIcon(x.id))+'</span><span>'+esc(x[lang])+'</span></button>'}).join('');
- try{zeStrip()}catch(e){console.error('ZE strip',e)}
  var mn=['mn-home','mn-games','mn-fav','mn-recent','mn-settings'];mn.forEach(function(id){var el=$(id);if(el)el.classList.remove('on')});var activeNav=tab=='fav'?'mn-fav':srt=='dl'?'mn-recent':tab=='all'?'mn-games':'mn-games';if($(activeNav))$(activeNav).classList.add('on');
  $('sel').innerHTML=SEL.map(function(x){return '<option value="'+x.id+'"'+(x.id==sub?' selected':'')+'>'+x[lang]+'</option>'}).join('');
  var gf=$('genreFilter');if(gf){var gs=['all','أكشن','مغامرات','رعب','رياضة','سباق','قتال','عالم مفتوح','RPG','ألغاز','محاكاة','Action','Adventure','Horror','Sports','Racing','Fighting','Open World','Puzzle','Simulation'];gf.innerHTML=gs.map(function(x){return '<option value="'+esc(x)+'"'+(x==genreFilter?' selected':'')+'>'+(x=='all'?(lang=='ar'?'كل الأنواع':'All genres'):x)+'</option>'}).join('')} 
@@ -285,8 +284,8 @@ function render(){
    }
    var byDownloads=homePool.slice().sort(function(a,b){return (counts[ckey(b.n)]||0)-(counts[ckey(a.n)]||0)});
    var html='';
-   var platTiles=TABS.filter(function(x){return ['all','fav','new','recent','theme'].indexOf(x.id)<0}).map(function(x){return '<button type="button" class="ze-ptile" data-id="'+x.id+'" style="--tc:'+(TC[x.id]||'#3b82f6')+'" onclick="setTab(\''+x.id+'\')"><span class="ze-pt-ic platform-icon">'+(plgTabImg(x.id)||platformIcon(x.id))+'</span><b>'+esc(x[lang]||x.ar)+'</b></button>'}).join('');
-   if(platTiles)html+='<section class="home-section ze-platforms"><div class="home-section-head"><h3>'+(lang=='ar'?'الأقسام الرئيسية':'Main categories')+'</h3></div><div class="ze-ptiles">'+platTiles+'</div></section>';
+   var chipsHtml=zeChipsHtml();
+   if(chipsHtml)html+='<section class="home-section ze-platforms"><div class="ze-chips">'+chipsHtml+'</div></section>';
    html+=homeSection(lang=='ar'?'🔥 الأكثر تحميلاً':'🔥 Most downloaded',byDownloads,"homeBrowse('dl')",null,'home-most-viewed');
    var arabicGames=homePool.filter(function(i){return i.l==='ar'});
    ['ps5','ps4','ps3'].forEach(function(id){
@@ -294,11 +293,11 @@ function render(){
     var catName=cat?(cat[lang]||cat.ar||cat.en):id.toUpperCase();
     var games=homePool.filter(function(i){return i.c===id});
     var arGames=games.filter(function(i){return i.l==='ar'});
-    html+=homeSection((lang=='ar'?'ألعاب ':'')+catName+(lang=='ar'?' جديدة':' New'),games,"setTab('"+id+"')");
-    html+=homeSection((lang=='ar'?catName+' عربي':'Arabic '+catName),arGames,"homeBrowse('def','ar')");
+    html+=homeSection(esc(catName)+'<span class="ze-tag ze-tag-new">'+(lang=='ar'?'جديدة':'New')+'</span>',games,"setTab('"+id+"')");
+    html+=homeSection(esc(catName)+'<span class="ze-tag ze-tag-ar">'+(lang=='ar'?'عربي':'Arabic')+'</span>',arGames,"homeBrowse('def','ar')");
    });
    var ps2Arabic=homePool.filter(function(i){return i.c==='ps2'&&i.l==='ar'});
-   html+=homeSection(lang=='ar'?'PS2 عربي':'Arabic PS2',ps2Arabic,"setTab('ps2')");
+   html+=homeSection('PS2<span class="ze-tag ze-tag-ar">'+(lang=='ar'?'عربي':'Arabic')+'</span>',ps2Arabic,"setTab('ps2')");
    html+=homeSection(lang=='ar'?'الألعاب المعربة جديدة':'New Arabic games',arabicGames.slice().sort(function(a,b){return ITEMS.indexOf(b)-ITEMS.indexOf(a)}),"homeBrowse('def','ar')");
    html+=homeSection(lang=='ar'?'الألعاب المعربة الأكثر تحميلاً':'Popular Arabic games',arabicGames.slice().sort(function(a,b){return (counts[ckey(b.n)]||0)-(counts[ckey(a.n)]||0)}),"homeBrowse('dl','ar')");
 
@@ -307,11 +306,21 @@ function render(){
     var games=homePool.filter(function(i){return i.c===id});
     if(games.length)html+=homeSection(cat?(cat[lang]||cat.ar||cat.en):id.toUpperCase(),games,"setTab('"+id+"')");
    });
-   hs.innerHTML=html||(LOADING?'<div class="home-loading" aria-busy="true"></div>':'<div class="home-empty">'+(lang=='ar'?'لا توجد ألعاب لعرضها حالياً.':'No games to show yet.')+'</div>');
-   try{zeCarousels(hs)}catch(e){console.error('ZE carousel',e)}
-   try{zeBannerDraw(homePool,byDownloads)}catch(e){console.error('ZE banner',e)}
+   html=html||(LOADING?'<div class="home-loading" aria-busy="true"></div>':'<div class="home-empty">'+(lang=='ar'?'لا توجد ألعاب لعرضها حالياً.':'No games to show yet.')+'</div>');
+   /* Skip the heavy DOM rebuild when nothing visible changed (periodic category/theme refreshes, tab re-focus);
+      it reset every carousel and re-created all cover images while the visitor was scrolling. */
+   if(hs._zeH===html&&hs.children.length){
+    /* identical content: keep the existing DOM, carousels and banner as they are */
+   }else if(hs._zeH&&hs.children.length&&Date.now()-(hs._zeT||0)<250){
+    /* a burst of data-load renders: rebuild once, shortly after the last one */
+    clearTimeout(hs._zeQ);hs._zeQ=setTimeout(function(){try{render()}catch(e){console.error(e)}},260);
+   }else{
+    hs.innerHTML=html;hs._zeH=html;hs._zeT=Date.now();
+    try{zeCarousels(hs)}catch(e){console.error('ZE carousel',e)}
+    try{zeBannerDraw(homePool,byDownloads)}catch(e){console.error('ZE banner',e)}
+   }
   }else{
-   hs.hidden=true;hs.innerHTML='';if(mainHome)mainHome.style.display=curPg()?'none':'';
+   hs.hidden=true;hs.innerHTML='';hs._zeH='';clearTimeout(hs._zeQ);if(mainHome)mainHome.style.display=curPg()?'none':'';
   }
  }
  window.homeBrowse=function(sort,language){HOME_VIEW=false;tab='all';srt=sort||'def';sub=language||'all';render();if(mainHome)mainHome.scrollIntoView({behavior:'smooth',block:'start'})};
@@ -933,11 +942,11 @@ function zeStripItems(){
  var rows=(CAT_ROWS||[]).filter(function(x){return x&&x.is_active===true&&x.slug&&['all','fav','new','recent','theme'].indexOf(x.slug)<0})
   .map(function(x){return {id:x.slug,ar:x.name_ar||x.slug,en:x.name_en||x.name_ar||x.slug}});
  return [all].concat(rows)}
-function zeStrip(){var el=document.getElementById('zeStrip');if(!el)return;
- var h=zeStripItems().map(function(x){
-  return '<button type="button" class="zst'+(x.id==tab&&!curPg()?' on':'')+'" data-id="'+x.id+'" style="--tc:'+(TC[x.id]||'#ef4444')+'" onclick="znReset();setTab(\''+x.id+'\')"><span class="zst-ic platform-icon">'+(plgTabImg(x.id)||platformIcon(x.id))+'</span><span>'+esc(x[lang]||x.ar)+'</span></button>'}).join('');
- if(el.getAttribute('data-h')!==h){el.innerHTML=h;el.setAttribute('data-h',h)}
- var on=el.querySelector('.zst.on');if(on&&on.scrollIntoView&&!el._zs){el._zs=1;try{el.scrollTo({left:on.offsetLeft-el.clientWidth/2+on.offsetWidth/2})}catch(e){}}}
+/* Chips shown inside the home page (under the hero, like the reference): Arabic games + the ACTIVE platforms only. */
+function zeChipsHtml(){var a=lang=='ar';
+ var items=zeStripItems().filter(function(x){return x.id!='all'});
+ return items.map(function(x){return '<button type="button" class="ze-chip" data-id="'+x.id+'" onclick="setTab(\''+x.id+'\')">'+esc(x[lang]||x.ar)+'</button>'}).join('')
+  +'<button type="button" class="ze-chip ze-chip-ar" onclick="homeBrowse(\'def\',\'ar\')">'+(a?'المعربة':'Arabic')+'</button>'}
 function zeCard(i,k,t){
  var c=COL[i.c]||['#17314b','#0b1728'],nm=esc(lang=='ar'?i.a:i.n);
  if(t==null)t=zeCatOf(i);
@@ -946,7 +955,7 @@ function zeCard(i,k,t){
  var dl=+(counts[ckey(i.n)]||0),dlPill=dl>0?'<span class="dl-count">⬇ '+dl.toLocaleString(lang=='ar'?'ar':'en')+'</span>':'';
  var hasImg=typeof i.img==='string'&&i.img.trim()!=='';
  var coverImg=hasImg?'<img class="cover-art" src="'+esc(i.img)+'" alt="'+nm+'" loading="'+(k<2?'eager':'lazy')+'" decoding="async"'+(k===0?' fetchpriority="high"':'')+' onerror="zeImgFail(this)" onload="zeImgOk(this)">':'';
- return '<div class="card"><div class="cover'+(hasImg?'':' cover-no-image')+'" onclick="gpGo('+k+')" style="cursor:pointer;background:linear-gradient(135deg,'+c[0]+','+c[1]+')">'+coverImg+cnt(i)+zeLg(i)+'<button class="fav'+(favs[i.n]?' on':'')+'" onclick="event.stopPropagation();fav(\''+encodeURIComponent(i.n).replace(/'/g,'%27')+'\')">'+(favs[i.n]?'♥':'♡')+'</button><strong class="cover-fallback"'+(hasImg?' style="display:none"':'')+'>'+nm+'</strong></div><div class="info"><a class="nm" href="'+gpUrl(k)+'" onclick="return gpGo('+k+')">'+nm+'</a><div class="pills">'+yr+'<span class="pl">'+pg+esc(t)+'</span>'+dlPill+'</div></div></div>'}
+ return '<div class="card"><div class="cover'+(hasImg?'':' cover-no-image')+'" onclick="gpGo('+k+')" style="cursor:pointer;background:linear-gradient(135deg,'+c[0]+','+c[1]+')">'+coverImg+cnt(i)+zeLg(i)+'<span class="ze-cplat">'+esc(t)+'</span><button class="fav'+(favs[i.n]?' on':'')+'" onclick="event.stopPropagation();fav(\''+encodeURIComponent(i.n).replace(/'/g,'%27')+'\')">'+(favs[i.n]?'♥':'♡')+'</button><strong class="cover-fallback"'+(hasImg?' style="display:none"':'')+'>'+nm+'</strong></div><div class="info"><a class="nm" href="'+gpUrl(k)+'" onclick="return gpGo('+k+')">'+nm+'</a><div class="pills">'+yr+'<span class="pl">'+pg+esc(t)+'</span>'+dlPill+'</div></div></div>'}
 function znScroll(id){var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
 function znReset(){gpLeave();if(location.hash&&location.hash!='#')location.hash='';q='';var s=$('q');if(s)s.value='';sub='all';genreFilter='all'}
 function znHome(){znReset();srt=SRT[0].id;HOME_VIEW=true;tab='all';render();window.scrollTo({top:0,behavior:'smooth'})}

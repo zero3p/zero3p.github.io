@@ -21,22 +21,23 @@ function run({ rows, tabs = STATIC, tab = "all", lang = "ar", pg = "" }) {
   const ctx = { TABS: tabs, CAT_ROWS: rows, tab, lang, TC: {}, curPg: () => pg, plgTabImg: () => "", platformIcon: () => "<i></i>",
     esc: (x) => String(x), document: { getElementById: () => el } };
   vm.createContext(ctx);
-  vm.runInContext(code + "\nzeStrip();", ctx);
-  return { ids: [...el.innerHTML.matchAll(/data-id="([^"]+)"/g)].map((m) => m[1]), html: el.innerHTML };
+  const html = vm.runInContext(code + "\nzeChipsHtml();", ctx);
+  return { ids: [...html.matchAll(/data-id="([^"]+)"/g)].map((m) => m[1]), html };
 }
 
-test("strip shows only the five active categories (plus 'all'), in sort order", () => {
-  assert.deepEqual(run({ rows: ROWS }).ids, ["all", "ps5", "ps4", "ps3", "emu", "app"]);
+test("chips show only the five active platforms (+ the Arabic-games chip), in sort order", () => {
+  assert.deepEqual(run({ rows: ROWS }).ids, ["ps5", "ps4", "ps3", "emu", "app"]);
+  assert.ok(run({ rows: ROWS }).html.includes("homeBrowse('def','ar')"));
 });
 test("disabled categories never appear, even though the static TABS list contains them", () => {
   const { ids } = run({ rows: ROWS });
-  for (const bad of ["ps2", "ps1", "psp", "pc", "xbox", "x360", "fav", "new", "recent", "theme"]) assert.ok(!ids.includes(bad), bad);
+  for (const bad of ["all", "ps2", "ps1", "psp", "pc", "xbox", "x360", "fav", "new", "recent", "theme"]) assert.ok(!ids.includes(bad), bad);
 });
-test("before categories load, or if loading fails, no platform is shown (only 'all')", () => {
-  assert.deepEqual(run({ rows: [] }).ids, ["all"]);
-  assert.deepEqual(run({ rows: undefined }).ids, ["all"]);
+test("before categories load, or if loading fails, no platform chip is shown", () => {
+  assert.deepEqual(run({ rows: [] }).ids, []);
+  assert.deepEqual(run({ rows: undefined }).ids, []);
 });
-test("a category the admin enables later appears; one disabled later disappears", () => {
+test("a category enabled later appears; one disabled later disappears", () => {
   const on = ROWS.map((r) => (r.slug === "psp" ? { ...r, is_active: true } : r));
   assert.ok(run({ rows: on }).ids.includes("psp"));
   const off = ROWS.map((r) => (r.slug === "ps4" ? { ...r, is_active: false } : r));
@@ -44,14 +45,12 @@ test("a category the admin enables later appears; one disabled later disappears"
 });
 test("is_active must be exactly true (null / 'false' strings do not enable a category)", () => {
   const odd = [row("ps5", 1, true), { ...row("pc", 2, true), is_active: null }, { ...row("psp", 3, true), is_active: "false" }];
-  assert.deepEqual(run({ rows: odd }).ids, ["all", "ps5"]);
+  assert.deepEqual(run({ rows: odd }).ids, ["ps5"]);
 });
-test("buttons keep navigation (znReset + setTab) and current tab / language", () => {
-  const r = run({ rows: ROWS, tab: "ps4" });
-  assert.ok(r.html.includes("znReset();setTab('ps4')"));
-  assert.match(r.html, /class="zst on" data-id="ps4"/);
-  assert.ok(!/class="zst on" data-id="ps5"/.test(r.html));
-  assert.ok(!/class="zst on"/.test(run({ rows: ROWS, tab: "ps4", pg: "contact" }).html));
+test("chips navigate with setTab and respect the language", () => {
+  const r = run({ rows: ROWS });
+  assert.ok(r.html.includes("setTab('ps4')"));
   const en = run({ rows: [{ ...row("ps5", 1, true), name_ar: "بلاي5", name_en: "PS5 EN" }], lang: "en" });
-  assert.ok(en.html.includes("PS5 EN"));
+  assert.ok(en.html.includes("PS5 EN") && en.html.includes(">Arabic<"));
+  assert.ok(run({ rows: ROWS }).html.includes(">المعربة<"));
 });
