@@ -1,0 +1,19 @@
+name: Thumbnail benchmark (read-only)
+on:
+  push:
+    branches: [perf-thumbs-bench]
+    paths: [scripts/bench-thumbs.mjs, .github/workflows/bench-thumbs.yml]
+permissions:
+  contents: read
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install sharp --no-save
+      - name: Compare original vs WebP for 40 real public covers (nothing is written or uploaded)
+        env:
+          IDS: 1797181561738-2bx0ye,1797175692973-rkb293,1797088325520-pqm0h6,1797083044904-vy4v09,1796944116628-e78ali,1796938178392-jd1d1f,1796863869815-fq2v8f,1796856503876-uy122r,1796839646574-6b3wih,1796832318886-s0m5br,1796827698333-d63h90,1796747163488-1wtdjx,1796743720612-318uer,1796663225271-c57eg1,1796662533280-50wp98,1796661929694-tgff95,1796657942197-1tckbw,1796654340394-r3xi0k,1796609510918-k52a2u,1796607171186-v6e87s,1796576187777-okh3u4,1796497790790-4p099a,1796484169626-dd66to,1796423994416-pyuxm7,1796417086926-97pulw,1796393298846-rhoukp,1796348402861-3zgb4q,1796332040258-tm5d0x,1796260273005-awwili,1796221924079-t8dfoj,1796055805066-kr3nwh,1795996477922-usm9e9,1796075751434-jjbigd,1796301971921-psp1we,1796083096997-lh83gh,1796310064606-cdl4hj,1794866172754-g8cd8q,1796311438984-8zl5au,1796004742084-qx6gis,1796312300722-wxxd8o
+        run: node scripts/bench-thumbs.mjs
