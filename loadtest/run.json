@@ -1,1 +1,1 @@
-{"stage": 5000, "mode": "optimized", "ramp": "3m", "hold": "4m", "note": "stage 5000 optimized rerun with runner vmstat"}
+{"stage": 200, "mode": "optimized", "ramp": "30s", "hold": "60s", "note": "smoke after 5000 rerun failure"}
