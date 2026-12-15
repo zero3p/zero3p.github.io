@@ -1,1 +1,1 @@
-{"stage": 500, "mode": "baseline", "ramp": "1m", "hold": "4m", "note": "stage 500 baseline"}
+{"stage": 500, "mode": "optimized", "ramp": "1m", "hold": "4m", "note": "stage 500 optimized"}
