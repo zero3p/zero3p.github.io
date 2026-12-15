@@ -97,7 +97,7 @@ create policy site_settings_public_theme_read
 | perf-public-data | e1426fa | main | لقطة `data/public.json` + workflow كل 10 دقائق (يحتاج أسرار SUPABASE_URL/KEY وصلاحية كتابة) |
 | perf-thumbs | 43547f4 | **perf-public-data** | المصغّرات + workflow كل ساعة؛ لا حذف ولا استبدال |
 | perf-visit-ping | 2b60e44 | main (مستقل) | ملف واحد: ze-visitor-tracker.js |
-| perf-loadtest-plan | آخر commit للفرع | main (مستقل) | k6 + workflow اختبار (مفاتيح staging العامة فقط). **لا أنصح بدمجه في main** |
+| perf-loadtest-plan | 04007be | main (مستقل) | k6 + workflow اختبار (مفاتيح staging العامة فقط). **لا أنصح بدمجه في main** |
 | perf-integration | مدمج محلياً (مدفوع) | الأربعة | بلا تعارضات؛ 44 اختبار نجحت + اختبارات المتصفح |
 | perf-thumbs-bench | — | perf-thumbs | قياس المصغّرات بقراءة فقط |
 - لا تعارضات. التغييرات المتوقعة فقط: `package.json` (سكربت الاختبار)، `service-worker.js` (cache v18 + تجاهل `/data/`)، `ze-core.js`.
