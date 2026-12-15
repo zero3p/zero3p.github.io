@@ -21,6 +21,7 @@ const RAMP = __ENV.RAMP || "1m";
 const HOLD = __ENV.HOLD || "4m";
 const PING_BASE = MODE === "optimized" ? 120 : 60;
 const PING_JIT = MODE === "optimized" ? 15 : 0;
+const DELAY = __ENV.DELAY || "45s";
 const PINGS = parseInt(__ENV.PINGS || "3", 10);
 const ORIGIN = "https://zero3p.github.io"; // the Edge Functions only answer this Origin (sent as a header; no request goes to github.io)
 
@@ -44,8 +45,8 @@ export const options = {
     },
   },
   thresholds: {
-    http_req_failed: [{ threshold: "rate<0.02", abortOnFail: true, delayAbortEval: "45s" }],
-    http_req_duration: [{ threshold: "p(95)<2000", abortOnFail: true, delayAbortEval: "45s" }],
+    http_req_failed: [{ threshold: "rate<0.02", abortOnFail: true, delayAbortEval: DELAY }],
+    http_req_duration: [{ threshold: "p(95)<2000", abortOnFail: true, delayAbortEval: DELAY }],
     "http_req_duration{kind:rest}": ["p(95)<1500", "p(99)<3000"],
     "http_req_duration{kind:fn}": ["p(95)<2000", "p(99)<4000"],
     ze_home_load_ms: ["p(95)<4000"],
