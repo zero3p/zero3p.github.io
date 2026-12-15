@@ -1,1 +1,1 @@
-{"stage": 4000, "shards": 2, "mode": "optimized", "ramp": "5m", "hold": "4m", "delay": "6m", "note": "4000 = 2 x 2000 slow ramp"}
+{"stage": 100, "shards": 1, "mode": "optimized", "ramp": "20s", "hold": "40s", "note": "recovery smoke before clean 4000 retry"}
