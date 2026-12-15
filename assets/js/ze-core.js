@@ -371,6 +371,13 @@ function zeBannerDraw(pool,byDl){
 }
 /* Image resilience (front-end only): retry a failed image a couple of times, then show the existing fallback. Never edits the stored image URL. */
 var ZE_IMG_RETRIES=2;
+/* Small WebP card thumbnails (assets/thumbs, listed in data/public.json). The original cover stays the fallback and is what
+   the game page, banner and "suggested" box keep using. */
+var ZT={},ZT_KEY='ze_thumbs_v1';
+try{var _zt=JSON.parse(localStorage.getItem(ZT_KEY)||'null');if(Array.isArray(_zt))_zt.forEach(function(k){if(/^[A-Za-z0-9_-]+$/.test(k))ZT[k]=1})}catch(e){}
+function zeThumbSet(list){var n={};list.forEach(function(k){if(typeof k==='string'&&/^[A-Za-z0-9_-]+$/.test(k))n[k]=1});ZT=n;try{localStorage.setItem(ZT_KEY,JSON.stringify(Object.keys(n)))}catch(e){}}
+function zeThumbOf(url){var m=/\/storage\/v1\/object\/public\/covers\/([A-Za-z0-9_-]+)\.(?:jpe?g|png|webp)(?:[?#].*)?$/i.exec(url||'');return m&&ZT[m[1]]===1?'/assets/thumbs/'+m[1]+'.webp':''}
+function zeThumbFail(im){var o=im.dataset.zt;if(o){delete im.dataset.zt;im.dataset.zo=o;im.src=o;return}zeImgFail(im)}
 function zeImgFail(im){
  if(!im||im.dataset.zdone)return;
  var n=+im.dataset.zr||0,orig=im.dataset.zo||im.getAttribute('src')||'';
@@ -961,7 +968,8 @@ function zeCard(i,k,t){
  var pg=plgImgs(i)||'<svg class="pgi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.500 1.600L15.500 14h-7l-1 1.600A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4z" fill="currentColor"/></svg>';
  var dl=+(counts[ckey(i.n)]||0),dlPill=dl>0?'<span class="dl-count">⬇ '+dl.toLocaleString(lang=='ar'?'ar':'en')+'</span>':'';
  var hasImg=typeof i.img==='string'&&i.img.trim()!=='';
- var coverImg=hasImg?'<img class="cover-art" src="'+esc(i.img)+'" alt="'+nm+'" loading="'+(k<2?'eager':'lazy')+'" decoding="async"'+(k===0?' fetchpriority="high"':'')+' onerror="zeImgFail(this)" onload="zeImgOk(this)">':'';
+ var thumbSrc=hasImg?zeThumbOf(i.img):'';
+ var coverImg=hasImg?'<img class="cover-art" src="'+esc(thumbSrc||i.img)+'"'+(thumbSrc?' data-zt="'+esc(i.img)+'"':'')+' alt="'+nm+'" loading="'+(k<2?'eager':'lazy')+'" decoding="async"'+(k===0?' fetchpriority="high"':'')+' onerror="'+(thumbSrc?'zeThumbFail':'zeImgFail')+'(this)" onload="zeImgOk(this)">':'';
  return '<div class="card"><div class="cover'+(hasImg?'':' cover-no-image')+'" onclick="gpGo('+k+')" style="cursor:pointer;background:linear-gradient(135deg,'+c[0]+','+c[1]+')">'+coverImg+cnt(i)+zeLg(i)+'<span class="ze-cplat">'+esc(t)+'</span><button class="fav'+(favs[i.n]?' on':'')+'" onclick="event.stopPropagation();fav(\''+encodeURIComponent(i.n).replace(/'/g,'%27')+'\')">'+(favs[i.n]?'♥':'♡')+'</button><strong class="cover-fallback"'+(hasImg?' style="display:none"':'')+'>'+nm+'</strong></div><div class="info"><a class="nm" href="'+gpUrl(k)+'" onclick="return gpGo('+k+')">'+nm+'</a><div class="pills">'+yr+'<span class="pl">'+pg+esc(t)+'</span>'+dlPill+'</div></div></div>'}
 function znScroll(id){var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
 function znReset(){gpLeave();if(location.hash&&location.hash!='#')location.hash='';q='';var s=$('q');if(s)s.value='';sub='all';genreFilter='all'}
@@ -1347,6 +1355,7 @@ function zePublic(){
  ZP.p=fetch('/data/public.json',{cache:'default'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
   var at=j&&Date.parse(j.at);
   if(!j||j.v!==1||!Array.isArray(j.items)||!j.items.length||!Array.isArray(j.categories)||!j.categories.length||!isFinite(at)||Date.now()-at>ZP.MAX)return null;
+  if(Array.isArray(j.thumbs))zeThumbSet(j.thumbs);
   return j}).catch(function(){return null});
  return ZP.p}
 function loadCategories(){if(!SB_URL)return;zePublic().then(function(j){return j&&j.categories||fetch(SB_URL+'/rest/v1/site_categories?select=slug,name_ar,name_en,color,sort_order,is_active&order=sort_order.asc',{headers:sbH(),cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}).then(function(rows){CAT_ROWS=rows||[];TABS=BASE_TABS.concat(CAT_ROWS.filter(function(x){return x.is_active}).map(function(x){return {id:x.slug,ar:x.name_ar,en:x.name_en}}));if(!CAT_ROWS.some(function(x){return /^xbox/i.test(x.slug)})){var _xi=TABS.map(function(x){return x.id}).indexOf('x360');TABS.splice(_xi>-1?_xi:TABS.length,0,{id:'xbox',ar:'Xbox',en:'Xbox'})}CAT_ROWS.forEach(function(x){if(x.color)COL[x.slug]=[x.color,'#17112b']});refreshCategorySelect();render();if(isAdmin())drawCategoryList()}).catch(function(){/* Keep built-in tabs if category table has not been installed yet. */})}

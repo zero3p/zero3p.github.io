@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const OUT_FILE = path.join(ROOT, "data", "public.json");
+export const THUMB_DIR = path.join(ROOT, "assets", "thumbs");
 export const HEARTBEAT_MS = 6 * 3600 * 1000; // refresh the timestamp at least every 6 h even if nothing changed
 
 const ENDPOINTS = {
@@ -45,6 +46,7 @@ export function validate(next, prev) {
   if (!next.items.some((r) => r.data.n)) throw new Error("no item has a name");
   if (!Array.isArray(next.categories) || next.categories.length < 1) throw new Error("categories missing or empty");
   if (!Array.isArray(next.logos)) throw new Error("logos missing");
+  if (next.thumbs !== undefined && !(Array.isArray(next.thumbs) && next.thumbs.every((t) => /^[A-Za-z0-9_-]+$/.test(t)))) throw new Error("thumbs list is malformed");
   const leaks = leakScan(next);
   if (leaks.length) throw new Error("refusing to publish: " + leaks.slice(0, 3).join("; "));
   if (prev && Array.isArray(prev.items) && prev.items.length >= 20 && next.items.length < prev.items.length * 0.5) {
@@ -52,7 +54,12 @@ export function validate(next, prev) {
   }
 }
 
-export async function collect(fetchJson) {
+/** Names (without extension) of the WebP thumbnails present in the repository. */
+export function listThumbs(dir = THUMB_DIR) {
+  try { return fs.readdirSync(dir).filter((f) => /^[A-Za-z0-9_-]+\.webp$/.test(f)).map((f) => f.slice(0, -5)).sort(); } catch { return []; }
+}
+
+export async function collect(fetchJson, thumbs = listThumbs()) {
   const [items, categories, logos, theme] = await Promise.all([
     fetchJson(ENDPOINTS.items), fetchJson(ENDPOINTS.categories), fetchJson(ENDPOINTS.logos), fetchJson(ENDPOINTS.theme),
   ]);
@@ -61,6 +68,7 @@ export async function collect(fetchJson) {
     categories,
     logos,
     theme: Array.isArray(theme) && theme[0] && theme[0].value !== undefined ? theme[0].value : null,
+    thumbs,
   };
 }
 
