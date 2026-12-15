@@ -1,0 +1,29 @@
+name: Load test (staging only)
+on:
+  push:
+    branches: [perf-loadtest-plan]
+    paths: [loadtest/run.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  k6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Throwaway STAGING project with synthetic data. These are public-type keys (anon/publishable); no production value here.
+      SUPABASE_URL: https://ghepmsrhuuqicbtbsgoi.supabase.co
+      SUPABASE_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdoZXBtc3JodXVxaWNidGJzZ29pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyOTM3NTAsImV4cCI6MjExMjg2OTc1MH0.NdZlVoyrnz7aFFk6l5sDFoNTKxRW1fLNQ3E2Gku8nJU
+      FN_KEY: sb_publishable_9bf9zXSStWl5jnAjPOzyhw_bUM-g1Ji
+    steps:
+      - uses: actions/checkout@v4
+      - uses: grafana/setup-k6-action@v1
+      - name: Run one stage
+        run: |
+          STAGE=$(jq -r .stage loadtest/run.json); MODE=$(jq -r .mode loadtest/run.json)
+          RAMP=$(jq -r '.ramp // "1m"' loadtest/run.json); HOLD=$(jq -r '.hold // "4m"' loadtest/run.json)
+          echo "STAGE=$STAGE MODE=$MODE RAMP=$RAMP HOLD=$HOLD  start=$(date -u +%FT%TZ)"
+          (vmstat -t 15 | sed "s/^/RUNNER_VMSTAT /" ) &
+          k6 run -e STAGE=$STAGE -e MODE=$MODE -e RAMP=$RAMP -e HOLD=$HOLD --summary-export=summary.json loadtest/k6-visitors.js || echo "K6_EXIT_NONZERO (threshold crossed or aborted)"
+          echo "end=$(date -u +%FT%TZ)"
+          echo "=== SUMMARY_JSON ==="; cat summary.json
