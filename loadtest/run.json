@@ -1,1 +1,1 @@
-{"stage": 4000, "shards": 8, "mode": "cloudflare", "static": "https://b30fd6b0.ze-zero-preview.pages.dev", "ramp": "3m", "hold": "3m", "delay": "3m", "note": "4000 = 8 x 500, original track-visit"}
+{"stage": 4000, "shards": 8, "mode": "cloudflare", "trackFn": "track-visit-db", "static": "https://b30fd6b0.ze-zero-preview.pages.dev", "ramp": "3m", "hold": "3m", "delay": "3m", "note": "4000 with direct-DB track function (staging experiment)"}
