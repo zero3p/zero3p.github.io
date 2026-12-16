@@ -48,10 +48,10 @@ test("bad or suspicious data never replaces a good file", () => {
   assert.doesNotThrow(() => validate(body(60), prev));
 });
 
-test("collect() reads items, categories, logos and the theme setting only", async () => {
+test("collect() reads items, categories, logos and the theme setting and the aggregated like totals only", async () => {
   const seen = [];
   const out = await collect(async (p) => { seen.push(p.split("?")[0]); return p.includes("site_settings") ? [{ value: { p: "red" } }] : []; });
-  assert.deepEqual(seen.sort(), ["/rest/v1/items", "/rest/v1/platform_logos", "/rest/v1/site_categories", "/rest/v1/site_settings"]);
+  assert.deepEqual(seen.sort(), ["/rest/v1/game_stats", "/rest/v1/items", "/rest/v1/platform_logos", "/rest/v1/site_categories", "/rest/v1/site_settings"]);
   assert.deepEqual(out.theme, { p: "red" });
 });
 
@@ -66,4 +66,20 @@ test("leak scan: placeholders pass, real links / tokens never get published", ()
   const l5 = body(); l5.theme = { x: "service_role" }; assert.ok(leakScan(l5).length);
   assert.throws(() => plan(l1, null, NOW), /refusing to publish/);
   assert.doesNotThrow(() => plan(ok, null, NOW));
+});
+
+import { compactStats, compactDl } from "../scripts/build-public-data.mjs";
+test("stats and download counters are compact, validated and change the revision", () => {
+  const b = body(); b.stats = compactStats([{ game: "A", likes: 3, dislikes: 1 }, { game: "B", likes: "5", dislikes: null }]); b.dl = compactDl({ a: 4, b: "7", c: "x" });
+  assert.deepEqual(b.stats, { A: [3, 1], B: [5, 0] }); assert.deepEqual(b.dl, { a: 4, b: 7 });
+  const r0 = revOf(body()); assert.notEqual(revOf(b), r0);
+  const b2 = structuredClone(b); b2.stats.A[0] = 4; assert.notEqual(revOf(b2), revOf(b));
+  assert.ok(plan(b, null, NOW).file);
+  assert.throws(() => validate({ ...body(), stats: { A: [1] } }), /malformed/);
+  assert.throws(() => validate({ ...body(), dl: { a: -1 } }), /malformed/);
+});
+test("collect tolerates a failing stats or download source (snapshot just omits them)", async () => {
+  const f = async (p) => { if (p.includes("game_stats")) throw new Error("x"); return p.includes("items") ? [item(1, "G")] : []; };
+  const r = await collect(f, [], async () => { throw new Error("y"); });
+  assert.equal(r.stats, undefined); assert.equal(r.dl, undefined);
 });

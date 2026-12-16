@@ -29,6 +29,7 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+          DL_FUNCTION_URL: ${{ secrets.SUPABASE_URL }}/functions/v1/download-counts
       - name: Commit when changed
         run: |
           git config user.name "github-actions[bot]"

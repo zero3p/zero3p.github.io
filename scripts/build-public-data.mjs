@@ -16,6 +16,7 @@ const ENDPOINTS = {
   categories: "/rest/v1/site_categories?select=slug,name_ar,name_en,color,sort_order,is_active&order=sort_order.asc",
   logos: "/rest/v1/platform_logos?select=id,slug,name,name_en,logo_url,logo_path,logo_mime,is_active,sort_order,updated_at&order=sort_order.asc,id.asc",
   theme: "/rest/v1/site_settings?select=value&key=eq.site_theme",
+  stats: "/rest/v1/game_stats?select=game,likes,dislikes",
 };
 
 export function stableStringify(x) { return JSON.stringify(x); }
@@ -47,6 +48,15 @@ export function validate(next, prev) {
   if (!Array.isArray(next.categories) || next.categories.length < 1) throw new Error("categories missing or empty");
   if (!Array.isArray(next.logos)) throw new Error("logos missing");
   if (next.thumbs !== undefined && !(Array.isArray(next.thumbs) && next.thumbs.every((t) => /^[A-Za-z0-9_-]+$/.test(t)))) throw new Error("thumbs list is malformed");
+  for (const f of ["stats", "dl"]) {
+    if (next[f] === undefined) continue;
+    const m = next[f];
+    if (!m || typeof m !== "object" || Array.isArray(m)) throw new Error(`${f} is malformed`);
+    for (const [k, v] of Object.entries(m)) {
+      const nums = f === "stats" ? v : [v];
+      if (!Array.isArray(nums) || (f === "stats" && nums.length !== 2) || !nums.every((n) => Number.isFinite(n) && n >= 0)) throw new Error(`${f} has a malformed entry`);
+    }
+  }
   const leaks = leakScan(next);
   if (leaks.length) throw new Error("refusing to publish: " + leaks.slice(0, 3).join("; "));
   if (prev && Array.isArray(prev.items) && prev.items.length >= 20 && next.items.length < prev.items.length * 0.5) {
@@ -59,11 +69,31 @@ export function listThumbs(dir = THUMB_DIR) {
   try { return fs.readdirSync(dir).filter((f) => /^[A-Za-z0-9_-]+\.webp$/.test(f)).map((f) => f.slice(0, -5)).sort(); } catch { return []; }
 }
 
-export async function collect(fetchJson, thumbs = listThumbs()) {
-  const [items, categories, logos, theme] = await Promise.all([
+/** Aggregated counters, compact: stats = {game: [likes, dislikes]}, dl = {key: downloads}. Returns undefined when unavailable. */
+export function compactStats(rows) {
+  if (!Array.isArray(rows)) return undefined;
+  const out = {};
+  for (const r of rows) if (r && typeof r.game === "string") out[r.game] = [Math.max(0, Number(r.likes) || 0), Math.max(0, Number(r.dislikes) || 0)];
+  return out;
+}
+export function compactDl(d) {
+  if (!d || typeof d !== "object" || Array.isArray(d)) return undefined;
+  const out = {};
+  for (const [k, v] of Object.entries(d)) if (Number.isFinite(Number(v))) out[k] = Math.max(0, Number(v));
+  return out;
+}
+
+/** fetchDl is optional and best effort: when it fails the snapshot simply carries no download counters (the site then asks live). */
+export async function collect(fetchJson, thumbs = listThumbs(), fetchDl = null) {
+  const [items, categories, logos, theme, statsRows, dlRaw] = await Promise.all([
     fetchJson(ENDPOINTS.items), fetchJson(ENDPOINTS.categories), fetchJson(ENDPOINTS.logos), fetchJson(ENDPOINTS.theme),
+    fetchJson(ENDPOINTS.stats).catch(() => undefined),
+    fetchDl ? Promise.resolve().then(fetchDl).catch(() => undefined) : undefined,
   ]);
+  const stats = compactStats(statsRows), dl = compactDl(dlRaw);
   return {
+    ...(stats ? { stats } : {}),
+    ...(dl ? { dl } : {}),
     items,
     categories,
     logos,
@@ -105,12 +135,21 @@ async function main() {
   };
   let prev = null;
   try { prev = JSON.parse(fs.readFileSync(OUT_FILE, "utf8")); } catch { /* first run */ }
-  const body = await collect(fetchJson);
+  const dlUrl = (process.env.DL_FUNCTION_URL || "").trim();
+  const dlOrigin = (process.env.DL_ORIGIN || "https://zero3p.github.io").trim();
+  const fetchDl = dlUrl ? async () => { // read-only GET of the public aggregated counters, exactly as a visitor's browser does
+    const u = new URL(dlUrl);
+    if (u.protocol !== "https:" || !u.hostname.endsWith(".supabase.co")) throw new Error("DL_FUNCTION_URL must be an https *.supabase.co URL");
+    const r = await fetch(u, { headers: { apikey: key, Origin: dlOrigin } });
+    if (!r.ok) throw new Error(`download-counts HTTP ${r.status}`);
+    return r.json();
+  } : null;
+  const body = await collect(fetchJson, undefined, fetchDl);
   const res = plan(body, prev);
   if (!res.file) { console.log(`public data unchanged (rev ${res.rev})`); return; }
   fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
   fs.writeFileSync(OUT_FILE, res.file);
-  console.log(`public data written: rev ${res.rev}, ${body.items.length} items, ${body.categories.length} categories, ${body.logos.length} logos, changed=${res.changed}`);
+  console.log(`public data written: rev ${res.rev}, stats=${body.stats ? Object.keys(body.stats).length : "none"}, dl=${body.dl ? Object.keys(body.dl).length : "none"}, ${body.items.length} items, ${body.categories.length} categories, ${body.logos.length} logos, changed=${res.changed}`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
