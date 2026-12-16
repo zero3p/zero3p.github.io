@@ -24,8 +24,8 @@ jobs:
           export SUPABASE_URL=$(grep -o "SB_URL='[^']*'" assets/js/ze-core.js | head -1 | cut -d"'" -f2)
           export SUPABASE_KEY=$(grep -o "SB_KEY='[^']*'" assets/js/ze-core.js | head -1 | cut -d"'" -f2)
           npm install sharp --no-save >/dev/null 2>&1
-          node scripts/build-public-data.mjs
           for i in 1 2 3 4 5 6; do node scripts/build-thumbs.mjs; done
+          node scripts/build-public-data.mjs   # after thumbs so the snapshot lists them
           ls assets/thumbs | wc -l; ls -la data/public.json
       - name: Stage files (copy only; nothing in the repo is changed or deleted)
         run: |
