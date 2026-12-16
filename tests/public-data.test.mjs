@@ -83,3 +83,13 @@ test("collect tolerates a failing stats or download source (snapshot just omits 
   const r = await collect(f, [], async () => { throw new Error("y"); });
   assert.equal(r.stats, undefined); assert.equal(r.dl, undefined);
 });
+
+test("download counters stay a flat {key: count} object and stats are {game: [likes, dislikes]}", async () => {
+  const f = async (p) => p.includes("game_stats") ? [{ game: "G", likes: 2, dislikes: 1 }] : p.includes("items") ? [item(1, "G")] : [];
+  const r = await collect(f, [], async () => ({ G: 5, "Game_2": 7 }));
+  assert.deepEqual(r.dl, { G: 5, Game_2: 7 });
+  assert.ok(Object.values(r.dl).every((v) => typeof v === "number"));   // not nested like {counts: {...}}
+  assert.deepEqual(r.stats, { G: [2, 1] });
+  assert.equal(compactDl({ counts: { G: 1 } }), undefined);       // a nested/unknown shape is dropped, never published as counters
+  assert.equal(compactDl([1, 2]), undefined);
+});

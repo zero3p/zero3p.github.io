@@ -79,8 +79,9 @@ export function compactStats(rows) {
 export function compactDl(d) {
   if (!d || typeof d !== "object" || Array.isArray(d)) return undefined;
   const out = {};
-  for (const [k, v] of Object.entries(d)) if (Number.isFinite(Number(v))) out[k] = Math.max(0, Number(v));
-  return out;
+  const entries = Object.entries(d);
+  for (const [k, v] of entries) if (v !== null && typeof v !== "object" && Number.isFinite(Number(v))) out[k] = Math.max(0, Number(v));
+  return entries.length && !Object.keys(out).length ? undefined : out; // an unrecognised shape is dropped, never published as zeros
 }
 
 /** fetchDl is optional and best effort: when it fails the snapshot simply carries no download counters (the site then asks live). */
