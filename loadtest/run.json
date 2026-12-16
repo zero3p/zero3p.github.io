@@ -1,1 +1,1 @@
-{"stage": 4000, "shards": 2, "mode": "optimized", "ramp": "5m", "hold": "4m", "delay": "6m", "note": "4000 = 2 x 2000 clean retry after recovery"}
+{"stage": 3000, "shards": 6, "mode": "cloudflare", "static": "https://b30fd6b0.ze-zero-preview.pages.dev", "ramp": "3m", "hold": "4m", "delay": "4m", "note": "3000 = 6 x 500, cloudflare static + staging supabase"}
