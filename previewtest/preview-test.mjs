@@ -68,11 +68,11 @@ for (const [name, prof] of Object.entries(profiles)) {
     const info = await g.evaluate(() => ({ h1: (document.querySelector("h1") || {}).textContent, cover: !!document.querySelector("img"), downloadBtn: !!document.querySelector('[class*=download],[id*=download],button,a.btn') })).catch(() => ({}));
     log(`${name} game page ${gl}`, { status: r.status(), ...info, jsErrors: ge }); await g.close(); }
   // thumb fallback: block one thumb and reload
-  const p2 = await ctx.newPage(); let blockedOne = 0;
+  const ctx2 = await browser.newContext({ ...prof, serviceWorkers: "block" }); const p2 = await ctx2.newPage(); let blockedOne = 0;
   await p2.route("**/assets/thumbs/**", (route) => { if (blockedOne++ < 5) route.fulfill({ status: 404, body: "" }); else route.continue(); });
   await p2.goto(BASE + "/", { waitUntil: "networkidle", timeout: 60000 }); await p2.waitForTimeout(2500);
   const fb = await p2.evaluate(() => { const imgs = [...document.querySelectorAll("img")]; return { broken: imgs.filter((i) => i.complete && i.naturalWidth === 0 && (i.currentSrc || i.src)).length, fellBackToOriginal: imgs.filter((i) => /storage\/v1\/object\/public\/covers/.test(i.currentSrc || i.src)).length }; });
-  log(`${name} thumb-404 fallback`, { blocked: Math.min(blockedOne, 5), ...fb }); await p2.close();
+  log(`${name} thumb-404 fallback`, { blocked: Math.min(blockedOne, 5), ...fb }); await p2.close(); await ctx2.close();
   // offline via service worker
   if (sw && sw.active) { await ctx.setOffline(true); const p3 = await ctx.newPage(); const ok = await p3.goto(BASE + "/", { timeout: 20000 }).then((r) => r && r.status()).catch((e) => "FAIL " + e.message.slice(0, 50)); await p3.waitForTimeout(1500); log(`${name} offline reload (SW)`, { status: ok, cards: await p3.evaluate(() => document.querySelectorAll(".card,[class*=gcard],[class*=game-card]").length).catch(() => -1) }); await p3.close(); await ctx.setOffline(false); }
   // screenshot

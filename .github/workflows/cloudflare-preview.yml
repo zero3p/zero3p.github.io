@@ -2,6 +2,7 @@ name: Cloudflare preview (pages.dev, independent of the live site)
 on:
   push:
     branches: [cf-preview]
+    paths-ignore: ['previewtest/**', 'loadtest/**']
   workflow_dispatch:
 permissions:
   contents: read
