@@ -1,1 +1,1 @@
-{"stage": 3000, "shards": 6, "mode": "cloudflare", "skipTrack": 1, "static": "https://b30fd6b0.ze-zero-preview.pages.dev", "ramp": "3m", "hold": "4m", "delay": "4m", "note": "diagnostic: 3000 without track-visit writes"}
+{"stage": 3000, "shards": 6, "mode": "cloudflare", "trackFn": "track-visit-noop", "static": "https://b30fd6b0.ze-zero-preview.pages.dev", "ramp": "3m", "hold": "4m", "delay": "4m", "note": "diagnostic: function layer without PostgREST call"}

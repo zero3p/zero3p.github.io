@@ -23,6 +23,7 @@ const PING_BASE = MODE === "baseline" ? 60 : 120;
 const PING_JIT = MODE === "baseline" ? 0 : 15;
 const DELAY = __ENV.DELAY || "45s";
 const SKIP_TRACK = __ENV.SKIP_TRACK === "1"; // diagnostic: no track-visit calls (isolates the write path)
+const TRACK_FN = (__ENV.TRACK_FN || "track-visit").replace(/[^a-z-]/g, "");
 const PINGS = parseInt(__ENV.PINGS || "3", 10);
 const STATIC = (__ENV.STATIC_BASE || "").replace(/\/+$/, "");
 const STATIC_OK = /^https:\/\/([a-z0-9]+\.)?ze-zero-preview\.pages\.dev$/.test(STATIC);
@@ -93,7 +94,7 @@ export default function () {
     }
     rec(http.get(SB + "/rest/v1/game_stats?select=*", Object.assign({ headers: H }, T("rest", "game_stats"))), "game_stats");
     rec(http.get(SB + "/functions/v1/download-counts", Object.assign({ headers: HF }, T("fn", "download_counts"))), "download-counts");
-    rec(trk(SB + "/functions/v1/track-visit", JSON.stringify({ visitor, session, event: "view", page_type: "home", page_key: "" }),
+    rec(trk(SB + "/functions/v1/" + TRACK_FN, JSON.stringify({ visitor, session, event: "view", page_type: "home", page_key: "" }),
       Object.assign({ headers: HT }, T("fn", "track_view"))), "track view");
   });
   homeLoad.add(Date.now() - t0);
@@ -105,7 +106,7 @@ export default function () {
       if (!g || !g.n) continue;
       rec(http.get(SB + "/rest/v1/comments?select=*&game=eq." + encodeURIComponent(g.n) + "&order=id.desc&limit=30",
         Object.assign({ headers: H }, T("rest", "comments"))), "comments");
-      rec(trk(SB + "/functions/v1/track-visit", JSON.stringify({ visitor, session, event: "view", page_type: "game", page_key: g.n }),
+      rec(trk(SB + "/functions/v1/" + TRACK_FN, JSON.stringify({ visitor, session, event: "view", page_type: "game", page_key: g.n }),
         Object.assign({ headers: HT }, T("fn", "track_view"))), "track game view");
       sleep(8 + Math.random() * 20);
     }
@@ -113,7 +114,7 @@ export default function () {
 
   for (let beat = 0; beat < PINGS; beat++) {
     sleep(PING_BASE + (Math.random() * 2 - 1) * PING_JIT);
-    rec(trk(SB + "/functions/v1/track-visit", JSON.stringify({ visitor, session, event: "ping", page_type: "home", page_key: "" }),
+    rec(trk(SB + "/functions/v1/" + TRACK_FN, JSON.stringify({ visitor, session, event: "ping", page_type: "home", page_key: "" }),
       Object.assign({ headers: HT }, T("fn", "track_ping"))), "track ping");
     if (MODE === "baseline" && beat % 3 === 2) { // live site refreshes logos/theme every 180 s
       rec(http.get(SB + "/rest/v1/platform_logos?select=*", Object.assign({ headers: H }, T("rest", "logos"))), "logos refresh");
