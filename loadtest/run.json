@@ -1,1 +1,1 @@
-{"stage": 3000, "shards": 6, "mode": "cloudflare", "static": "https://b30fd6b0.ze-zero-preview.pages.dev", "ramp": "3m", "hold": "4m", "delay": "4m", "note": "3000 = 6 x 500, cloudflare static + staging supabase"}
+{"stage": 3000, "shards": 6, "mode": "cloudflare", "skipTrack": 1, "static": "https://b30fd6b0.ze-zero-preview.pages.dev", "ramp": "3m", "hold": "4m", "delay": "4m", "note": "diagnostic: 3000 without track-visit writes"}
