@@ -17,6 +17,16 @@ jobs:
           A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           if [ -z "$T" ] || [ -z "$A" ]; then echo "MISSING_SECRETS: add CLOUDFLARE_API_TOKEN (Pages:Edit) and CLOUDFLARE_ACCOUNT_ID"; exit 1; fi
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Build snapshot + WebP thumbnails in the runner workspace only (read-only use of the public anon key; nothing is committed)
+        run: |
+          export SUPABASE_URL=$(grep -o "SB_URL='[^']*'" assets/js/ze-core.js | head -1 | cut -d"'" -f2)
+          export SUPABASE_KEY=$(grep -o "SB_KEY='[^']*'" assets/js/ze-core.js | head -1 | cut -d"'" -f2)
+          npm install sharp --no-save >/dev/null 2>&1
+          node scripts/build-public-data.mjs
+          for i in 1 2 3 4 5 6; do node scripts/build-thumbs.mjs; done
+          ls assets/thumbs | wc -l; ls -la data/public.json
       - name: Stage files (copy only; nothing in the repo is changed or deleted)
         run: |
           mkdir dist
