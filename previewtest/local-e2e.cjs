@@ -125,7 +125,7 @@ const n = (calls, re) => calls.filter(c => re.test(c)).length;
   body = snap({ rev: 'two', stats: { 'GTA V': [99, 9] } }); const fresh = await page.evaluate(() => fetch('/data/public.json', { cache: 'no-store' }).then(r => r.json()).then(j => j.rev));
   ok('I5 a refreshed snapshot is served immediately (no stale SW copy)', fresh === 'two', fresh);
   await page.context().setOffline(true); await page.reload().catch(() => {}); await page.waitForTimeout(1500);
-  ok('I6 offline reload still shows the shell', await page.evaluate(() => !!document.getElementById('grid') || !!document.getElementById('main')).catch(() => false)); await ctx.close();
+  const offCards = await page.evaluate(() => ({ cards: document.querySelectorAll('#homeSections .card, #grid .card').length, ls: !!localStorage.getItem('ze_items_cache_v1') })).catch(() => ({ cards: -1 })); ok('I6 offline reload shows the page AND the game cards', offCards.cards >= 4, JSON.stringify(offCards)); await ctx.close();
   await browser.close(); srv.close();
   const f = res.filter(r => r[0] === 'FAIL'); console.log(`\nTOTAL ${res.length} checks, ${f.length} failed`); process.exit(f.length ? 1 : 0);
 })();

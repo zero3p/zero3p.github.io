@@ -69,20 +69,34 @@ for (const [name, prof] of Object.entries(profiles)) {
   else log(`${name} search`, "input not found (selector)");
   // category chips
   const chips = await pg.$$eval("[class*=chip] , .chip, nav a", (els) => els.map((e) => (e.textContent || "").trim()).filter(Boolean).slice(0, 12)); log(`${name} chips/nav`, chips);
-  // game page
-  const gl = await pg.$eval('a[href*="/game/"]', (a) => a.getAttribute("href")).catch(() => null);
-  if (gl) { const g = await ctx.newPage(); const ge = []; g.on("pageerror", (e) => ge.push(String(e).slice(0, 100)));
-    const r = await g.goto(new URL(gl, BASE + "/").href, { waitUntil: "networkidle", timeout: 60000 }).catch((e) => ({ status: () => "ERR " + e.message.slice(0, 60) }));
-    const info = await g.evaluate(() => ({ h1: (document.querySelector("h1") || {}).textContent, cover: !!document.querySelector("img"), downloadBtn: !!document.querySelector('[class*=download],[id*=download],button,a.btn') })).catch(() => ({}));
-    log(`${name} game page ${gl}`, { status: r.status(), ...info, jsErrors: ge }); await g.close(); }
+  // game pages: the 5 formerly-404 slugs + GTA 6 static page (its script redirects to the live github.io site, so that host is stubbed here: nothing is loaded from it)
+  const slugs = ["dying-light-the-beast", "silent-hill-f", "captain-tsubasa-2-world-fighters", "spongebob-squarepants-titans-of-the-tide", "aphelion", "grand-theft-auto-vi-gta-6"];
+  const gp = {};
+  for (const sl of slugs) { const r = await fetch(`${BASE}/game/${sl}/`); gp[sl] = r.status; }
+  log(`${name} game pages HTTP`, gp);
+  { const g = await ctx.newPage(); await g.route(/^https:\/\/zero3p\.github\.io\//, (r) => r.fulfill({ status: 200, contentType: "text/html", body: "<title>live-stub</title>" }));
+    const t1 = Date.now(); const r = await g.goto(`${BASE}/game/grand-theft-auto-vi-gta-6/`, { waitUntil: "load", timeout: 30000 }).catch((e) => ({ status: () => "ERR " + e.message.slice(0, 60) }));
+    await g.waitForTimeout(1500); log(`${name} GTA6 static page`, { status: r.status(), loadMs: Date.now() - t1, redirectedTo: g.url() }); await g.close(); }
+  { const g = await ctx.newPage(); const t1 = Date.now(); // the same URL the static page redirects to, but on THIS site: opens the game details
+    await g.goto(`${BASE}/?gp=%2Fgame%2Fgrand-theft-auto-vi-gta-6%2F`, { waitUntil: "load", timeout: 30000 }).catch(() => {}); await g.waitForTimeout(3000);
+    log(`${name} ?gp= on preview`, { loadMs: Date.now() - t1, url: g.url().replace(BASE, ""), cards: await g.evaluate(() => document.querySelectorAll(".card").length) }); await g.close(); }
   // thumb fallback: block one thumb and reload
   const ctx2 = await browser.newContext({ ...prof, serviceWorkers: "block" }); const p2 = await ctx2.newPage(); let blockedOne = 0;
   await p2.route("**/assets/thumbs/**", (route) => { if (blockedOne++ < 5) route.fulfill({ status: 404, body: "" }); else route.continue(); });
   await p2.goto(BASE + "/", { waitUntil: "networkidle", timeout: 60000 }); await p2.waitForTimeout(2500);
   const fb = await p2.evaluate(() => { const imgs = [...document.querySelectorAll("img")]; return { broken: imgs.filter((i) => i.complete && i.naturalWidth === 0 && (i.currentSrc || i.src)).length, fellBackToOriginal: imgs.filter((i) => /storage\/v1\/object\/public\/covers/.test(i.currentSrc || i.src)).length }; });
   log(`${name} thumb-404 fallback`, { blocked: Math.min(blockedOne, 5), ...fb }); await p2.close(); await ctx2.close();
-  // offline via service worker
-  if (sw && sw.active) { await ctx.setOffline(true); const p3 = await ctx.newPage(); const ok = await p3.goto(BASE + "/", { timeout: 20000 }).then((r) => r && r.status()).catch((e) => "FAIL " + e.message.slice(0, 50)); await p3.waitForTimeout(1500); log(`${name} offline reload (SW)`, { status: ok, cards: await p3.evaluate(() => document.querySelectorAll(".card,[class*=gcard],[class*=game-card]").length).catch(() => -1) }); await p3.close(); await ctx.setOffline(false); }
+  // offline: the first load is not controlled by the service worker, so reload once (as a returning visitor), then go offline and reload
+  if (sw && sw.active) {
+    await pg.reload({ waitUntil: "load" }); await pg.waitForTimeout(2500);
+    const swc = await pg.evaluate(() => !!navigator.serviceWorker.controller);
+    const online = await pg.evaluate(() => document.querySelectorAll(".card").length);
+    await ctx.setOffline(true);
+    let st = "ok"; await pg.reload({ waitUntil: "load", timeout: 20000 }).catch((e) => { st = "FAIL " + e.message.slice(0, 60); });
+    const cards = await pg.waitForFunction(() => document.querySelectorAll(".card").length >= 4, null, { timeout: 12000 }).then(() => true).catch(() => false);
+    const d = await pg.evaluate(() => ({ cards: document.querySelectorAll(".card").length, title: document.title, bodyLen: document.body.innerText.length, cache: !!localStorage.getItem("ze_items_cache_v1") })).catch(() => ({ cards: -1 }));
+    log(`${name} offline reload (SW)`, { swControlled: swc, cardsOnline: online, reload: st, cardsShownOffline: cards, ...d }); await ctx.setOffline(false);
+  }
   // screenshot
   await pg.screenshot({ path: `shot-${name}.png`, fullPage: false });
   await ctx.close();
