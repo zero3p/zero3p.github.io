@@ -36,11 +36,11 @@ jobs:
       - name: Run one stage (this shard)
         run: |
           SHARDS=$(jq -r '.shards // 1' loadtest/run.json)
-          TOTAL=$(jq -r .stage loadtest/run.json); STAGE=$(( TOTAL / SHARDS )); MODE=$(jq -r .mode loadtest/run.json)
+          TOTAL=$(jq -r .stage loadtest/run.json); STAGE=$(( TOTAL / SHARDS )); MODE=$(jq -r .mode loadtest/run.json); STATIC=$(jq -r ".static // \"\"" loadtest/run.json)
           RAMP=$(jq -r '.ramp // "1m"' loadtest/run.json); HOLD=$(jq -r '.hold // "4m"' loadtest/run.json)
           DELAY=$(jq -r '.delay // "45s"' loadtest/run.json)
           echo "SHARD=${{ matrix.shard }}/$SHARDS TOTAL=$TOTAL STAGE=$STAGE MODE=$MODE RAMP=$RAMP HOLD=$HOLD DELAY=$DELAY start=$(date -u +%FT%TZ)"
           (vmstat -t 15 | sed -u "s/^/RUNNER_VMSTAT /" ) &
-          k6 run -e STAGE=$STAGE -e MODE=$MODE -e RAMP=$RAMP -e HOLD=$HOLD -e DELAY=$DELAY --summary-export=summary.json loadtest/k6-visitors.js || echo "K6_EXIT_NONZERO (threshold crossed or aborted)"
+          k6 run -e STATIC_BASE=$STATIC -e STAGE=$STAGE -e MODE=$MODE -e RAMP=$RAMP -e HOLD=$HOLD -e DELAY=$DELAY --summary-export=summary.json loadtest/k6-visitors.js || echo "K6_EXIT_NONZERO (threshold crossed or aborted)"
           echo "end=$(date -u +%FT%TZ)"
           echo "=== SUMMARY_JSON ==="; cat summary.json

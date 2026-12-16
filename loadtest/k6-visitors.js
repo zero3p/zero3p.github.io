@@ -19,13 +19,16 @@ const STAGE = parseInt(__ENV.STAGE || "100", 10);
 const MODE = __ENV.MODE || "baseline";
 const RAMP = __ENV.RAMP || "1m";
 const HOLD = __ENV.HOLD || "4m";
-const PING_BASE = MODE === "optimized" ? 120 : 60;
-const PING_JIT = MODE === "optimized" ? 15 : 0;
+const PING_BASE = MODE === "baseline" ? 60 : 120;
+const PING_JIT = MODE === "baseline" ? 0 : 15;
 const DELAY = __ENV.DELAY || "45s";
 const PINGS = parseInt(__ENV.PINGS || "3", 10);
+const STATIC = (__ENV.STATIC_BASE || "").replace(/\/+$/, "");
+const STATIC_OK = /^https:\/\/([a-z0-9]+\.)?ze-zero-preview\.pages\.dev$/.test(STATIC);
 const ORIGIN = "https://zero3p.github.io"; // the Edge Functions only answer this Origin (sent as a header; no request goes to github.io)
 
 if (!SB || !KEY || !FN_KEY) throw new Error("Set SUPABASE_URL, SUPABASE_KEY and FN_KEY (staging only).");
+if (MODE === "cloudflare" && !STATIC_OK) throw new Error("MODE=cloudflare needs STATIC_BASE=https://<id>.ze-zero-preview.pages.dev (the preview only; never github.io)");
 if (SB.indexOf(PROD_REF) > -1) throw new Error("Refusing to load-test the PRODUCTION Supabase project.");
 if (SB.indexOf(STAGING_REF) < 0) throw new Error("Only the staging project " + STAGING_REF + " may be tested.");
 
@@ -49,6 +52,7 @@ export const options = {
     http_req_duration: [{ threshold: "p(95)<2000", abortOnFail: true, delayAbortEval: DELAY }],
     "http_req_duration{kind:rest}": ["p(95)<1500", "p(99)<3000"],
     "http_req_duration{kind:fn}": ["p(95)<2000", "p(99)<4000"],
+    "http_req_duration{kind:static}": ["p(95)<1500"],
     ze_home_load_ms: ["p(95)<4000"],
   },
   summaryTrendStats: ["avg", "min", "med", "p(90)", "p(95)", "p(99)", "max"],
@@ -71,6 +75,17 @@ export default function () {
       ]);
       r.forEach((x) => rec(x, "home rest"));
       try { items = r[0].json().map((x) => x.data); } catch (e) { items = []; }
+    } else if (MODE === "cloudflare") {
+      // static layer from the Cloudflare preview: page shell, CDN snapshot, first screen of WebP thumbnails
+      const st = http.batch([
+        ["GET", STATIC + "/", null, T("static", "index")],
+        ["GET", STATIC + "/data/public.json", null, T("static", "public_json")],
+      ]);
+      st.forEach((x) => rec(x, "static"));
+      let keys = []; let list = [];
+      try { const j = st[1].json(); list = (j.items || []).map((x) => x.data); keys = (j.thumbs || []).slice(0, 24); } catch (e) { list = []; }
+      items = list.length ? list : Array.from({ length: 367 }, (_, i) => ({ n: "Synthetic Game " + (i + 1) }));
+      if (keys.length) rec(http.batch(keys.map((k) => ["GET", STATIC + "/assets/thumbs/" + k + ".webp", null, T("static", "thumb")]))[0], "thumb");
     } else {
       items = Array.from({ length: 367 }, (_, i) => ({ n: "Synthetic Game " + (i + 1) })); // names only; snapshot is served by the CDN
     }
