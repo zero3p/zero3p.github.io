@@ -30,7 +30,8 @@ const STATIC_OK = /^https:\/\/([a-z0-9]+\.)?ze-zero-preview\.pages\.dev$/.test(S
 const ORIGIN = "https://zero3p.github.io"; // the Edge Functions only answer this Origin (sent as a header; no request goes to github.io)
 
 if (!SB || !KEY || !FN_KEY) throw new Error("Set SUPABASE_URL, SUPABASE_KEY and FN_KEY (staging only).");
-if (MODE === "cloudflare" && !STATIC_OK) throw new Error("MODE=cloudflare needs STATIC_BASE=https://<id>.ze-zero-preview.pages.dev (the preview only; never github.io)");
+const CDN = MODE === "cloudflare" || MODE === "cdnstats"; // cdnstats = cloudflare + like totals/download counters read from public.json (no per-visitor calls)
+if (CDN && !STATIC_OK) throw new Error("MODE=cloudflare needs STATIC_BASE=https://<id>.ze-zero-preview.pages.dev (the preview only; never github.io)");
 if (SB.indexOf(PROD_REF) > -1) throw new Error("Refusing to load-test the PRODUCTION Supabase project.");
 if (SB.indexOf(STAGING_REF) < 0) throw new Error("Only the staging project " + STAGING_REF + " may be tested.");
 
@@ -78,7 +79,7 @@ export default function () {
       ]);
       r.forEach((x) => rec(x, "home rest"));
       try { items = r[0].json().map((x) => x.data); } catch (e) { items = []; }
-    } else if (MODE === "cloudflare") {
+    } else if (CDN) {
       // static layer from the Cloudflare preview: page shell, CDN snapshot, first screen of WebP thumbnails
       const st = http.batch([
         ["GET", STATIC + "/", null, T("static", "index")],
@@ -92,8 +93,10 @@ export default function () {
     } else {
       items = Array.from({ length: 367 }, (_, i) => ({ n: "Synthetic Game " + (i + 1) })); // names only; snapshot is served by the CDN
     }
-    rec(http.get(SB + "/rest/v1/game_stats?select=*", Object.assign({ headers: H }, T("rest", "game_stats"))), "game_stats");
-    rec(http.get(SB + "/functions/v1/download-counts", Object.assign({ headers: HF }, T("fn", "download_counts"))), "download-counts");
+    if (MODE !== "cdnstats") {
+      rec(http.get(SB + "/rest/v1/game_stats?select=*", Object.assign({ headers: H }, T("rest", "game_stats"))), "game_stats");
+      rec(http.get(SB + "/functions/v1/download-counts", Object.assign({ headers: HF }, T("fn", "download_counts"))), "download-counts");
+    }
     rec(trk(SB + "/functions/v1/" + TRACK_FN, JSON.stringify({ visitor, session, event: "view", page_type: "home", page_key: "" }),
       Object.assign({ headers: HT }, T("fn", "track_view"))), "track view");
   });
