@@ -15,6 +15,13 @@ const pj2 = await head("/data/public.json", { headers: { "If-None-Match": pj.hea
 const pj3 = await head("/data/public.json"); log("public.json cf-cache-status 2nd", pj3.headers.get("cf-cache-status"));
 const leak = /eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.|sb_secret_|service_role/.test(pjt); log("public.json secret scan", leak ? "LEAK" : "clean");
 const th = (pjo.thumbs || [])[0]; if (th) { const r = await head(`/assets/thumbs/${th}.webp`); log("thumb sample", `${r.status} ${r.headers.get("content-type")} ${r.headers.get("content-length")}B cache=${r.headers.get("cache-control")}`); }
+{ const st = pjo.stats || null, dl = pjo.dl || null;
+  const flat = dl && Object.values(dl).every((v) => typeof v === "number" && v >= 0), pairs = st && Object.values(st).every((a) => Array.isArray(a) && a.length === 2 && a.every((x) => Number.isFinite(x) && x >= 0));
+  log("public.json stats/dl", `stats=${st ? Object.keys(st).length : "absent"} pairsOk=${pairs} dl=${dl ? Object.keys(dl).length : "absent"} flatNumbers=${flat} sumDl=${dl ? Object.values(dl).reduce((a, b) => a + b, 0) : 0}`);
+  const OLD = (process.env.OLD_URL || "").replace(/\/+$/, "");
+  if (/^https:\/\/[a-z0-9.-]+\.pages\.dev$/.test(OLD)) { const o = await (await fetch(OLD + "/data/public.json")).json().catch(() => null);
+    if (o && Array.isArray(o.items)) { const a = new Set(o.items.map((x) => x.id)), b = new Set(pjo.items.map((x) => x.id)); const miss = [...a].filter((x) => !b.has(x)), extra = [...b].filter((x) => !a.has(x));
+      log("public.json games vs previous preview", `old=${a.size} new=${b.size} missingInNew=${JSON.stringify(miss)} addedInNew=${JSON.stringify(extra)} namesEqual=${JSON.stringify(o.items.map((x) => x.data.n)) === JSON.stringify(pjo.items.map((x) => x.data.n))}`); } } }
 const hh = (await (await head("/")).text()); log("hardcoded github.io in index.html", (hh.match(/zero3p\.github\.io/g) || []).length);
 
 // 2) internal link crawl (HEAD/GET up to 200 links)
@@ -38,9 +45,10 @@ const profiles = { desktop: { viewport: { width: 1366, height: 800 } }, phone: d
 for (const [name, prof] of Object.entries(profiles)) {
   const ctx = await browser.newContext({ ...prof, serviceWorkers: "allow" });
   const pg = await ctx.newPage();
-  const errs = [], blocked = [], reqs = { sbItems: 0, sbOther: 0, publicJson: 0, thumbs: 0, thumbBad: 0, originals: 0 };
+  const errs = [], blocked = [], reqs = { statsCalls: 0, dlCalls: 0, sbItems: 0, sbOther: 0, publicJson: 0, thumbs: 0, thumbBad: 0, originals: 0 };
   pg.on("pageerror", (e) => errs.push(String(e).slice(0, 120)));
   pg.on("console", (m) => { if (m.type() === "error") { const t = m.text().slice(0, 140); (/CORS|Access-Control|net::ERR_FAILED|Failed to load resource/.test(t) ? blocked : errs).push(t); } });
+  pg.on("request", (q) => { const u = q.url(); if (u.includes("/rest/v1/game_stats")) reqs.statsCalls++; if (u.includes("/functions/v1/download-counts")) reqs.dlCalls++; });
   pg.on("response", (r) => { const u = r.url();
     if (u.includes("supabase.co/rest/v1/items")) reqs.sbItems++; else if (u.includes("supabase.co")) reqs.sbOther++;
     if (u.endsWith("/data/public.json")) reqs.publicJson++;
