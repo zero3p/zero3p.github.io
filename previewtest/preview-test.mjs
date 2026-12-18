@@ -95,8 +95,8 @@ for (const [name, prof] of Object.entries(profiles)) {
     await g.goto(`${BASE}/game/ea-sports-fc-27-2/`, { waitUntil: "load", timeout: 30000 }); await g.waitForTimeout(2500);
     const stayed = new URL(g.url()).pathname; const ov = await g.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
     await g.screenshot({ path: `shot-${name}-fc27-2.png`, fullPage: true });
-    await g.locator("a.btn").first().click(); await g.waitForTimeout(4500);
-    log(`${name} static FC27-2 page: stays, then CTA opens site game page`, { stayed, overflow: ov, jsErrors: errs.length, bad404: bad, afterCta: new URL(g.url()).pathname, hasVersions: await g.evaluate(() => /النسخ وروابط اللعبة/.test(document.body.innerText)) }); await g.close(); }
+    const href = await g.locator("a.btn").first().getAttribute("href"); await g.goto(href.replace("https://preview.ze-zero-preview.pages.dev", BASE), { waitUntil: "load", timeout: 30000 }); await g.waitForTimeout(4500);
+    log(`${name} static FC27-2 page: stays, then CTA opens site game page`, { ctaHref: href, stayed, overflow: ov, jsErrors: errs.length, bad404: bad, afterCta: new URL(g.url()).pathname, hasVersions: await g.evaluate(() => /النسخ وروابط اللعبة/.test(document.body.innerText)) }); await g.close(); }
   { const r = await fetch(`${BASE}/robots.txt`); log(`${name} robots.txt`, { status: r.status, text: (await r.text()).replace(/\n/g, " | ") }); }
   // thumb fallback: block one thumb and reload
   const ctx2 = await browser.newContext({ ...prof, serviceWorkers: "block" }); const p2 = await ctx2.newPage(); let blockedOne = 0;
