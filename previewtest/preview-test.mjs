@@ -86,6 +86,18 @@ for (const [name, prof] of Object.entries(profiles)) {
     await g.goto(BASE + q, { waitUntil: "load", timeout: 30000 }).catch(() => {}); await g.waitForTimeout(4000);
     const t = await g.evaluate(() => document.body.innerText); const path1 = new URL(g.url()).pathname;
     log(`${name} gp link ${lbl}`, { ok: path1 === want && txt.test(t) && nav.length === 1, path: path1, navigations: nav.length }); await g.close(); }
+  // static game pages: readable HTML without JavaScript, no redirect, real data only, CTA stays on this host
+  for (const sl of ["ea-sports-fc-27", "ea-sports-fc-27-2", "fc-27", "gta-v", "saros"]) {
+    const html = await (await fetch(`${BASE}/game/${sl}/`)).text();
+    const g = { title: (/<title>([^<]*)<\/title>/.exec(html) || [])[1], desc: ((/name="description" content="([^"]*)"/.exec(html) || [])[1] || "").length, canon: (/rel="canonical" href="([^"]*)"/.exec(html) || [])[1], robots: /content="index,follow"/.test(html), redirect: /location\.replace/.test(html), h1: /<h1>/.test(html), facts: /class="facts"/.test(html), versions: /النسخ وروابط التحميل/.test(html), ld: /application\/ld\+json/.test(html), cta: /href="https:\/\/preview\.ze-zero-preview\.pages\.dev\/\?gp=/.test(html), realUrlsLeaked: /href="https?:\/\/(?!zero3p|preview\.ze-zero|fonts|www\.youtube)[^"]*(mediafire|mega\.nz|drive\.google|1fichier|gofile|pixeldrain)/i.test(html), bytes: html.length };
+    log(`${name} static page ${sl}`, g); }
+  { const g = await ctx.newPage(); const errs = []; g.on("pageerror", (e) => errs.push(e.message)); const bad = []; g.on("response", (r) => { if (r.status() >= 400 && r.url().startsWith(BASE)) bad.push(r.status() + " " + r.url().replace(BASE, "")); });
+    await g.goto(`${BASE}/game/ea-sports-fc-27-2/`, { waitUntil: "load", timeout: 30000 }); await g.waitForTimeout(2500);
+    const stayed = new URL(g.url()).pathname; const ov = await g.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
+    await g.screenshot({ path: `shot-${name}-fc27-2.png`, fullPage: true });
+    await g.locator("a.btn").first().click(); await g.waitForTimeout(4500);
+    log(`${name} static FC27-2 page: stays, then CTA opens site game page`, { stayed, overflow: ov, jsErrors: errs.length, bad404: bad, afterCta: new URL(g.url()).pathname, hasVersions: await g.evaluate(() => /النسخ وروابط اللعبة/.test(document.body.innerText)) }); await g.close(); }
+  { const r = await fetch(`${BASE}/robots.txt`); log(`${name} robots.txt`, { status: r.status, text: (await r.text()).replace(/\n/g, " | ") }); }
   // thumb fallback: block one thumb and reload
   const ctx2 = await browser.newContext({ ...prof, serviceWorkers: "block" }); const p2 = await ctx2.newPage(); let blockedOne = 0;
   await p2.route("**/assets/thumbs/**", (route) => { if (blockedOne++ < 5) route.fulfill({ status: 404, body: "" }); else route.continue(); });
