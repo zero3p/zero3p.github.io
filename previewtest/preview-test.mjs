@@ -70,7 +70,7 @@ for (const [name, prof] of Object.entries(profiles)) {
   // category chips
   const chips = await pg.$$eval("[class*=chip] , .chip, nav a", (els) => els.map((e) => (e.textContent || "").trim()).filter(Boolean).slice(0, 12)); log(`${name} chips/nav`, chips);
   // game pages: the 5 formerly-404 slugs + GTA 6 static page (its script redirects to the live github.io site, so that host is stubbed here: nothing is loaded from it)
-  const slugs = ["dying-light-the-beast", "silent-hill-f", "captain-tsubasa-2-world-fighters", "spongebob-squarepants-titans-of-the-tide", "aphelion", "grand-theft-auto-vi-gta-6"];
+  const slugs = ["dying-light-the-beast", "silent-hill-f", "captain-tsubasa-2-world-fighters", "spongebob-squarepants-titans-of-the-tide", "aphelion", "grand-theft-auto-vi-gta-6", "saros", "returnal", "hell-is-us", "monster-hunter-wilds-premium-deluxe-edition", "cronos-the-new-dawn", "gta-v"];
   const gp = {};
   for (const sl of slugs) { const r = await fetch(`${BASE}/game/${sl}/`); gp[sl] = r.status; }
   log(`${name} game pages HTTP`, gp);
