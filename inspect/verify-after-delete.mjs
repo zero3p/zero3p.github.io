@@ -28,3 +28,4 @@ const canonBad = gen.filter((s) => !page(s).includes(`rel="canonical" href="http
 say("internal_game_links", { checked: links, dead, canonicalWrong: canonBad, withRedirect: gen.filter((s) => /location\.replace/.test(page(s))).length });
 // who links to the removed page today (main's committed static pages + old SPA links)
 say("main_pages_linking_to_-2", main.filter((s) => /ea-sports-fc-27-2\//.test(fs.readFileSync(`main/game/${s}/index.html`, "utf8")) && s !== "ea-sports-fc-27-2"));
+// touch 1797634333

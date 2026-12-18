@@ -18,3 +18,15 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: node tool/inspect/verify-after-delete.mjs
+      - name: Final check on generated output (read-only, inside runner)
+        working-directory: seo
+        run: |
+          node --test tests/*.test.mjs 2>&1 | grep -E '^# (tests|pass|fail)'
+          echo "--- validate-site on freshly generated pages"
+          node scripts/validate-site.mjs
+          node scripts/build-info-pages.mjs --check && echo info-pages-ok
+          grep -c 'location.replace' sitemap-games.xml || true
+          echo "pages_with_location_replace: $(grep -l 'location\.replace' game/*/index.html | wc -l)"
+          echo "fc27_dirs: $(ls game | grep -E 'fc-27|ea-sports-fc-27' | wc -l)"
+          echo "gp_fix_in_core: $(grep -c "replace(/\\/{2,}/g" assets/js/ze-core.js)"
+          git -C . diff --stat origin/main --stat -- assets index.html service-worker.js | tail -1 || true
