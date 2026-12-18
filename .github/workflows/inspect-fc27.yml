@@ -21,7 +21,7 @@ jobs:
       - name: Final check on generated output (read-only, inside runner)
         working-directory: seo
         run: |
-          node --test tests/*.test.mjs 2>&1 | grep -E '^# (tests|pass|fail)'
+          node --version; for f in tests/*.test.mjs; do echo "== $f"; node --test $f 2>&1 | grep -E '^# (tests|pass|fail)|^not ok|^\s+(error|code|name):|Error' | head -8; done
           echo "--- validate-site on freshly generated pages"
           node scripts/validate-site.mjs
           node scripts/build-info-pages.mjs --check && echo info-pages-ok
