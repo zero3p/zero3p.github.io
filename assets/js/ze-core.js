@@ -554,7 +554,9 @@ terms:function(){return wrap('terms',lang=='ar'?`<p>آخر تحديث: 13 كان
 function curPg(){var h=(location.hash||'').slice(1);return PGS[h]?h:''}
 function pageUI(){var h=curPg();var zh=document.querySelector('.zero-hero'),zb=document.querySelector('.zero-benefits');if(zh)zh.style.display=h?'none':'';if(zb)zb.style.display=h?'none':'';$('main').style.display=h?'none':'';$('tabs').style.display=h?'none':'';$('page').style.display=h?'block':'none';if(h){$('page').innerHTML=PGS[h]();document.title=PG[h][lang]+' | ZERO';if(h==='game'){var gk=gpIndex();if(gk>-1&&SB_URL){curK=gk;socUI(gk);loadComments(gk)}}}else document.title='ZE – ZERO | زيرو';var t=lang=='ar'?'إعلان':'Advertisement';$('ad-top').dataset.l=t;$('ad-bot').dataset.l=t;document.body.classList.toggle('ads',ADS&&!isPrem())}
 
-(function(){var m=/[?&]gp=([^&]+)/.exec(location.search);if(m){try{var p=decodeURIComponent(m[1]).split(/[?#]/)[0];if(/^\/game\/[^\/]+\/?$/.test(p))history.replaceState(null,'',p)}catch(e){}}})();
+/* Old ?gp=/game/<slug>/ links. Tolerant parsing: repeated slashes (/game//gta-v), a missing leading or trailing slash are normalised to /game/<slug>/.
+   Only history.replaceState is used (no reload, no navigation), so it can never loop; an unknown slug shows the normal 'Page not found' game page. */
+(function(){var m=/[?&]gp=([^&]+)/.exec(location.search);if(m){try{var p=('/'+decodeURIComponent(m[1]).split(/[?#]/)[0]).replace(/\/{2,}/g,'/');if(/^\/game\/[^\/]+\/?$/.test(p)){if(p.slice(-1)!=='/')p+='/';history.replaceState(null,'',p)}}catch(e){}}})();
 function gpSlugify(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60).replace(/-+$/,'')}
 function gpSlugs(){
  var used={},out=[];
