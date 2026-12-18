@@ -80,6 +80,12 @@ for (const [name, prof] of Object.entries(profiles)) {
   { const g = await ctx.newPage(); const t1 = Date.now(); // the same URL the static page redirects to, but on THIS site: opens the game details
     await g.goto(`${BASE}/?gp=%2Fgame%2Fgrand-theft-auto-vi-gta-6%2F`, { waitUntil: "load", timeout: 30000 }).catch(() => {}); await g.waitForTimeout(3000);
     log(`${name} ?gp= on preview`, { loadMs: Date.now() - t1, url: g.url().replace(BASE, ""), cards: await g.evaluate(() => document.querySelectorAll(".card").length) }); await g.close(); }
+  // old ?gp= links on the preview (repeated slashes, missing slashes, unknown game, junk) - one full navigation each, final path checked
+  for (const [lbl, q, want, txt] of [["broken /game//gta-v", "/?gp=/game//gta-v", "/game/gta-v/", /GTA V/], ["correct encoded", "/?gp=%2Fgame%2Fgta-v%2F", "/game/gta-v/", /GTA V/], ["no trailing slash", "/?gp=/game/gta-v", "/game/gta-v/", /GTA V/], ["non-existent game", "/?gp=/game//no-such-game", "/game/no-such-game/", /Page not found|الصفحة غير موجودة/], ["junk //evil.com", "/?gp=//evil.com/game/x/", "/", /ZERO|زيرو/]]) {
+    const g = await ctx.newPage(); const nav = []; g.on("request", (r) => { if (r.isNavigationRequest() && r.frame() === g.mainFrame()) nav.push(r.url()); });
+    await g.goto(BASE + q, { waitUntil: "load", timeout: 30000 }).catch(() => {}); await g.waitForTimeout(4000);
+    const t = await g.evaluate(() => document.body.innerText); const path1 = new URL(g.url()).pathname;
+    log(`${name} gp link ${lbl}`, { ok: path1 === want && txt.test(t) && nav.length === 1, path: path1, navigations: nav.length }); await g.close(); }
   // thumb fallback: block one thumb and reload
   const ctx2 = await browser.newContext({ ...prof, serviceWorkers: "block" }); const p2 = await ctx2.newPage(); let blockedOne = 0;
   await p2.route("**/assets/thumbs/**", (route) => { if (blockedOne++ < 5) route.fulfill({ status: 404, body: "" }); else route.continue(); });
