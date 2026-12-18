@@ -1,0 +1,17 @@
+name: Live check (read-only)
+on:
+  push:
+    branches: [verify-live]
+    paths: [livecheck/**]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install playwright --no-save >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+      - run: node livecheck/live-check.mjs
