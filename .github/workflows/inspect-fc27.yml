@@ -10,6 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with: { path: tool }
+      - uses: actions/checkout@v4
+        with: { ref: seo-game-pages, path: seo }
+      - uses: actions/checkout@v4
+        with: { ref: main, path: main }
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
-      - run: node inspect/fc27.mjs
+      - run: node tool/inspect/verify-after-delete.mjs
