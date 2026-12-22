@@ -108,7 +108,7 @@ const n = (calls, re) => calls.filter(c => re.test(c)).length;
   const count = async r => { root = r; const t = await mk(browser, { snap: snap(), ctx: { serviceWorkers: 'block' } }); await t.page.goto(URL); await t.page.waitForTimeout(2500); const h = t.calls.filter(c => c !== 'SNAPSHOT').length; await t.page.evaluate(() => showDet(0)); await t.page.waitForTimeout(1000); const all = t.calls.filter(c => c !== 'SNAPSHOT'); await t.ctx.close(); return { home: h, afterGame: all.length, gs: n(all, /game_stats/), dl: n(all, /download-counts/), cm: n(all, /comments/) }; };
   const o = await count(OLD), nw = await count(NEW); console.log('COUNT old', JSON.stringify(o), 'new', JSON.stringify(nw));
   ok('J1 new version makes fewer Supabase requests than the old one', nw.home < o.home && o.gs === 1 && o.dl === 1 && nw.gs === 0 && nw.dl === 0 && nw.cm === o.cm, JSON.stringify({ o, nw }));
-  // I. Service worker + cache after the version change (old v18 site -> new v19 site on the same origin)
+  // I. Service worker + cache after the version change (old v18 site -> new v20 site on the same origin)
   root = OLD; const ctx = await browser.newContext(); const t2 = { calls: [] };
   const sw = async p => p.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); return { active: !!(r && r.active), keys: await caches.keys() } });
   const page = await ctx.newPage(); const jsonVer = { v: 1 };
@@ -117,10 +117,10 @@ const n = (calls, re) => calls.filter(c => re.test(c)).length;
   await page.goto(URL); await page.waitForTimeout(2500); await page.reload(); await page.waitForTimeout(1500);
   let s1 = await sw(page); ok('I1 old version installs v18 cache', s1.active && s1.keys.includes('ze-zero-pwa-v18'), JSON.stringify(s1.keys));
   root = NEW; await page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); await r.update() }); await page.waitForTimeout(2500); await page.reload(); await page.waitForTimeout(2500);
-  let s2 = await sw(page); ok('I2 new version activates v19 and removes v18', s2.keys.includes('ze-zero-pwa-v19') && !s2.keys.includes('ze-zero-pwa-v18'), JSON.stringify(s2.keys));
+  let s2 = await sw(page); ok('I2 new version activates v20 and removes v18', s2.keys.includes('ze-zero-pwa-v20') && !s2.keys.includes('ze-zero-pwa-v18'), JSON.stringify(s2.keys));
   const js = await page.evaluate(() => fetch('/assets/js/ze-core.js').then(r => r.text()).then(t => t.includes('loadCountsLive')));
   ok('I3 page now runs the NEW ze-core.js (not a stale cached one)', js);
-  const cached = await page.evaluate(async () => { const c = await caches.open('ze-zero-pwa-v19'); return (await c.keys()).map(r => r.url).filter(u => /public\.json/.test(u)).length });
+  const cached = await page.evaluate(async () => { const c = await caches.open('ze-zero-pwa-v20'); return (await c.keys()).map(r => r.url).filter(u => /public\.json/.test(u)).length });
   ok('I4 public.json is never stored by the service worker', cached === 0);
   body = snap({ rev: 'two', stats: { 'GTA V': [99, 9] } }); const fresh = await page.evaluate(() => fetch('/data/public.json', { cache: 'no-store' }).then(r => r.json()).then(j => j.rev));
   ok('I5 a refreshed snapshot is served immediately (no stale SW copy)', fresh === 'two', fresh);

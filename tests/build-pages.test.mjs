@@ -56,3 +56,17 @@ test("after the FC 27 items are deleted their pages are removed and not recreate
   // no page links to a page that does not exist
   for (const s of ["hades", "celeste"]) for (const m of fs.readFileSync(path.join(cwd, "game", s, "index.html"), "utf8").matchAll(/zero3p\.github\.io\/game\/([^/"]+)\//g)) assert.ok(slugs(cwd).includes(m[1]), s + " links to missing " + m[1]);
 });
+
+test("visible covers use the GitHub-hosted thumbnail when it exists; og:image keeps the original; fallback to the original otherwise", () => {
+  const cwd = fs.mkdtempSync(path.join(os.tmpdir(), "bp-"));
+  const cover = (k) => `https://mock.supabase.co/storage/v1/object/public/covers/${k}.jpg`;
+  fs.mkdirSync(path.join(cwd, "assets", "thumbs"), { recursive: true });
+  fs.writeFileSync(path.join(cwd, "assets", "thumbs", "k1.webp"), "x");
+  run(cwd, [item(2, { n: "Hades", c: "pc", d: "d", img: cover("k1") }), item(1, { n: "Celeste", c: "pc", d: "d", img: cover("k2") })]);
+  const hades = fs.readFileSync(path.join(cwd, "game", "hades", "index.html"), "utf8");
+  assert.ok(hades.includes('src="/assets/thumbs/k1.webp"'));
+  assert.ok(hades.includes(`og:image" content="${cover("k1")}"`));
+  const celeste = fs.readFileSync(path.join(cwd, "game", "celeste", "index.html"), "utf8");
+  assert.ok(celeste.includes(`src="${cover("k2")}"`) && !celeste.includes("/assets/thumbs/k2"));
+  assert.ok(celeste.includes('src="/assets/thumbs/k1.webp"'), "related link of Hades uses its thumbnail");
+});

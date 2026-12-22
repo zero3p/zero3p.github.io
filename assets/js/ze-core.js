@@ -351,7 +351,7 @@ function zeBannerDraw(pool,byDl){
  list.forEach(function(i){
   var k=ITEMS.indexOf(i);if(k<0)return;
   var cat=TABS.filter(function(x){return x.id==i.c})[0]||CAT_ROWS.filter(function(x){return x.slug==i.c})[0]||{ar:i.c,en:i.c},ct=cat[lang]||cat.ar||cat.en||'';
-  slides+='<div class="zb-slide zb-game" data-k="'+k+'" style="--zb-bg:url(\''+esc(i.img)+'\')"><img class="zb-cover" loading="lazy" alt="" src="'+esc(i.img)+'"><div class="zb-txt"><span class="zb-kick">'+esc(ct)+(i.yr?' • '+esc(i.yr):'')+'</span><h2 dir="auto">'+esc(L?(i.a||i.n):i.n)+'</h2>'+(i.s?'<p dir="ltr">'+esc(i.s)+'</p>':'')+'<a class="zb-cta" href="'+gpUrl(k)+'" onclick="return gpGo('+k+')">'+(L?'تفاصيل وتحميل':'Details & download')+' <b>←</b></a></div></div>'});
+  slides+='<div class="zb-slide zb-game" data-k="'+k+'" style="--zb-bg:url(\''+esc(zeThumbOf(i.img)||i.img)+'\')"><img class="zb-cover" loading="lazy" alt="" src="'+esc(zeThumbOf(i.img)||i.img)+'"'+(zeThumbOf(i.img)?' data-zt="'+esc(i.img)+'" onerror="zeThumbFail(this)"':'')+'><div class="zb-txt"><span class="zb-kick">'+esc(ct)+(i.yr?' • '+esc(i.yr):'')+'</span><h2 dir="auto">'+esc(L?(i.a||i.n):i.n)+'</h2>'+(i.s?'<p dir="ltr">'+esc(i.s)+'</p>':'')+'<a class="zb-cta" href="'+gpUrl(k)+'" onclick="return gpGo('+k+')">'+(L?'تفاصيل وتحميل':'Details & download')+' <b>←</b></a></div></div>'});
  el.innerHTML='<div class="zb-track" tabindex="0">'+slides+'</div><button type="button" class="zb-arr zb-prev" aria-label="prev">›</button><button type="button" class="zb-arr zb-next" aria-label="next">‹</button><div class="zb-dots"></div>';
  /* upgrade to wide IGDB screenshots when the game has them (existing game-media cache/function) */
  [].forEach.call(el.querySelectorAll('.zb-game'),function(sl){var o=ITEMS[+sl.dataset.k];if(!o||typeof gmGet!=='function')return;
@@ -1630,10 +1630,10 @@ try{(function(){
  function show(n,first){
   var it=HS.list[n];if(!it)return;var o=it.o,ar=lang=='ar',el=box();if(!el)return;
   var nb=HS.bgs[layer=1-layer],ob=HS.bgs[1-layer];
-  nb.style.backgroundImage='url("'+String(o.img).replace(/"/g,'%22')+'")';
+  nb.style.backgroundImage='url("'+String(zeThumbOf(o.img)||o.img).replace(/"/g,'%22')+'")';
   nb.classList.remove('on');void nb.offsetWidth;nb.classList.add('on');if(!first&&ob)ob.classList.remove('on');
   var card=el.querySelector('#hsCard'),im=card.querySelector('img');
-  var nn=im.cloneNode(false);nn.src=o.img;nn.alt=ar?(o.a||o.n):o.n;card.replaceChild(nn,im);
+  var nn=im.cloneNode(false);var tsrc=zeThumbOf(o.img);delete nn.dataset.zt;nn.onerror=null;if(tsrc){nn.dataset.zt=o.img;nn.onerror=function(){var u=nn.dataset.zt;if(u){delete nn.dataset.zt;nn.src=u}}}nn.src=tsrc||o.img;nn.alt=ar?(o.a||o.n):o.n;card.replaceChild(nn,im);
   card.querySelector('.hs-badge').textContent=badge(it.w,o);
   card.querySelector('.hs-name').textContent=ar?(o.a||o.n):o.n;
   el.querySelector('.hs-lbl').textContent=ar?'✦ مقترح لك':'✦ Suggested';if(gmAuto())try{gmedHero(o,el,function(ms){HS.hold=Math.max(HS.hold,Date.now()+ms)})}catch(e){}
