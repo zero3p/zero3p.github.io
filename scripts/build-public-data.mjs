@@ -26,6 +26,26 @@ const JWT_RE = /eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{5,}/;
 const SECRET_RE = /(service_role|sb_secret_|\bsk-[A-Za-z0-9]{16,}|-----BEGIN [A-Z ]*PRIVATE KEY)/;
 const PROTECTED_FIELDS = ["u", "tr", "ad", "ad2"]; // download-link fields: only the "@" / "#" placeholders may ever be published
 
+/** Fields that never go into the public snapshot. The archive password ("pw") is fetched live for the one game that is opened
+ *  (the item keeps a marker pwh:1 so the page knows a password exists). */
+export const SNAPSHOT_STRIP = ["pw"];
+const SENSITIVE_KEY_RE = /(^|_)(e-?mail|token|secret|passw(or)?d|api[-_]?key|phone|mobile|user[-_]?id|owner[-_]?id|ip[-_]?addr(ess)?)($|_)/i;
+export function publicRow(r) {
+  if (!r || !r.data || typeof r.data !== "object") return r;
+  const data = { ...r.data };
+  let had = false;
+  for (const f of SNAPSHOT_STRIP) if (f in data) { if (typeof data[f] === "string" && data[f]) had = true; delete data[f]; }
+  if (had) data.pwh = 1;
+  return { ...r, data };
+}
+function sensitiveKeys(v, where, out, depth = 0) {
+  if (!v || typeof v !== "object" || depth > 6) return;
+  for (const [k, x] of Object.entries(v)) {
+    if (SENSITIVE_KEY_RE.test(k)) out.push(`${where}: field "${k}" looks sensitive`);
+    sensitiveKeys(x, where, out, depth + 1);
+  }
+}
+
 /** Fail closed: returns a list of reasons why this payload must NOT be published. */
 export function leakScan(body) {
   const bad = [];
@@ -34,6 +54,8 @@ export function leakScan(body) {
   if (SECRET_RE.test(text)) bad.push("a secret-looking string is present");
   for (const r of body.items || []) {
     const d = r.data || {};
+    if (SNAPSHOT_STRIP.some((f) => f in d)) bad.push(`item ${r.id}: contains a field that must stay out of the snapshot`);
+    sensitiveKeys(d, `item ${r.id}`, bad);
     for (const f of PROTECTED_FIELDS) if (typeof d[f] === "string" && /^[a-z][a-z0-9+.-]*:/i.test(d[f])) bad.push(`item ${r.id}: protected field "${f}" holds a real link`);
     if (Array.isArray(d.links)) for (const l of d.links) if (l && typeof l.u === "string" && /^[a-z][a-z0-9+.-]*:/i.test(l.u)) bad.push(`item ${r.id}: a links[].u holds a real link`);
   }
@@ -95,7 +117,7 @@ export async function collect(fetchJson, thumbs = listThumbs(), fetchDl = null) 
   return {
     ...(stats ? { stats } : {}),
     ...(dl ? { dl } : {}),
-    items,
+    items: Array.isArray(items) ? items.map(publicRow) : items,
     categories,
     logos,
     theme: Array.isArray(theme) && theme[0] && theme[0].value !== undefined ? theme[0].value : null,

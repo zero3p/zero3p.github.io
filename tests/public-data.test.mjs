@@ -93,3 +93,31 @@ test("download counters stay a flat {key: count} object and stats are {game: [li
   assert.equal(compactDl({ counts: { G: 1 } }), undefined);       // a nested/unknown shape is dropped, never published as counters
   assert.equal(compactDl([1, 2]), undefined);
 });
+
+import { publicRow } from "../scripts/build-public-data.mjs";
+test("archive passwords never reach the snapshot: pw is removed and replaced by the marker pwh:1; other fields are untouched", async () => {
+  const rows = [
+    { id: 1, data: { n: "A", c: "ps5", pw: "secret-pass", nt: "note", u: "@", versions: [{ label: "v1", links: [{ t: "m", u: "@" }] }] } },
+    { id: 2, data: { n: "B", c: "ps4", pw: "", d: "x" } },
+    { id: 3, data: { n: "C", c: "ps4" } },
+  ];
+  const a = publicRow(rows[0]);
+  assert.equal(a.data.pw, undefined); assert.equal(a.data.pwh, 1);
+  assert.deepEqual({ ...a.data, pwh: undefined }, { n: "A", c: "ps5", nt: "note", u: "@", versions: [{ label: "v1", links: [{ t: "m", u: "@" }] }], pwh: undefined });
+  assert.equal(rows[0].data.pw, "secret-pass", "the input row is not mutated");
+  assert.equal(publicRow(rows[1]).data.pwh, undefined, "empty password: no marker");
+  assert.equal(publicRow(rows[2]).data.pwh, undefined);
+  const f = async (p) => p.includes("/items") ? rows : p.includes("site_categories") ? [{ slug: "ps5" }] : p.includes("platform_logos") ? [] : [];
+  const out = await collect(f, []);
+  assert.ok(!JSON.stringify(out).includes("secret-pass"), "password text is nowhere in the payload");
+  assert.equal(out.items[0].data.pwh, 1);
+  validate(out, null); // a stripped payload is publishable
+});
+test("leak scan refuses a payload that still carries pw or a sensitive-looking field", () => {
+  const mk = (d) => ({ items: [{ id: 1, data: { n: "A", ...d } }], categories: [{ slug: "x" }], logos: [] });
+  assert.ok(leakScan(mk({ pw: "x" })).length);
+  assert.ok(leakScan(mk({ email: "a@b.c" })).length);
+  assert.ok(leakScan(mk({ versions: [{ api_key: "k" }] })).length);
+  assert.ok(leakScan(mk({ user_id: "u" })).length);
+  assert.deepEqual(leakScan(mk({ pwh: 1, nt: "n", d: "ok", network: "psn", genres: ["a"] })), []);
+});

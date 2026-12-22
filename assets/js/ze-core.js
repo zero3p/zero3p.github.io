@@ -508,14 +508,14 @@ var DT={ar:{g:'اللعبة',u:'رابط التحديث',tr:'رابط التعر
 function lnk(k,f,u,t,g){if(!u||u=='#')return '';var c='btn'+(g?' g':''),s='style="text-align:center;text-decoration:none"';return f=='rv'?'<a class="'+c+'" target="_blank" rel="noopener" href="'+esc(u)+'" '+s+'>'+t+'</a>':'<a class="'+c+'" href="#" onclick="return cd('+k+',\''+f+'\')" '+s+'>'+t+'</a>'}
 var detHistoryOpen=false;
 function showDet(k){var o=ITEMS[k],D=DT[lang],c=COL[o.c]||COL.app,nm=esc(lang=='ar'?o.a:o.n);
- $('dbox').innerHTML='<h3><span>'+nm+'</span><button class="btn g" onclick="closeDet()">✕</button></h3><div class="cover dcv" style="border-radius:12px;background:'+(o.img?'#000 url('+o.img+') center/cover no-repeat':'linear-gradient(135deg,'+c[0]+','+c[1]+')')+'">'+(o.img?'':'<strong>'+nm+'</strong>')+'</div><div class="zcin" data-n="'+esc(o.n)+'"></div><div id="gmed"></div>'+(o.d?'<p style="margin:0;color:var(--mu);font-size:14px;white-space:pre-wrap">'+esc(o.d)+'</p>':'')+(o.genres&&o.genres.length?'<div style="font-size:13px;color:var(--mu)">'+(lang=='ar'?'النوع':'Genres')+': '+esc(o.genres.join('، '))+'</div>':'')+(o.mode?'<div style="font-size:13px;color:var(--mu)">'+(lang=='ar'?'اللعب':'Play mode')+': '+esc(o.mode=='single'?'فردي':o.mode=='multi'?'جماعي':'فردي وجماعي')+'</div>':'')+(o.network?'<div style="font-size:13px;color:var(--mu)">'+(lang=='ar'?'الاتصال':'Network')+': '+esc(o.network)+'</div>':'')+(o.featured?'<div style="font-size:13px;color:#f59e0b">★ '+(lang=='ar'?'لعبة مميزة':'Featured')+'</div>':'')+plgDet(o)+[[D.sz,o.s],[lang=='ar'?'رقم النسخة':'Version ID',o.cn],[lang=='ar'?'سنة الإصدار':'Release year',o.yr],[lang=='ar'?'إصدار اللعبة':'Game version',o.gv],[lang=='ar'?'المنطقة':'Region',o.rg],[lang=='ar'?'صيغة اللعبة':'Format',o.fm],[lang=='ar'?'متطلبات التشغيل':'Requirements',o.rq],[lang=='ar'?'التحميلات':'Downloads',String(counts[ckey(o.n)]||0)]].map(function(r){return r[1]?'<div style="font-size:13px;color:var(--mu)">'+r[0]+': <span dir="auto">'+esc(r[1])+'</span></div>':''}).join('')+gpBtn(k,o)+(o.dp?'<div class="r2"><input id="ps4ip" dir="ltr" inputmode="decimal" placeholder="PS4 IP  192.168.x.x" value="'+esc(ps4ip())+'"><button class="btn" style="white-space:nowrap" onclick="sendPs4('+k+')">'+(lang=='ar'?'إرسال للبلايستيشن':'Send to PS4')+'</button></div>':'')+lnk(k,'up',o.up,D.u,1)+lnk(k,'tr',o.tr,D.tr,1)+lnk(k,'ad',o.ad,D.a,1)+lnk(k,'ad2',o.ad2,D.a2,1)+lnk(k,'sv',o.sv,D.sv,1)+lnk(k,'lc',o.lc,D.lc,1)+lnk(k,'rv',o.rv,D.r,1)+(o.nt?'<div style="font-size:13px;color:var(--mu);white-space:pre-wrap">'+D.nt+': '+esc(o.nt)+'</div>':'')+(o.pw?'<div style="font-size:13px;color:var(--mu)">'+D.p+'</div><div class="r2"><input readonly dir="ltr" value="'+esc(o.pw)+'"><button class="btn g" onclick="copyPw('+k+')">'+D.cp+'</button></div>':'')+'<div id="soc"></div>';
+ $('dbox').innerHTML='<h3><span>'+nm+'</span><button class="btn g" onclick="closeDet()">✕</button></h3><div class="cover dcv" style="border-radius:12px;background:'+(o.img?'#000 url('+o.img+') center/cover no-repeat':'linear-gradient(135deg,'+c[0]+','+c[1]+')')+'">'+(o.img?'':'<strong>'+nm+'</strong>')+'</div><div class="zcin" data-n="'+esc(o.n)+'"></div><div id="gmed"></div>'+(o.d?'<p style="margin:0;color:var(--mu);font-size:14px;white-space:pre-wrap">'+esc(o.d)+'</p>':'')+(o.genres&&o.genres.length?'<div style="font-size:13px;color:var(--mu)">'+(lang=='ar'?'النوع':'Genres')+': '+esc(o.genres.join('، '))+'</div>':'')+(o.mode?'<div style="font-size:13px;color:var(--mu)">'+(lang=='ar'?'اللعب':'Play mode')+': '+esc(o.mode=='single'?'فردي':o.mode=='multi'?'جماعي':'فردي وجماعي')+'</div>':'')+(o.network?'<div style="font-size:13px;color:var(--mu)">'+(lang=='ar'?'الاتصال':'Network')+': '+esc(o.network)+'</div>':'')+(o.featured?'<div style="font-size:13px;color:#f59e0b">★ '+(lang=='ar'?'لعبة مميزة':'Featured')+'</div>':'')+plgDet(o)+[[D.sz,o.s],[lang=='ar'?'رقم النسخة':'Version ID',o.cn],[lang=='ar'?'سنة الإصدار':'Release year',o.yr],[lang=='ar'?'إصدار اللعبة':'Game version',o.gv],[lang=='ar'?'المنطقة':'Region',o.rg],[lang=='ar'?'صيغة اللعبة':'Format',o.fm],[lang=='ar'?'متطلبات التشغيل':'Requirements',o.rq],[lang=='ar'?'التحميلات':'Downloads',String(counts[ckey(o.n)]||0)]].map(function(r){return r[1]?'<div style="font-size:13px;color:var(--mu)">'+r[0]+': <span dir="auto">'+esc(r[1])+'</span></div>':''}).join('')+gpBtn(k,o)+(o.dp?'<div class="r2"><input id="ps4ip" dir="ltr" inputmode="decimal" placeholder="PS4 IP  192.168.x.x" value="'+esc(ps4ip())+'"><button class="btn" style="white-space:nowrap" onclick="sendPs4('+k+')">'+(lang=='ar'?'إرسال للبلايستيشن':'Send to PS4')+'</button></div>':'')+lnk(k,'up',o.up,D.u,1)+lnk(k,'tr',o.tr,D.tr,1)+lnk(k,'ad',o.ad,D.a,1)+lnk(k,'ad2',o.ad2,D.a2,1)+lnk(k,'sv',o.sv,D.sv,1)+lnk(k,'lc',o.lc,D.lc,1)+lnk(k,'rv',o.rv,D.r,1)+(o.nt?'<div style="font-size:13px;color:var(--mu);white-space:pre-wrap">'+D.nt+': '+esc(o.nt)+'</div>':'')+((o.pw||o.pwh)?'<div style="font-size:13px;color:var(--mu)">'+D.p+'</div><div class="r2"><input readonly dir="ltr" id="zePwIn" value="'+esc(o.pw||'')+'"><button class="btn g" onclick="copyPw('+k+')">'+D.cp+'</button></div>':'')+'<div id="soc"></div>';
  rememberGame(o.n);curK=k;try{gmedDet(o)}catch(e){}var det=$('det');
  if(!det.classList.contains('on')){
   det.classList.add('on');
   document.body.style.overflow='hidden';
   if(!detHistoryOpen){detHistoryOpen=true;history.pushState({zeroDet:true},'',location.href)}
  }
- if(SB_URL){socUI(k);loadComments(k)}}
+ if(SB_URL){socUI(k);loadComments(k);if(o.pwh&&!o.pw)zeLoadPw(k)}}
 function closeDet(fromPop){
  var gmx=document.getElementById('gmed');if(gmx)gmx.innerHTML='';
  var det=$('det');
@@ -856,14 +856,20 @@ editItem=function(k){
  if(!isStaff())return toast(NOPERM);
  var o=ITEMS[k];
  if(!o)return;
- if(!dvHasSent(o)||!SB_URL||!o._id){_ei(k);veLoad(o);return}
+ if((!dvHasSent(o)&&!o.pwh)||!SB_URL||!o._id){_ei(k);veLoad(o);return}
  VEL=1;toast('جاري تحميل الروابط المحمية...');
- dvStaffLinks(o).then(function(m){
-  var mo=dvMerge(o,m);
+ Promise.all([dvHasSent(o)?dvStaffLinks(o):Promise.resolve(null),(o.pwh&&!o.pw)?zeLivePw(o):Promise.resolve(null)]).then(function(r){
+  var mo=r[0]?dvMerge(o,r[0]):Object.assign({},o);
+  if(r[1]){mo.pw=r[1];o.pw=r[1]}delete mo.pwh;
   if(dvHasSent(mo))throw 0;
   var keep=ITEMS[k];ITEMS[k]=mo;
   try{_ei(k)}finally{ITEMS[k]=keep}
   veLoad(mo);VEL=0}).catch(function(){VEL=0;toast('تعذر تحميل الروابط المحمية، لم يُفتح التعديل حتى لا تضيع الروابط')})};
+var _ai=archiveItem;
+archiveItem=function(k){
+ var o=ITEMS[k];
+ if(o&&o.pwh&&!o.pw&&SB_URL&&isAdmin()){zeLivePw(o).then(function(v){o.pw=v;_ai(k)}).catch(function(){toast('تعذر تحميل كلمة سر الأرشيف؛ لم يتغير شيء حتى لا تضيع')});return}
+ return _ai(k)};
 var _rf=resetForm;
 resetForm=function(){_rf();VE={versions:[],sections:[]};VEL=0;veDraw()};
 function veLoad(o){
@@ -1422,7 +1428,14 @@ function sbLoad(){
 }
 function sbLogin(){var e=$('lem').value.trim(),p=$('pw').value;fetch(SB_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:sbH(),body:JSON.stringify({email:e,password:p})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){setSess(d);return loadRole().then(function(r){if(!r){setSess(null);applyAdm();$('pw').value='';toast('هذا الحساب ليس أدمن ولا مشرفاً');return}$('pw').value='';applyAdm();openAdm()})}).catch(function(){toast('البريد أو كلمة السر غلط')})}
 function sbErrText(t){try{var j=JSON.parse(t);return j.message||j.error_description||j.error||j.msg||t}catch(e){return t||'لا توجد تفاصيل من الخادم'}}
+/* The CDN snapshot (data/public.json) does not carry archive passwords: an item with a password has pwh:1 and no pw.
+   The password is fetched live, only for the game that is opened (visitor modal) or edited/archived (staff), so nothing is lost on save. */
+function zeLivePw(o){
+ if(!SB_URL||!o||!o._id)return Promise.reject(0);
+ return fetch(SB_URL+'/rest/v1/items?select=data&id=eq.'+encodeURIComponent(o._id),{headers:sbH(),cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){var v=rows&&rows[0]&&rows[0].data&&rows[0].data.pw;if(typeof v!=='string'||!v)throw 0;return v})}
+function zeLoadPw(k){var o=ITEMS[k];if(!o)return;zeLivePw(o).then(function(v){o.pw=v;var i=document.getElementById('zePwIn');if(i&&curK===k)i.value=v}).catch(function(){var i=document.getElementById('zePwIn');if(i&&curK===k&&!i.value)i.closest('.r2').previousElementSibling.style.display='none',i.closest('.r2').style.display='none'})}
 function sbSave(o,id){
+ if(o&&o.pwh){if(!o.pw){toast('تعذر تحميل كلمة سر الأرشيف؛ لم يُحفظ شيء حتى لا تضيع. حدّث الصفحة وأعد المحاولة');return}delete o.pwh}
  var nm='';
  if(img&&!imgBlob)return toast('الصورة بعدها قيد التجهيز، انتظر لحظة ثم اضغط حفظ مرة ثانية');
  return guard('staff').then(function(r){
@@ -1591,7 +1604,7 @@ function sendPs4(k){var o=ITEMS[k],ip=($('ps4ip').value||'').trim(),a=lang=='ar'
  try{localStorage.setItem('zip',ip)}catch(e){}
  fetch('http://'+ip+':12800/api/install',{method:'POST',mode:'no-cors',body:JSON.stringify({type:'direct',packages:[o.dp]})}).then(function(){toast(a?'أُرسل الطلب من المتصفح؛ تأكد من البلايستيشن لاستلامه':'Request sent by browser; check your PS4 to confirm receipt')}).catch(function(){
   try{navigator.clipboard.writeText(o.dp).then(function(){toast(a?'المتصفح منع الإرسال المباشر، نسخت لك الرابط':'Browser blocked direct send, link copied')},function(){toast(o.dp)})}catch(e){toast(o.dp)}})}
-function copyPw(k){try{navigator.clipboard.writeText(ITEMS[k].pw).then(function(){toast('✅')},function(){toast(ITEMS[k].pw)})}catch(e){toast(ITEMS[k].pw)}}
+function copyPw(k){var pv=ITEMS[k].pw||(document.getElementById('zePwIn')||{}).value||'';if(!pv)return;try{navigator.clipboard.writeText(pv).then(function(){toast('✅')},function(){toast(pv)})}catch(e){toast(pv)}}
 
 /* ===== اقتراحات الهيرو: صور ألعاب خلف كلمة ZERO (عرض فقط، تقرأ من ITEMS الحالية ولا تغيّر قاعدة البيانات) ===== */
 try{(function(){
