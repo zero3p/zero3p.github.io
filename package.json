@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "ZE ZERO website",
   "scripts": {
-    "test": "node --test tests/download-counts.test.mjs tests/home-chips.test.mjs tests/public-data.test.mjs tests/thumbs.test.mjs && node scripts/validate-site.mjs && node scripts/build-info-pages.mjs --check"
+    "test": "node --test tests/download-counts.test.mjs tests/home-chips.test.mjs tests/build-pages.test.mjs tests/public-data.test.mjs tests/thumbs.test.mjs && node scripts/validate-site.mjs && node scripts/build-info-pages.mjs --check"
   },
   "repository": {
     "type": "git",

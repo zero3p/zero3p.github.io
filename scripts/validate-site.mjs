@@ -182,6 +182,7 @@ if (sitemapUrls.length !== gameSlugs.length) {
   fail("Sitemap/page count mismatch: " + sitemapUrls.length + " sitemap URLs vs " + gameSlugs.length + " game pages.");
 }
 
+let legacyPages = 0;
 for (const slug of gameSlugs) {
   const relativePath = "game/" + slug + "/index.html";
   const html = read(relativePath);
@@ -193,7 +194,21 @@ for (const slug of gameSlugs) {
   if (!sitemapSet.has(canonical)) fail(relativePath + " is missing from sitemap-games.xml.");
   if (!/<title>[^<]+<\/title>/i.test(html)) fail(relativePath + " is missing its title.");
   checkInlineScripts(html, relativePath);
+
+  // New template: readable page, no forced redirect, button to the SPA page.
+  // Pages still in the legacy template (committed before the next bot run) only warn.
+  if (/location\.replace/.test(html)) {
+    legacyPages++;
+  } else {
+    if (!/<h1[\s>]/i.test(html)) fail(relativePath + " has no <h1>.");
+    if (!html.includes("?gp=%2Fgame%2F" + slug + "%2F")) fail(relativePath + " is missing its button to the site game page.");
+    if (!/application\/ld\+json/.test(html)) fail(relativePath + " is missing JSON-LD.");
+  }
 }
+if (legacyPages) console.warn("Note: " + legacyPages + " game page(s) still use the legacy redirect template; the build-pages bot will regenerate them.");
+
+const robotsTxt = read("robots.txt");
+if (!robotsTxt.includes(SITE_URL + "/sitemap-games.xml")) fail("robots.txt does not list sitemap-games.xml.");
 
 for (const url of sitemapUrls) {
   if (!url.startsWith(SITE_URL + "/game/")) {
