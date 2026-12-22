@@ -46,6 +46,49 @@ function sensitiveKeys(v, where, out, depth = 0) {
   }
 }
 
+/* ---- download-link protection -------------------------------------------------------------------------------------------
+ * Real download links must never be published. The browser only ever receives "@" (protected placeholder) or "#" (no link)
+ * from the public tables; real links come from the get-links function after the Turnstile check.
+ * Protected positions: the top-level link fields, links[], versions[].links[] and ANY URL-looking value nested in them, whatever
+ * the key is called. Everywhere else a URL is allowed only in the known public positions below; links to file hosts, signed URLs
+ * and admin/function endpoints are refused anywhere in the payload. */
+const DV_FIELDS = ["u", "up", "tr", "ad", "ad2", "sv", "lc", "dp"];
+const PUBLIC_URL_KEYS = new Set(["img", "img_original", "img_ar", "img_bi", "img_variant", "rv", "logo_url"]);
+const SCHEME_RE = /^[a-z][a-z0-9+.-]*:/i;
+const REAL_LINK_RE = /^([a-z][a-z0-9+.-]*:\/\/|(magnet|ed2k|mega|data|javascript|blob|file):\S|\/\/|www\.)/i; // a link, not a label such as "Part 1: Mega"
+const URL_IN_TEXT_RE = /\b(?:https?|ftp|ftps|sftp|magnet|ed2k|mega):[^\s"'<>)\]]+/gi;
+const FILE_HOST_RE = /(^|[./@])(mega\.(nz|io|co\.nz)|mediafire\.com|drive\.google\.com|docs\.google\.com|1drv\.ms|onedrive\.live\.com|sharepoint\.com|dropbox\.com|dl\.dropboxusercontent\.com|1fichier\.com|pixeldrain\.com|gofile\.io|krakenfiles\.com|terabox\.com|1024tera\.com|4shared\.com|zippyshare\.com|uptobox\.com|rapidgator\.net|nitroflare\.com|turbobit\.net|katfile\.com|ddownload\.com|send\.cm|anonfiles\.com|bayfiles\.com|filecrypt\.cc|linkvertise\.com|workupload\.com|upload\.ee|mirrored\.to|buzzheavier\.com|fileditch\.com|racaty\.net|userscloud\.com|archive\.org\/download|github\.com\/[^/]+\/[^/]+\/releases\/download)(\/|:|$|\?)/i;
+const SIGNED_URL_RE = /[?&](token|access_token|signature|sig|X-Amz-Signature|X-Goog-Signature|expires|ticket|apikey|api_key)=/i;
+const ADMIN_URL_RE = /\/(auth\/v1|functions\/v1\/(get-links|staff-manager|manage-staff|ze-ai-manager|telegram-post|generate-cover-variants)|rest\/v1\/rpc\/|wp-admin|dashboard\/project|phpmyadmin)\b|#admin|[?&]admin=/i;
+const isPlaceholder = (v) => v === "" || v === "@" || v === "#";
+
+function hostOf(u) { try { return new URL(u).hostname; } catch { return ""; } }
+
+/** Walks any JSON value. `protectedCtx` is true below a link position, where every URL-looking string is a leak. */
+function scanValue(v, where, out, protectedCtx, key = "", depth = 0) {
+  if (depth > 8 || v == null) return;
+  if (typeof v === "string") {
+    const t = v.trim();
+    if (protectedCtx && !isPlaceholder(t) && REAL_LINK_RE.test(t)) { out.push(`${where}: a real link sits in a protected link position`); return; }
+    const urls = t.match(URL_IN_TEXT_RE) || [];
+    for (const u of urls) {
+      const h = hostOf(u) || u;
+      if (FILE_HOST_RE.test(h + "/") || FILE_HOST_RE.test(u.replace(/^[a-z]+:\/\//i, ""))) out.push(`${where}: a file-host link is present`);
+      else if (SIGNED_URL_RE.test(u)) out.push(`${where}: a signed/token URL is present`);
+      else if (ADMIN_URL_RE.test(u)) out.push(`${where}: an admin/function endpoint URL is present`);
+      else if (/^(ftp|ftps|sftp|magnet|ed2k|mega):/i.test(u)) out.push(`${where}: a non-web download link is present`);
+    }
+    return;
+  }
+  if (Array.isArray(v)) { v.forEach((x, i) => scanValue(x, `${where}[${i}]`, out, protectedCtx, key, depth + 1)); return; }
+  if (typeof v === "object") {
+    for (const [k, x] of Object.entries(v)) {
+      const inLinks = protectedCtx || k === "links" || DV_FIELDS.includes(k) && depth === 0;
+      scanValue(x, `${where}.${k}`, out, inLinks, k, depth + 1);
+    }
+  }
+}
+
 /** Fail closed: returns a list of reasons why this payload must NOT be published. */
 export function leakScan(body) {
   const bad = [];
@@ -56,9 +99,9 @@ export function leakScan(body) {
     const d = r.data || {};
     if (SNAPSHOT_STRIP.some((f) => f in d)) bad.push(`item ${r.id}: contains a field that must stay out of the snapshot`);
     sensitiveKeys(d, `item ${r.id}`, bad);
-    for (const f of PROTECTED_FIELDS) if (typeof d[f] === "string" && /^[a-z][a-z0-9+.-]*:/i.test(d[f])) bad.push(`item ${r.id}: protected field "${f}" holds a real link`);
-    if (Array.isArray(d.links)) for (const l of d.links) if (l && typeof l.u === "string" && /^[a-z][a-z0-9+.-]*:/i.test(l.u)) bad.push(`item ${r.id}: a links[].u holds a real link`);
+    scanValue(d, `item ${r.id}`, bad, false, "", 0);
   }
+  for (const part of ["categories", "logos", "theme"]) scanValue(body[part], part, bad, false, part, 1);
   return bad;
 }
 
