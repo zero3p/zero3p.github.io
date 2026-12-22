@@ -351,7 +351,7 @@ function zeBannerDraw(pool,byDl){
  list.forEach(function(i){
   var k=ITEMS.indexOf(i);if(k<0)return;
   var cat=TABS.filter(function(x){return x.id==i.c})[0]||CAT_ROWS.filter(function(x){return x.slug==i.c})[0]||{ar:i.c,en:i.c},ct=cat[lang]||cat.ar||cat.en||'';
-  slides+='<div class="zb-slide zb-game" data-k="'+k+'" style="--zb-bg:url(\''+esc(i.img)+'\')"><img class="zb-cover" loading="lazy" alt="" src="'+esc(i.img)+'"><div class="zb-txt"><span class="zb-kick">'+esc(ct)+(i.yr?' • '+esc(i.yr):'')+'</span><h2 dir="auto">'+esc(L?(i.a||i.n):i.n)+'</h2>'+(i.s?'<p dir="ltr">'+esc(i.s)+'</p>':'')+'<a class="zb-cta" href="'+gpUrl(k)+'" onclick="return gpGo('+k+')">'+(L?'تفاصيل وتحميل':'Details & download')+' <b>←</b></a></div></div>'});
+  slides+='<div class="zb-slide zb-game" data-k="'+k+'" style="--zb-bg:url(\''+esc(zeThumbOf(i.img)||i.img)+'\')"><img class="zb-cover" loading="lazy" alt="" src="'+esc(zeThumbOf(i.img)||i.img)+'"'+(zeThumbOf(i.img)?' data-zt="'+esc(i.img)+'" onerror="zeThumbFail(this)"':'')+'><div class="zb-txt"><span class="zb-kick">'+esc(ct)+(i.yr?' • '+esc(i.yr):'')+'</span><h2 dir="auto">'+esc(L?(i.a||i.n):i.n)+'</h2>'+(i.s?'<p dir="ltr">'+esc(i.s)+'</p>':'')+'<a class="zb-cta" href="'+gpUrl(k)+'" onclick="return gpGo('+k+')">'+(L?'تفاصيل وتحميل':'Details & download')+' <b>←</b></a></div></div>'});
  el.innerHTML='<div class="zb-track" tabindex="0">'+slides+'</div><button type="button" class="zb-arr zb-prev" aria-label="prev">›</button><button type="button" class="zb-arr zb-next" aria-label="next">‹</button><div class="zb-dots"></div>';
  /* upgrade to wide IGDB screenshots when the game has them (existing game-media cache/function) */
  [].forEach.call(el.querySelectorAll('.zb-game'),function(sl){var o=ITEMS[+sl.dataset.k];if(!o||typeof gmGet!=='function')return;
@@ -371,6 +371,13 @@ function zeBannerDraw(pool,byDl){
 }
 /* Image resilience (front-end only): retry a failed image a couple of times, then show the existing fallback. Never edits the stored image URL. */
 var ZE_IMG_RETRIES=2;
+/* Small WebP card thumbnails (assets/thumbs, listed in data/public.json). The original cover stays the fallback and is what
+   the game page, banner and "suggested" box keep using. */
+var ZT={},ZT_KEY='ze_thumbs_v1';
+try{var _zt=JSON.parse(localStorage.getItem(ZT_KEY)||'null');if(Array.isArray(_zt))_zt.forEach(function(k){if(/^[A-Za-z0-9_-]+$/.test(k))ZT[k]=1})}catch(e){}
+function zeThumbSet(list){var n={};list.forEach(function(k){if(typeof k==='string'&&/^[A-Za-z0-9_-]+$/.test(k))n[k]=1});ZT=n;try{localStorage.setItem(ZT_KEY,JSON.stringify(Object.keys(n)))}catch(e){}}
+function zeThumbOf(url){var m=/\/storage\/v1\/object\/public\/covers\/([A-Za-z0-9_-]+)\.(?:jpe?g|png|webp)(?:[?#].*)?$/i.exec(url||'');return m&&ZT[m[1]]===1?'/assets/thumbs/'+m[1]+'.webp':''}
+function zeThumbFail(im){var o=im.dataset.zt;if(o){delete im.dataset.zt;im.dataset.zo=o;im.src=o;return}zeImgFail(im)}
 function zeImgFail(im){
  if(!im||im.dataset.zdone)return;
  var n=+im.dataset.zr||0,orig=im.dataset.zo||im.getAttribute('src')||'';
@@ -501,14 +508,14 @@ var DT={ar:{g:'اللعبة',u:'رابط التحديث',tr:'رابط التعر
 function lnk(k,f,u,t,g){if(!u||u=='#')return '';var c='btn'+(g?' g':''),s='style="text-align:center;text-decoration:none"';return f=='rv'?'<a class="'+c+'" target="_blank" rel="noopener" href="'+esc(u)+'" '+s+'>'+t+'</a>':'<a class="'+c+'" href="#" onclick="return cd('+k+',\''+f+'\')" '+s+'>'+t+'</a>'}
 var detHistoryOpen=false;
 function showDet(k){var o=ITEMS[k],D=DT[lang],c=COL[o.c]||COL.app,nm=esc(lang=='ar'?o.a:o.n);
- $('dbox').innerHTML='<h3><span>'+nm+'</span><button class="btn g" onclick="closeDet()">✕</button></h3><div class="cover dcv" style="border-radius:12px;background:'+(o.img?'#000 url('+o.img+') center/cover no-repeat':'linear-gradient(135deg,'+c[0]+','+c[1]+')')+'">'+(o.img?'':'<strong>'+nm+'</strong>')+'</div><div class="zcin" data-n="'+esc(o.n)+'"></div><div id="gmed"></div>'+(o.d?'<p style="margin:0;color:var(--mu);font-size:14px;white-space:pre-wrap">'+esc(o.d)+'</p>':'')+(o.genres&&o.genres.length?'<div style="font-size:13px;color:var(--mu)">'+(lang=='ar'?'النوع':'Genres')+': '+esc(o.genres.join('، '))+'</div>':'')+(o.mode?'<div style="font-size:13px;color:var(--mu)">'+(lang=='ar'?'اللعب':'Play mode')+': '+esc(o.mode=='single'?'فردي':o.mode=='multi'?'جماعي':'فردي وجماعي')+'</div>':'')+(o.network?'<div style="font-size:13px;color:var(--mu)">'+(lang=='ar'?'الاتصال':'Network')+': '+esc(o.network)+'</div>':'')+(o.featured?'<div style="font-size:13px;color:#f59e0b">★ '+(lang=='ar'?'لعبة مميزة':'Featured')+'</div>':'')+plgDet(o)+[[D.sz,o.s],[lang=='ar'?'رقم النسخة':'Version ID',o.cn],[lang=='ar'?'سنة الإصدار':'Release year',o.yr],[lang=='ar'?'إصدار اللعبة':'Game version',o.gv],[lang=='ar'?'المنطقة':'Region',o.rg],[lang=='ar'?'صيغة اللعبة':'Format',o.fm],[lang=='ar'?'متطلبات التشغيل':'Requirements',o.rq],[lang=='ar'?'التحميلات':'Downloads',String(counts[ckey(o.n)]||0)]].map(function(r){return r[1]?'<div style="font-size:13px;color:var(--mu)">'+r[0]+': <span dir="auto">'+esc(r[1])+'</span></div>':''}).join('')+gpBtn(k,o)+(o.dp?'<div class="r2"><input id="ps4ip" dir="ltr" inputmode="decimal" placeholder="PS4 IP  192.168.x.x" value="'+esc(ps4ip())+'"><button class="btn" style="white-space:nowrap" onclick="sendPs4('+k+')">'+(lang=='ar'?'إرسال للبلايستيشن':'Send to PS4')+'</button></div>':'')+lnk(k,'up',o.up,D.u,1)+lnk(k,'tr',o.tr,D.tr,1)+lnk(k,'ad',o.ad,D.a,1)+lnk(k,'ad2',o.ad2,D.a2,1)+lnk(k,'sv',o.sv,D.sv,1)+lnk(k,'lc',o.lc,D.lc,1)+lnk(k,'rv',o.rv,D.r,1)+(o.nt?'<div style="font-size:13px;color:var(--mu);white-space:pre-wrap">'+D.nt+': '+esc(o.nt)+'</div>':'')+(o.pw?'<div style="font-size:13px;color:var(--mu)">'+D.p+'</div><div class="r2"><input readonly dir="ltr" value="'+esc(o.pw)+'"><button class="btn g" onclick="copyPw('+k+')">'+D.cp+'</button></div>':'')+'<div id="soc"></div>';
+ $('dbox').innerHTML='<h3><span>'+nm+'</span><button class="btn g" onclick="closeDet()">✕</button></h3><div class="cover dcv" style="border-radius:12px;background:'+(o.img?'#000 url('+o.img+') center/cover no-repeat':'linear-gradient(135deg,'+c[0]+','+c[1]+')')+'">'+(o.img?'':'<strong>'+nm+'</strong>')+'</div><div class="zcin" data-n="'+esc(o.n)+'"></div><div id="gmed"></div>'+(o.d?'<p style="margin:0;color:var(--mu);font-size:14px;white-space:pre-wrap">'+esc(o.d)+'</p>':'')+(o.genres&&o.genres.length?'<div style="font-size:13px;color:var(--mu)">'+(lang=='ar'?'النوع':'Genres')+': '+esc(o.genres.join('، '))+'</div>':'')+(o.mode?'<div style="font-size:13px;color:var(--mu)">'+(lang=='ar'?'اللعب':'Play mode')+': '+esc(o.mode=='single'?'فردي':o.mode=='multi'?'جماعي':'فردي وجماعي')+'</div>':'')+(o.network?'<div style="font-size:13px;color:var(--mu)">'+(lang=='ar'?'الاتصال':'Network')+': '+esc(o.network)+'</div>':'')+(o.featured?'<div style="font-size:13px;color:#f59e0b">★ '+(lang=='ar'?'لعبة مميزة':'Featured')+'</div>':'')+plgDet(o)+[[D.sz,o.s],[lang=='ar'?'رقم النسخة':'Version ID',o.cn],[lang=='ar'?'سنة الإصدار':'Release year',o.yr],[lang=='ar'?'إصدار اللعبة':'Game version',o.gv],[lang=='ar'?'المنطقة':'Region',o.rg],[lang=='ar'?'صيغة اللعبة':'Format',o.fm],[lang=='ar'?'متطلبات التشغيل':'Requirements',o.rq],[lang=='ar'?'التحميلات':'Downloads',String(counts[ckey(o.n)]||0)]].map(function(r){return r[1]?'<div style="font-size:13px;color:var(--mu)">'+r[0]+': <span dir="auto">'+esc(r[1])+'</span></div>':''}).join('')+gpBtn(k,o)+(o.dp?'<div class="r2"><input id="ps4ip" dir="ltr" inputmode="decimal" placeholder="PS4 IP  192.168.x.x" value="'+esc(ps4ip())+'"><button class="btn" style="white-space:nowrap" onclick="sendPs4('+k+')">'+(lang=='ar'?'إرسال للبلايستيشن':'Send to PS4')+'</button></div>':'')+lnk(k,'up',o.up,D.u,1)+lnk(k,'tr',o.tr,D.tr,1)+lnk(k,'ad',o.ad,D.a,1)+lnk(k,'ad2',o.ad2,D.a2,1)+lnk(k,'sv',o.sv,D.sv,1)+lnk(k,'lc',o.lc,D.lc,1)+lnk(k,'rv',o.rv,D.r,1)+(o.nt?'<div style="font-size:13px;color:var(--mu);white-space:pre-wrap">'+D.nt+': '+esc(o.nt)+'</div>':'')+((o.pw||o.pwh)?'<div style="font-size:13px;color:var(--mu)">'+D.p+'</div><div class="r2"><input readonly dir="ltr" id="zePwIn" value="'+esc(o.pw||'')+'"><button class="btn g" onclick="copyPw('+k+')">'+D.cp+'</button></div>':'')+'<div id="soc"></div>';
  rememberGame(o.n);curK=k;try{gmedDet(o)}catch(e){}var det=$('det');
  if(!det.classList.contains('on')){
   det.classList.add('on');
   document.body.style.overflow='hidden';
   if(!detHistoryOpen){detHistoryOpen=true;history.pushState({zeroDet:true},'',location.href)}
  }
- if(SB_URL){socUI(k);loadComments(k)}}
+ if(SB_URL){socUI(k);loadComments(k);if(o.pwh&&!o.pw)zeLoadPw(k)}}
 function closeDet(fromPop){
  var gmx=document.getElementById('gmed');if(gmx)gmx.innerHTML='';
  var det=$('det');
@@ -538,7 +545,8 @@ var counts={},cdKey='',cdHit=false;
 try{var fz=localStorage.getItem('zfb');if(fz&&!PUBLIC)FB_URL=fz}catch(e){}
 function ckey(n){return String(n).replace(/[.$#\[\]\/]/g,'_')}
 function cnt(i){return ''} // عداد التحميلات مخفي على صورة اللعبة؛ يبقى ظاهراً داخل التفاصيل
-function loadCounts(){var url=FB_URL?FB_URL+'/counts.json':DL_URL;fetch(url,{headers:FB_URL?{}:{apikey:SB_KEY},cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){counts=d&&typeof d==='object'?d:{};render();drawAdminStats()}).catch(function(e){console.warn('ZERO download counts load failed:',e)})}
+function loadCounts(){if(!FB_URL){zePublic().then(function(j){var m=j&&j.dl;if(m&&typeof m==='object'&&!Array.isArray(m)&&Object.keys(m).every(function(k){return isFinite(m[k])&&m[k]>=0&&typeof m[k]!=='object'})){counts=m;render();drawAdminStats()}else loadCountsLive()});return}loadCountsLive()}
+function loadCountsLive(){var url=FB_URL?FB_URL+'/counts.json':DL_URL;fetch(url,{headers:FB_URL?{}:{apikey:SB_KEY},cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){counts=d&&typeof d==='object'?d:{};render();drawAdminStats()}).catch(function(e){console.warn('ZERO download counts load failed:',e)})}
 function hit(n){var k=ckey(n);counts[k]=(counts[k]||0)+1;render();if(FB_URL){fetch(FB_URL+'/counts/'+encodeURIComponent(k)+'.json',{method:'PUT',body:JSON.stringify({'.sv':{increment:1}})}).catch(function(e){console.warn('ZERO Firebase count save failed:',e)});return}fetch(DL_URL,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({key:k})}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){if(d&&Number.isFinite(Number(d.count))){counts[k]=Number(d.count);render();drawAdminStats()}}).catch(function(e){console.warn('ZERO download count save failed:',e)})}
 function saveFb(){if(!isAdmin())return toast(NOPERM);var v=$('ffb').value.trim().replace(/\/+$/,'');if(v&&!/^https:\/\//i.test(v))return toast('الرابط لازم يبدأ بـ https://');FB_URL=v;try{localStorage.setItem('zfb',v)}catch(e){}counts={};loadCounts();render();toast('تم ✅')}
 $('cdb').addEventListener('click',function(){if(cdHit||this.style.pointerEvents=='none')return;cdHit=true;hit(cdKey)});
@@ -848,14 +856,20 @@ editItem=function(k){
  if(!isStaff())return toast(NOPERM);
  var o=ITEMS[k];
  if(!o)return;
- if(!dvHasSent(o)||!SB_URL||!o._id){_ei(k);veLoad(o);return}
+ if((!dvHasSent(o)&&!o.pwh)||!SB_URL||!o._id){_ei(k);veLoad(o);return}
  VEL=1;toast('جاري تحميل الروابط المحمية...');
- dvStaffLinks(o).then(function(m){
-  var mo=dvMerge(o,m);
+ Promise.all([dvHasSent(o)?dvStaffLinks(o):Promise.resolve(null),(o.pwh&&!o.pw)?zeLivePw(o):Promise.resolve(null)]).then(function(r){
+  var mo=r[0]?dvMerge(o,r[0]):Object.assign({},o);
+  if(r[1]){mo.pw=r[1];o.pw=r[1]}delete mo.pwh;
   if(dvHasSent(mo))throw 0;
   var keep=ITEMS[k];ITEMS[k]=mo;
   try{_ei(k)}finally{ITEMS[k]=keep}
   veLoad(mo);VEL=0}).catch(function(){VEL=0;toast('تعذر تحميل الروابط المحمية، لم يُفتح التعديل حتى لا تضيع الروابط')})};
+var _ai=archiveItem;
+archiveItem=function(k){
+ var o=ITEMS[k];
+ if(o&&o.pwh&&!o.pw&&SB_URL&&isAdmin()){zeLivePw(o).then(function(v){o.pw=v;_ai(k)}).catch(function(){toast('تعذر تحميل كلمة سر الأرشيف؛ لم يتغير شيء حتى لا تضيع')});return}
+ return _ai(k)};
 var _rf=resetForm;
 resetForm=function(){_rf();VE={versions:[],sections:[]};VEL=0;veDraw()};
 function veLoad(o){
@@ -963,7 +977,8 @@ function zeCard(i,k,t){
  var pg=plgImgs(i)||'<svg class="pgi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.500 1.600L15.500 14h-7l-1 1.600A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4z" fill="currentColor"/></svg>';
  var dl=+(counts[ckey(i.n)]||0),dlPill=dl>0?'<span class="dl-count">⬇ '+dl.toLocaleString(lang=='ar'?'ar':'en')+'</span>':'';
  var hasImg=typeof i.img==='string'&&i.img.trim()!=='';
- var coverImg=hasImg?'<img class="cover-art" src="'+esc(i.img)+'" alt="'+nm+'" loading="'+(k<2?'eager':'lazy')+'" decoding="async"'+(k===0?' fetchpriority="high"':'')+' onerror="zeImgFail(this)" onload="zeImgOk(this)">':'';
+ var thumbSrc=hasImg?zeThumbOf(i.img):'';
+ var coverImg=hasImg?'<img class="cover-art" src="'+esc(thumbSrc||i.img)+'"'+(thumbSrc?' data-zt="'+esc(i.img)+'"':'')+' alt="'+nm+'" loading="'+(k<2?'eager':'lazy')+'" decoding="async"'+(k===0?' fetchpriority="high"':'')+' onerror="'+(thumbSrc?'zeThumbFail':'zeImgFail')+'(this)" onload="zeImgOk(this)">':'';
  return '<div class="card"><div class="cover'+(hasImg?'':' cover-no-image')+'" onclick="gpGo('+k+')" style="cursor:pointer;background:linear-gradient(135deg,'+c[0]+','+c[1]+')">'+coverImg+cnt(i)+zeLg(i)+'<span class="ze-cplat">'+esc(t)+'</span><button class="fav'+(favs[i.n]?' on':'')+'" onclick="event.stopPropagation();fav(\''+encodeURIComponent(i.n).replace(/'/g,'%27')+'\')">'+(favs[i.n]?'♥':'♡')+'</button><strong class="cover-fallback"'+(hasImg?' style="display:none"':'')+'>'+nm+'</strong></div><div class="info"><a class="nm" href="'+gpUrl(k)+'" onclick="return gpGo('+k+')">'+nm+'</a><div class="pills">'+yr+'<span class="pl">'+pg+esc(t)+'</span>'+dlPill+'</div></div></div>'}
 function znScroll(id){var e=document.getElementById(id);if(e)e.scrollIntoView({behavior:'smooth',block:'start'})}
 function znReset(){gpLeave();if(location.hash&&location.hash!='#')location.hash='';q='';var s=$('q');if(s)s.value='';sub='all';genreFilter='all'}
@@ -1002,7 +1017,7 @@ try{znUI()}catch(e){}
 function plgSrc(p){var u=p&&p.logo_url;if(!u)return '';return p.updated_at?u+(u.indexOf('?')<0?'?':'&')+'v='+encodeURIComponent(p.updated_at):u}
 var PLG_T=0;
 function plgRefresh(){if(!SB_URL)return;PLG_T=Date.now();try{plgLoad()}catch(e){}try{loadCategories()}catch(e){}}
-setInterval(function(){if(!document.hidden)plgRefresh()},180000);
+setInterval(function(){if(!document.hidden)plgRefresh()},300000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-PLG_T>60000)plgRefresh()});
 function plvMsg(h){var o=$('plvOut');if(o)o.innerHTML=h}
 function plgVisitorCheck(){
@@ -1136,7 +1151,7 @@ function thmApply(t){
 }
 function thmLoad(force){
  if(!SB_URL)return;
- fetch(SB_URL+'/rest/v1/site_settings?select=value&key=eq.site_theme',{headers:sbH(),cache:'no-store'}).then(function(r){return r.ok?r.json():[]}).then(function(rows){
+ zePublic().then(function(j){return j?(j.theme==null?[]:[{value:j.theme}]):fetch(SB_URL+'/rest/v1/site_settings?select=value&key=eq.site_theme',{headers:sbH(),cache:'no-store'}).then(function(r){return r.ok?r.json():[]})}).then(function(rows){
   if(THM.dirty&&!force)return;
   var t=thmClean(rows&&rows[0]&&rows[0].value);
   THM.cur=t;THM.saved=t?JSON.stringify(t):'';
@@ -1244,7 +1259,7 @@ function thmImage(inp){
  im.src=u
 }
 setTimeout(function(){thmLoad(false)},0);
-setInterval(function(){if(!document.hidden)thmLoad(false)},180000);
+setInterval(function(){if(!document.hidden)thmLoad(false)},300000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-THM.t>60000){THM.t=Date.now();thmLoad(false)}});
 
 /* ===== ألواني: تخصيص ألوان لكل زائر (localStorage فقط، لا كتابة على الخادم) ===== */
@@ -1339,7 +1354,20 @@ function footUI(){$('fnav').innerHTML=['home','about','privacy','contact','terms
 window.addEventListener('hashchange',function(){render();window.scrollTo(0,0);openFromHash()});
 /* ===== Dynamic categories ===== */
 function catHeaders(tok){var h={apikey:SB_KEY,'Content-Type':'application/json','Prefer':'return=representation'};if(tok)h.Authorization='Bearer '+tok;return h}
-function loadCategories(){if(!SB_URL)return;fetch(SB_URL+'/rest/v1/site_categories?select=slug,name_ar,name_en,color,sort_order,is_active&order=sort_order.asc',{headers:sbH(),cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){CAT_ROWS=rows||[];TABS=BASE_TABS.concat(CAT_ROWS.filter(function(x){return x.is_active}).map(function(x){return {id:x.slug,ar:x.name_ar,en:x.name_en}}));if(!CAT_ROWS.some(function(x){return /^xbox/i.test(x.slug)})){var _xi=TABS.map(function(x){return x.id}).indexOf('x360');TABS.splice(_xi>-1?_xi:TABS.length,0,{id:'xbox',ar:'Xbox',en:'Xbox'})}CAT_ROWS.forEach(function(x){if(x.color)COL[x.slug]=[x.color,'#17112b']});refreshCategorySelect();render();if(isAdmin())drawCategoryList()}).catch(function(){/* Keep built-in tabs if category table has not been installed yet. */})}
+/* Public catalogue copy served by the CDN (data/public.json, built by scripts/build-public-data.mjs). Visitors read it instead of
+   querying the database on every visit; staff sessions and ANY problem (missing, malformed, older than 48 h) fall back to the live queries. */
+var ZP={p:null,t:0,MAX:48*3600*1000};
+function zePublic(){
+ if(!SB_URL||sess())return Promise.resolve(null);
+ if(ZP.p&&Date.now()-ZP.t<45000)return ZP.p;
+ ZP.t=Date.now();
+ ZP.p=fetch('/data/public.json',{cache:'default'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+  var at=j&&Date.parse(j.at);
+  if(!j||j.v!==1||!Array.isArray(j.items)||!j.items.length||!Array.isArray(j.categories)||!j.categories.length||!isFinite(at)||Date.now()-at>ZP.MAX)return null;
+  if(Array.isArray(j.thumbs))zeThumbSet(j.thumbs);
+  return j}).catch(function(){return null});
+ return ZP.p}
+function loadCategories(){if(!SB_URL)return;zePublic().then(function(j){return j&&j.categories||fetch(SB_URL+'/rest/v1/site_categories?select=slug,name_ar,name_en,color,sort_order,is_active&order=sort_order.asc',{headers:sbH(),cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}).then(function(rows){CAT_ROWS=rows||[];TABS=BASE_TABS.concat(CAT_ROWS.filter(function(x){return x.is_active}).map(function(x){return {id:x.slug,ar:x.name_ar,en:x.name_en}}));if(!CAT_ROWS.some(function(x){return /^xbox/i.test(x.slug)})){var _xi=TABS.map(function(x){return x.id}).indexOf('x360');TABS.splice(_xi>-1?_xi:TABS.length,0,{id:'xbox',ar:'Xbox',en:'Xbox'})}CAT_ROWS.forEach(function(x){if(x.color)COL[x.slug]=[x.color,'#17112b']});refreshCategorySelect();render();if(isAdmin())drawCategoryList()}).catch(function(){/* Keep built-in tabs if category table has not been installed yet. */})}
 function drawCategoryList(){var el=$('catList');if(!el||!isAdmin())return;el.innerHTML=CAT_ROWS.map(function(c){return '<div class="li"><span>'+esc(c.name_ar)+' · '+esc(c.slug)+(c.is_active?'':' · مؤرشف')+'</span><button class="btn g" onclick="editCategory(\''+esc(c.slug)+'\')">تعديل</button><button class="btn '+(c.is_active?'d':'g')+'" onclick="toggleCategory(\''+esc(c.slug)+'\','+(!c.is_active)+')">'+(c.is_active?'أرشفة':'استرجاع')+'</button></div>'}).join('')||'<small style="color:var(--mu)">شغّل كود إعداد الأقسام في Supabase أولاً</small>'}
 function editCategory(id){if(!isAdmin())return toast(NOPERM);var c=CAT_ROWS.filter(function(x){return x.slug===id})[0];if(!c)return;$('catId').value=c.slug;$('catAr').value=c.name_ar;$('catEn').value=c.name_en;$('catOrder').value=c.sort_order||50}
 function saveCategory(){if(!isAdmin())return toast(NOPERM);var id=$('catId').value.trim().toLowerCase(),ar=$('catAr').value.trim(),en=$('catEn').value.trim(),ord=parseInt($('catOrder').value,10)||50;if(!/^[a-z0-9_-]{2,32}$/.test(id)||['all','fav','new','top','recent'].indexOf(id)>-1||!ar||!en)return toast('اكتب معرّفاً صالحاً واسم القسم باللغتين');if(!SB_URL)return toast('يلزم ربط قاعدة البيانات');guard('admin').then(sbTok).then(function(tok){return fetch(SB_URL+'/rest/v1/site_categories?on_conflict=slug',{method:'POST',headers:Object.assign(catHeaders(tok),{'Prefer':'resolution=merge-duplicates,return=representation'}),body:JSON.stringify({slug:id,name_ar:ar,name_en:en,sort_order:ord,is_active:true})})}).then(function(r){if(!r.ok)return r.text().then(function(t){throw t});var _lg=catLgTake();$('catId').value=$('catAr').value=$('catEn').value='';catLgPvDraw();loadCategories();toast('تم حفظ القسم');catLgApply(id,ar,en,_lg)}).catch(function(e){if(e==='perm')return;toast('فشل حفظ القسم: '+String(e).slice(0,100))})}
@@ -1378,8 +1406,7 @@ function sbLoad(){
   if(seq!==SB_LOAD_SEQ)return;
   var ctl=typeof AbortController!=='undefined'?new AbortController():null;
   var timer=ctl?setTimeout(function(){ctl.abort()},18000):null;
-  fetch(SB_URL+'/rest/v1/items?select=id,data&order=id.desc',{headers:sbH(),cache:'no-store',signal:ctl?ctl.signal:undefined})
-   .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+  (n===0?zePublic().then(function(j){return j&&j.items}):Promise.resolve(null)).then(function(snap){return snap||fetch(SB_URL+'/rest/v1/items?select=id,data&order=id.desc',{headers:sbH(),cache:'no-store',signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})})
    .then(function(rows){
     if(seq!==SB_LOAD_SEQ)return;
     if(!Array.isArray(rows)||!rows.length)throw new Error('empty items response');
@@ -1401,7 +1428,14 @@ function sbLoad(){
 }
 function sbLogin(){var e=$('lem').value.trim(),p=$('pw').value;fetch(SB_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:sbH(),body:JSON.stringify({email:e,password:p})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){setSess(d);return loadRole().then(function(r){if(!r){setSess(null);applyAdm();$('pw').value='';toast('هذا الحساب ليس أدمن ولا مشرفاً');return}$('pw').value='';applyAdm();openAdm()})}).catch(function(){toast('البريد أو كلمة السر غلط')})}
 function sbErrText(t){try{var j=JSON.parse(t);return j.message||j.error_description||j.error||j.msg||t}catch(e){return t||'لا توجد تفاصيل من الخادم'}}
+/* The CDN snapshot (data/public.json) does not carry archive passwords: an item with a password has pwh:1 and no pw.
+   The password is fetched live, only for the game that is opened (visitor modal) or edited/archived (staff), so nothing is lost on save. */
+function zeLivePw(o){
+ if(!SB_URL||!o||!o._id)return Promise.reject(0);
+ return fetch(SB_URL+'/rest/v1/items?select=data&id=eq.'+encodeURIComponent(o._id),{headers:sbH(),cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){var v=rows&&rows[0]&&rows[0].data&&rows[0].data.pw;if(typeof v!=='string'||!v)throw 0;return v})}
+function zeLoadPw(k){var o=ITEMS[k];if(!o)return;zeLivePw(o).then(function(v){o.pw=v;var i=document.getElementById('zePwIn');if(i&&curK===k)i.value=v}).catch(function(){var i=document.getElementById('zePwIn');if(i&&curK===k&&!i.value)i.closest('.r2').previousElementSibling.style.display='none',i.closest('.r2').style.display='none'})}
 function sbSave(o,id){
+ if(o&&o.pwh){if(!o.pw){toast('تعذر تحميل كلمة سر الأرشيف؛ لم يُحفظ شيء حتى لا تضيع. حدّث الصفحة وأعد المحاولة');return}delete o.pwh}
  var nm='';
  if(img&&!imgBlob)return toast('الصورة بعدها قيد التجهيز، انتظر لحظة ثم اضغط حفظ مرة ثانية');
  return guard('staff').then(function(r){
@@ -1471,8 +1505,11 @@ function saveMY(){try{localStorage.setItem('zv',JSON.stringify(MY))}catch(e){}}
 function uid(){var u='';try{u=localStorage.getItem('zu')||''}catch(e){}if(!u){u=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2,12));try{localStorage.setItem('zu',u)}catch(e){}}return u}
 function cmName(){try{return localStorage.getItem('zcn')||''}catch(e){return ''}}
 function rpc(fn,body,tk){return (tk?Promise.resolve(tk):utk()).then(function(tok){return fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:sbH(tok),body:JSON.stringify(body)})}).then(function(r){if(r.ok)return;return r.text().then(function(t){throw t||'err'})})}
-function loadStats(cb){if(!SB_URL)return;fetch(SB_URL+'/rest/v1/game_stats?select=game,likes,dislikes',{headers:sbH()}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){STATS={};rows.forEach(function(x){STATS[x.game]={l:+x.likes,d:+x.dislikes}});render();drawAdminStats();if(typeof curK!=='undefined'&&curK>=0&&$('soc'))socUI(curK);if(cb)cb()}).catch(function(){})}
-function react(k,v){var o=ITEMS[k],a=lang=='ar',m=MY[o.n]=MY[o.n]||{};if(m.r==v)v=0;rpc('rate_game',{p_game:o.n,p_uid:uid(),p_stars:null,p_reaction:v}).then(function(){m.r=v;saveMY();loadStats(function(){socUI(k)});socUI(k)}).catch(function(){toast(a?'تعذر الحفظ':'Could not save')})}
+function statsDone(cb){render();drawAdminStats();if(typeof curK!=='undefined'&&curK>=0&&$('soc'))socUI(curK);if(cb)cb()}
+/* Like/dislike totals and download counters come from the CDN snapshot (data/public.json, refreshed every ~10 min); after the visitor's own vote the live table is asked once so the result is exact. */
+function loadStats(cb,live){if(!SB_URL)return;if(!live){zePublic().then(function(j){var m=j&&j.stats,okS=!!m&&typeof m==='object'&&!Array.isArray(m)&&Object.keys(m).every(function(g){var a=m[g];return Array.isArray(a)&&a.length===2&&isFinite(a[0])&&isFinite(a[1])&&a[0]>=0&&a[1]>=0});if(okS){STATS={};Object.keys(m).forEach(function(g){STATS[g]={l:+m[g][0],d:+m[g][1]}});statsDone(cb)}else loadStatsLive(cb)});return}loadStatsLive(cb)}
+function loadStatsLive(cb){if(!SB_URL)return;fetch(SB_URL+'/rest/v1/game_stats?select=game,likes,dislikes',{headers:sbH()}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(rows){STATS={};rows.forEach(function(x){STATS[x.game]={l:+x.likes,d:+x.dislikes}});render();drawAdminStats();if(typeof curK!=='undefined'&&curK>=0&&$('soc'))socUI(curK);if(cb)cb()}).catch(function(){})}
+function react(k,v){var o=ITEMS[k],a=lang=='ar',m=MY[o.n]=MY[o.n]||{};if(m.r==v)v=0;rpc('rate_game',{p_game:o.n,p_uid:uid(),p_stars:null,p_reaction:v}).then(function(){m.r=v;saveMY();loadStats(function(){socUI(k)},true);socUI(k)}).catch(function(){toast(a?'تعذر الحفظ':'Could not save')})}
 var cmRequest=0,cmLoading=false,cmError='';
 function loadComments(k){
  var o=ITEMS[k],request=++cmRequest;if(!o)return;CMT=[];cmLoading=true;cmError='';drawCm();
@@ -1567,7 +1604,7 @@ function sendPs4(k){var o=ITEMS[k],ip=($('ps4ip').value||'').trim(),a=lang=='ar'
  try{localStorage.setItem('zip',ip)}catch(e){}
  fetch('http://'+ip+':12800/api/install',{method:'POST',mode:'no-cors',body:JSON.stringify({type:'direct',packages:[o.dp]})}).then(function(){toast(a?'أُرسل الطلب من المتصفح؛ تأكد من البلايستيشن لاستلامه':'Request sent by browser; check your PS4 to confirm receipt')}).catch(function(){
   try{navigator.clipboard.writeText(o.dp).then(function(){toast(a?'المتصفح منع الإرسال المباشر، نسخت لك الرابط':'Browser blocked direct send, link copied')},function(){toast(o.dp)})}catch(e){toast(o.dp)}})}
-function copyPw(k){try{navigator.clipboard.writeText(ITEMS[k].pw).then(function(){toast('✅')},function(){toast(ITEMS[k].pw)})}catch(e){toast(ITEMS[k].pw)}}
+function copyPw(k){var pv=ITEMS[k].pw||(document.getElementById('zePwIn')||{}).value||'';if(!pv)return;try{navigator.clipboard.writeText(pv).then(function(){toast('✅')},function(){toast(pv)})}catch(e){toast(pv)}}
 
 /* ===== اقتراحات الهيرو: صور ألعاب خلف كلمة ZERO (عرض فقط، تقرأ من ITEMS الحالية ولا تغيّر قاعدة البيانات) ===== */
 try{(function(){
@@ -1606,10 +1643,10 @@ try{(function(){
  function show(n,first){
   var it=HS.list[n];if(!it)return;var o=it.o,ar=lang=='ar',el=box();if(!el)return;
   var nb=HS.bgs[layer=1-layer],ob=HS.bgs[1-layer];
-  nb.style.backgroundImage='url("'+String(o.img).replace(/"/g,'%22')+'")';
+  nb.style.backgroundImage='url("'+String(zeThumbOf(o.img)||o.img).replace(/"/g,'%22')+'")';
   nb.classList.remove('on');void nb.offsetWidth;nb.classList.add('on');if(!first&&ob)ob.classList.remove('on');
   var card=el.querySelector('#hsCard'),im=card.querySelector('img');
-  var nn=im.cloneNode(false);nn.src=o.img;nn.alt=ar?(o.a||o.n):o.n;card.replaceChild(nn,im);
+  var nn=im.cloneNode(false);var tsrc=zeThumbOf(o.img);delete nn.dataset.zt;nn.onerror=null;if(tsrc){nn.dataset.zt=o.img;nn.onerror=function(){var u=nn.dataset.zt;if(u){delete nn.dataset.zt;nn.src=u}}}nn.src=tsrc||o.img;nn.alt=ar?(o.a||o.n):o.n;card.replaceChild(nn,im);
   card.querySelector('.hs-badge').textContent=badge(it.w,o);
   card.querySelector('.hs-name').textContent=ar?(o.a||o.n):o.n;
   el.querySelector('.hs-lbl').textContent=ar?'✦ مقترح لك':'✦ Suggested';if(gmAuto())try{gmedHero(o,el,function(ms){HS.hold=Math.max(HS.hold,Date.now()+ms)})}catch(e){}
@@ -1940,7 +1977,7 @@ function plgDet(o){
 function plgLoad(cb){
  if(!SB_URL)return;
  var go=function(tok){return fetch(SB_URL+'/rest/v1/platform_logos?select=id,slug,name,name_en,logo_url,logo_path,logo_mime,is_active,sort_order,updated_at&order=sort_order.asc,id.asc',{headers:sbH(tok),cache:'no-store'})};
- var p=sess()?sbTok().then(go,function(){return go()}):go();
+ var p=zePublic().then(function(j){return j&&Array.isArray(j.logos)?{ok:true,json:function(){return Promise.resolve(j.logos)}}:(sess()?sbTok().then(go,function(){return go()}):go())});
  p.then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(rows){
   PLG.rows=Array.isArray(rows)?rows:[];PLG.by={};
   PLG.rows.forEach(function(x){if(x&&typeof x.slug==='string')PLG.by[x.slug]=x});

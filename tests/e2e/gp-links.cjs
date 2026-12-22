@@ -38,9 +38,9 @@ async function mk(browser, opts = {}) {
     ok((vp.width > 500 ? 'desktop ' : 'phone ') + name, p1 === wantPath && wantTxt.test(txt) && !t.errs.length && t.navs.length === 1 && t.navs.length === n1 && new URL(t.page.url()).pathname === wantPath, `path=${p1} navigations=${t.navs.length} errs=${t.errs.join('|')}`); await t.ctx.close();
   }
   // the static page's redirect target (what Google/users hit first) is a valid ?gp= link and resolves
-  const sp = fs.readFileSync(path.join(NEW, 'game/gta-v/index.html'), 'utf8'); const tgt = /location\.replace\("([^"]+)"\)/.exec(sp)[1];
+  const sp = fs.readFileSync(path.join(NEW, 'game/gta-v/index.html'), 'utf8'); const tgt = (/location\.replace\("([^"]+)"\)/.exec(sp) || /href="([^"]*\?gp=%2Fgame%2Fgta-v%2F)"/.exec(sp))[1].replace(/&amp;/g, '&'); // legacy redirect page OR new template button
   { const t = await mk(browser, { serviceWorkers: 'block' }); await t.page.goto(B + tgt.replace('https://zero3p.github.io', ''), { waitUntil: 'load' }); await t.page.waitForTimeout(2500);
-    ok('static /game/gta-v/ page redirect target opens GTA V, one navigation', new URL(t.page.url()).pathname === '/game/gta-v/' && /GTA V/.test(await t.page.evaluate(() => document.body.innerText)) && t.navs.length === 1, tgt); await t.ctx.close(); }
+    ok('static /game/gta-v/ page target (redirect or button) opens GTA V, one navigation', new URL(t.page.url()).pathname === '/game/gta-v/' && /GTA V/.test(await t.page.evaluate(() => document.body.innerText)) && t.navs.length === 1, tgt); await t.ctx.close(); }
   // service worker + cache: previous version (v17) -> new version (v18), the fixed link works afterwards with the SW in control
   root = OLD; const ctx = await browser.newContext(); const page = await ctx.newPage(); const errs = []; page.on('pageerror', e => errs.push(e.message));
   await ctx.route(/supabase\.co/, r => { const u = r.request().url(); const c = { 'access-control-allow-origin': '*' }; r.fulfill({ status: 200, contentType: 'application/json', headers: c, body: JSON.stringify(u.includes('/items') ? items : u.includes('site_categories') ? cats : []) }) });

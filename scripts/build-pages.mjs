@@ -159,6 +159,14 @@ function versionsOf(data) {
   return [{ label: "", cn: str(data.cn), rg: str(data.rg), gv: str(data.gv), s: str(data.s), fm: str(data.fm), lang: str(data.lang), rq: str(data.rq), links }];
 }
 
+/* Visible cover images use the small WebP thumbnail (served by GitHub Pages) when it exists, so crawlers and visitors of the
+   static pages do not download the full cover from Supabase Storage. og:image keeps the original. */
+const COVER_RE = /\/storage\/v1\/object\/public\/covers\/([A-Za-z0-9_-]+)\.(?:jpe?g|png|webp)(?:[?#].*)?$/i;
+function lightCover(url) {
+  const m = COVER_RE.exec(String(url || ""));
+  return m && fs.existsSync(path.join(ROOT, "assets", "thumbs", m[1] + ".webp")) ? "/assets/thumbs/" + m[1] + ".webp" : url;
+}
+
 const PAGE_CSS = `
 :root{--bg:#030b18;--bar:#061226;--card:#09182d;--bd:#294563;--tx:#f4f8ff;--mu:#aabbd3;--ac:#6b00e6;--grad:linear-gradient(110deg,#6b00e6,#5800bd);color-scheme:dark}
 *{box-sizing:border-box}
@@ -252,7 +260,7 @@ function makeGameHtml(item, slug, ctx = {}) {
     .join("\n");
 
   const related = (ctx.related || [])
-    .map((r) => `<li><a href="${e(SITE_URL)}/game/${e(r.slug)}/">${r.img ? `<img loading="lazy" alt="${e(r.name)}" src="${e(r.img)}">` : ""}${e(r.name)}</a></li>`)
+    .map((r) => `<li><a href="${e(SITE_URL)}/game/${e(r.slug)}/">${r.img ? `<img loading="lazy" alt="${e(r.name)}" src="${e(lightCover(r.img))}">` : ""}${e(r.name)}</a></li>`)
     .join("");
 
   const jsonLd = {
@@ -303,7 +311,7 @@ function makeGameHtml(item, slug, ctx = {}) {
     <div class="crumb"><a href="${e(SITE_URL)}/">الرئيسية</a> › ${platform ? e(platform) + " › " : ""}${e(title)}</div>
 
     <div class="hero">
-      <img src="${e(image)}" alt="${e(title)}" width="260" height="347" fetchpriority="high">
+      <img src="${e(lightCover(image))}" alt="${e(title)}" width="260" height="347" fetchpriority="high">
       <div>
         <h1>${e(title)}</h1>
         ${arName && arName !== title ? `<p class="sub" dir="auto">${e(arName)}</p>` : ""}

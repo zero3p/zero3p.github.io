@@ -1,0 +1,21 @@
+name: Preview test (pages.dev, read-only)
+on:
+  push:
+    branches: [cf-preview]
+    paths: [previewtest/run.json]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install playwright --no-save >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1
+      - name: Run
+        run: PREVIEW_URL=$(jq -r .url previewtest/run.json) OLD_URL=$(jq -r ".old // \"\"" previewtest/run.json) node previewtest/preview-test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: shots, path: shot-*.png }
